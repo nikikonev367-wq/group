@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://koniev.com.ua/sitemap.xml
