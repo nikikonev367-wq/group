@@ -1447,6 +1447,28 @@ c.componentDidMount();
 </script>
 <script>
 (function () {
+// Where an application came from: the button that was pressed and the link that brought the visitor.
+// The form stores these in its hidden fields button, utm_source and utm_campaign.
+try {
+var qs = new URLSearchParams(location.search);
+var keep = {};
+['utm_source', 'utm_campaign'].forEach(function (k) { var v = qs.get(k); if (v) keep[k] = v.slice(0, 80); });
+if (!keep.utm_source && document.referrer) {
+var host = new URL(document.referrer).hostname.replace(/^www\./, '');
+if (host && host !== location.hostname.replace(/^www\./, '')) keep.utm_source = 'ref-' + host.slice(0, 60);
+}
+[].forEach.call(document.querySelectorAll('a[href*="tally.so/r/"]'), function (a) {
+var s = a.closest('.pg-screen');
+var u = new URL(a.href);
+u.searchParams.set('button', s ? 'screen-' + s.id.replace('s', '') : 'header');
+for (var k in keep) u.searchParams.set(k, keep[k]);
+a.href = u.toString();
+});
+} catch (e) {}
+})();
+</script>
+<script>
+(function () {
 // What a heatmap cannot show on a page that turns in place: which screens were reached and where the button was pressed.
 var app = document.getElementById('app');
 if (!app || !window.clarity) return;
@@ -1474,7 +1496,7 @@ var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
 if (!a) return;
 var h = a.getAttribute('href') || '';
 var s = a.closest('.pg-screen');
-var from = s ? s.id : 'header';
+var from = s ? 'screen-' + s.id.replace('s', '') : 'header';
 if (h.indexOf('tally.so') >= 0) { ev('cta_click'); tag('cta_from', from); try { window.clarity('upgrade', 'cta_click'); } catch (x) {} }
 else if (h.indexOf('linkedin.com') >= 0) { ev('linkedin_click'); tag('linkedin_from', from); }
 }, true);
