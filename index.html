@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Поза роллю: закрита група для керівників</title>
-<meta name="description" content="Закрита група для CEO, засновників і топменеджерів. Вісім людей вашого рівня, п’ять зустрічей онлайн. Кожен приносить на розбір одне рішення, щоб не ухвалювати його наодинці.">
+<meta name="description" content="Закрита група для CEO, засновників і топменеджерів, де не міряються цифрами. Вісім людей вашого рівня, п’ять зустрічей онлайн: живі управлінські ситуації, складні розмови і те, що не потрапляє у звіти.">
 <link rel="canonical" href="https://koniev.com.ua/">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#FBFAF6">
@@ -13,17 +13,17 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:site_name" content="Поза роллю">
 <meta property="og:url" content="https://koniev.com.ua/">
-<meta property="og:title" content="З ким ви говорите, коли не знаєте, що робити?">
+<meta property="og:title" content="Тут не міряються цифрами">
 <meta property="og:description" content="Закрита група для CEO, засновників і топменеджерів. Вісім людей вашого рівня, п’ять зустрічей онлайн. Пілот, січень–березень 2027.">
-<meta property="og:image" content="https://koniev.com.ua/og.jpg">
+<meta property="og:image" content="https://koniev.com.ua/og.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Закрита група для керівників. З ким ви говорите, коли не знаєте, що робити?">
+<meta property="og:image:alt" content="Закрита група для керівників. Тут не міряються цифрами.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="З ким ви говорите, коли не знаєте, що робити?">
+<meta name="twitter:title" content="Тут не міряються цифрами">
 <meta name="twitter:description" content="Закрита група для CEO, засновників і топменеджерів. Вісім людей вашого рівня, п’ять зустрічей онлайн. Пілот, січень–березень 2027.">
-<meta name="twitter:image" content="https://koniev.com.ua/og.jpg">
+<meta name="twitter:image" content="https://koniev.com.ua/og.jpg?v=2">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -184,6 +184,58 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 }
 @media (max-width:359px){.pg-head>div{white-space:nowrap}.pg-pill{padding:0 14px;font-size:14.5px}}
 @media print{.pg-app [data-a],.pg-app .pg-w,.pg-app .pg-seg,.pg-app .pg-bokeh,.pg-head{transition:none!important}}
+
+/* short version, December 2026: 13 screens -> 7 */
+.pg-chip{display:inline-flex;align-items:center;min-height:36px;padding:5px 14px;box-sizing:border-box;border-radius:999px;background:var(--n0);box-shadow:inset 0 0 0 1px var(--n5),0 8px 14px -12px rgba(var(--sh),.45);font-size:var(--f-small);line-height:1.25;color:var(--ink2)}
+.pg-more{border-top:1px solid var(--ln,rgba(128,128,128,.35));border-bottom:1px solid var(--ln,rgba(128,128,128,.35))}
+.pg-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:4px 0;font-size:var(--f-h3);line-height:1.2;font-weight:700;-webkit-tap-highlight-color:transparent}
+.pg-more>summary::-webkit-details-marker{display:none}
+.pg-more>summary::after{content:"";flex:0 0 10px;width:10px;height:10px;margin-right:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .25s ease}
+.pg-more[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.pg-more>summary:hover{opacity:.82}
+.pg-more-in{padding:6px 0 clamp(14px,2.6vh,24px)}
+.pg-faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vh,20px) clamp(20px,3vw,44px)}
+.pg-dates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.pg-date{min-width:0;display:flex;flex-direction:column;gap:2px;box-sizing:border-box;border-radius:16px;padding:clamp(10px,1.8vh,18px) clamp(14px,1.4vw,22px);background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.03) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 0 0 1px rgba(255,255,255,.05),0 22px 36px -24px rgba(0,0,0,.55)}
+.pg-date b{display:flex;align-items:baseline;gap:7px;font-weight:700}
+.pg-date b span{font-size:clamp(24px,min(2.4vw,4.3vh),36px);line-height:1;letter-spacing:-.02em}
+.pg-date b i{font-style:normal;font-size:var(--f-body);line-height:1.2}
+.pg-date small{font-size:var(--f-small);line-height:1.42;color:var(--on-dark-2)}
+.pg-date-1{background:linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 62%),var(--ac);color:var(--ac-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 22px 36px -24px rgba(0,0,0,.55)}
+.pg-date-1 small{color:var(--ac-ink);opacity:.84}
+.pg-ava{display:none}
+.pg-steps3{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pg-steps3>li{min-width:0;display:flex;flex-direction:column;gap:clamp(8px,1.8vh,16px)}
+.pg-st-n{display:flex;align-items:center}
+.pg-st-l{flex:1 1 auto;height:1.5px;background:rgba(255,255,255,.34)}
+.pg-steps3>li:last-child .pg-st-l{background:linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,255,255,0))}
+.pg-st-t{display:flex;flex-direction:column;gap:4px;padding-right:clamp(10px,1.6vw,24px)}
+@media (max-width:1099px){.pg-faq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:899px){
+.pg-hide-t{display:none!important}
+.pg-app:not(.pg-stage-on) .pg-body{min-height:0;padding-top:46px;padding-bottom:46px}
+.pg-app:not(.pg-stage-on) #s1 .pg-body{padding-top:var(--top);padding-bottom:34px}
+}
+@media (max-width:719px){
+.pg-hide-m{display:none!important}
+.pg-app{--g:22px}
+.pg-tile{border-radius:16px!important;padding:15px 16px!important}
+.pg-chips{flex-direction:column;flex-wrap:nowrap!important;gap:5px!important}
+.pg-chip{position:relative;display:block;min-height:0;padding:0 0 0 17px;border-radius:0;background:none;box-shadow:none;font-size:15.5px;line-height:1.4;color:var(--ink2)}
+.pg-chip::before{content:"";position:absolute;left:2px;top:.56em;width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.pg-ava{display:block;flex:0 0 64px}
+.pg-ava img{display:block;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 26%;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 10px 18px -10px rgba(0,0,0,.6)}
+.pg-faq{grid-template-columns:minmax(0,1fr)}
+.pg-dates{display:flex;flex-wrap:wrap;gap:8px}
+.pg-date{flex:0 0 auto;flex-direction:row;align-items:baseline;border-radius:999px;padding:9px 15px}
+.pg-date b span{font-size:20px}
+.pg-date b i{font-size:15px}
+.pg-date small{display:none}
+.pg-steps3{grid-template-columns:minmax(0,1fr);gap:16px}
+.pg-steps3>li{flex-direction:row;gap:14px;align-items:flex-start}
+.pg-st-l{display:none}
+.pg-st-t{padding-right:0}
+}
 </style>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zlxqmkfcxn");</script>
 </head>
@@ -213,13 +265,12 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <span style="font-weight: 700">Закрита група для керівників</span>
 <span style="color: var(--muted)">Пілот, січень–березень 2027</span>
 </div>
-<h1 data-a="words" style="margin: 0; font-size: var(--f-hero); line-height: 1.02; letter-spacing: -0.022em; font-weight: 700"><span style="display: block"><span class="pg-w" style="--w: 0">З</span> <span class="pg-w" style="--w: 1">ким</span> <span class="pg-w" style="--w: 2">ви</span> <span class="pg-w" style="--w: 3">говорите,</span></span>
-<span style="display: block"><span class="pg-w" style="--w: 4">коли</span> <span class="pg-w" style="--w: 5">не</span> <span class="pg-w" style="--w: 6">знаєте,</span></span>
-<span style="display: block"><span class="pg-w" style="--w: 7">що</span> <span class="pg-w" style="--w: 8">робити?</span></span></h1>
-<p data-a="up" style="--i: 7; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; max-width: 30em; color: var(--ink2)">Власнику чи партнеру ви цього не скажете. Команді теж. А&nbsp;вдома вже втомилися слухати про роботу.</p>
-<div data-a="up" style="--i: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px">
+<h1 data-a="words" style="margin: 0; font-size: var(--f-hero); line-height: 1.02; letter-spacing: -0.022em; font-weight: 700"><span style="display: block"><span class="pg-w" style="--w: 0">Тут</span> <span class="pg-w" style="--w: 1">не</span> <span class="pg-w" style="--w: 2">міряються</span></span>
+<span style="display: block"><span class="pg-w" style="--w: 3">цифрами.</span></span></h1>
+<p data-a="up" style="--i: 4; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; max-width: 30em; color: var(--ink2)">Вісім людей вашого рівня, п’ять зустрічей онлайн. Розбираємо живі управлінські ситуації й&nbsp;говоримо про те, що не&nbsp;потрапляє у&nbsp;звіти.</p>
+<div data-a="up" style="--i: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px">
 <a class="pz-btn" href="https://tally.so/r/zE7A2g" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 9px 0 clamp(20px, 5vw, 28px); box-sizing: border-box; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 64%), var(--ac); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(var(--sh), 0.16), 0 1px 2px rgba(var(--sh), 0.24), 0 12px 22px -12px var(--ac), 0 20px 36px -20px rgba(var(--sh), 0.4); color: var(--ink); font-size: clamp(17px, 4.6vw, 19px); font-weight: 700; text-decoration: none; transition: transform .16s ease, box-shadow .16s ease" style-hover="opacity: 1; transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(var(--sh), 0.16), 0 2px 3px rgba(var(--sh), 0.24), 0 18px 28px -12px var(--ac), 0 28px 46px -22px rgba(var(--sh), 0.45)" style-active="transform: translateY(1px); box-shadow: inset 0 2px 5px rgba(var(--sh), 0.3), 0 1px 1px rgba(var(--sh), 0.2)"><span>Залишити заявку</span><span class="pz-chip" aria-hidden="true" style="flex: 0 0 42px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 5px rgba(var(--sh), 0.35)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" style="stroke: var(--n0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Анкета на 5–7&nbsp;хвилин.<br>Набір до 18&nbsp;грудня.</p>
+<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Анкета на одну хвилину.<br>Набір до 18&nbsp;грудня.</p>
 </div>
 </div>
 <div data-a="zoom" style="--i: 3; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2vh, 20px)">
@@ -231,7 +282,7 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <div style="position: absolute; left: 12.8%; top: 12.8%; width: 74.4%; height: 74.4%; box-sizing: border-box; border: 1.5px solid var(--n7); border-radius: 50%"></div>
 <div style="position: absolute; left: 6%; top: 6%; width: 88%; height: 88%; box-sizing: border-box; border: 1.5px solid var(--n7); border-radius: 50%"></div>
 </div>
-<div role="img" aria-label="Схема групи: вісім учасників і ведучий сидять за круглим столом. У центрі по черзі з’являються питання, які приносять учасники: лишатися чи йти, як вийти з операційки, як розійтися з партнером, хто я без посади." style="position: relative; width: 100%; aspect-ratio: 1 / 1; container-type: inline-size">
+<div role="img" aria-label="Схема групи: вісім учасників і ведучий сидять за круглим столом. У центрі по черзі з’являються питання, які приносять учасники: лишатися чи йти, як вийти з операційки, як розійтися з партнером, як звільнити давнього друга." style="position: relative; width: 100%; aspect-ratio: 1 / 1; container-type: inline-size">
 <div style="position: absolute; left: 11%; top: 11%; width: 78%; height: 78%; box-sizing: border-box; border: 1.5px solid var(--n7); border-radius: 50%"></div>
 <div style="position: absolute; left: 26%; top: 26%; width: 48%; height: 48%; border-radius: 50%; background: radial-gradient(circle at 36% 28%, var(--n0) 0%, var(--n3) 52%, var(--n5) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 26px 44px -24px rgba(var(--sh), 0.4)"></div>
 <div class="pz-anim" style="position: absolute; left: 41.25%; top: 2.25%; width: 17.5%; aspect-ratio: 1 / 1; box-sizing: border-box; border: 2px solid var(--ac); border-radius: 50%; opacity: 0; animation: pz-ripple 40s ease-out 0s infinite"></div>
@@ -265,14 +316,14 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted); text-align: center">Вісім учасників і ведучий. Ролі та питання на схемі умовні.</p>
 </div>
 </div>
-<div class="pg-g3" data-a="line" style="padding-top: clamp(12px, 2.2vh, 22px); border-top: 1px solid var(--n5)">
+<div class="pg-g3 pg-hide-m" data-a="line" style="padding-top: clamp(12px, 2.2vh, 22px); border-top: 1px solid var(--n5)">
 <div data-a="l" style="--i: 9; display: flex; flex-direction: column; gap: 4px">
 <div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Для кого</div>
 <p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty">CEO, засновники й топменеджери, які відповідають за людей і гроші.</p>
 </div>
 <div data-a="up" style="--i: 10; display: flex; flex-direction: column; gap: 4px">
-<div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Як це працює</div>
-<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty">Вісім людей вашого рівня, п’ять зустрічей онлайн. Кожен приносить на розбір одне рішення, щоб не ухвалювати його наодинці.</p>
+<div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Коли</div>
+<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty">П’ять четвергів із&nbsp;7&nbsp;січня до 4&nbsp;березня 2027&nbsp;року. Онлайн, раз на два тижні.</p>
 </div>
 <div data-a="r" style="--i: 11; display: flex; flex-direction: column; gap: 4px">
 <div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Хто веде</div>
@@ -283,7 +334,7 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 </div>
 </section>
 
-<section class="pg-screen" id="s2" aria-label="З чим приходять" style="background: linear-gradient(180deg, var(--n1) 0%, var(--n3) 100%); color: var(--ink)">
+<section class="pg-screen" id="s2" aria-label="Що відбувається" style="background: linear-gradient(180deg, var(--n1) 0%, var(--n3) 100%); color: var(--ink)">
 <div class="pg-bokeh" aria-hidden="true">
 <div class="pg-bk" style="left: 80%; top: -24%; width: clamp(182px, 26vw, 442px); --c: var(--n0); --o: 0.75; --dx: -22px; --dy: 26px; --t: 25s; --dl: -4s"></div>
 <div class="pg-bk" style="left: -9%; top: 70%; width: clamp(140px, 20vw, 340px); --c: var(--ac); --o: 0.06; --dx: 24px; --dy: -20px; --t: 22s; --dl: -11s"></div>
@@ -292,308 +343,45 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <div class="pg-body">
 <div class="pg-in" style="display: flex; flex-direction: column; gap: var(--g)">
 <div class="pg-hd">
-<h2 data-a="up" style="--i: 0; margin: 0; font-size: var(--f-h2); line-height: 1.04; letter-spacing: -0.018em; font-weight: 700; text-wrap: balance">З чим сюди приходять</h2>
-<p data-a="up" style="--i: 1; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; flex: 0 1 27em; color: var(--ink2)">Шість ситуацій, про які керівники зазвичай мовчать.</p>
+<h2 data-a="up" style="--i: 0; margin: 0; font-size: var(--f-h2); line-height: 1.04; letter-spacing: -0.018em; font-weight: 700; text-wrap: balance">Що відбувається на&nbsp;зустрічах</h2>
+<p data-a="up" style="--i: 1; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; flex: 0 1 25em; color: var(--ink2)">Дві години раз на два тижні. Більшість часу йде на розбори.</p>
 </div>
-<ol class="pg-g2" style="list-style: none; margin: 0; padding: 0">
-<li data-a="l" style="--i: 2; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); min-height: clamp(88px, 16vh, 180px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px)">
-<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--n0); box-shadow: 0 8px 14px -9px rgba(var(--sh), 0.5); color: var(--ink); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">1</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 5px">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Треба ухвалити складне рішення, а&nbsp;порадитися нема з&nbsp;ким.</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Звільнити людину, з якою починали, закрити напрям або розійтися з партнером.</p>
-</div>
+<ol class="pg-g3" style="list-style: none; margin: 0; padding: 0; align-items: stretch">
+<li class="pg-tile" data-a="l" style="--i: 2; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px); display: flex; flex-direction: column; gap: clamp(8px, 1.6vh, 14px)">
+<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700; border: 2px solid var(--ink); background: var(--n0); box-shadow: 0 8px 14px -9px rgba(var(--sh), 0.5); color: var(--ink)">1</span><h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Розбори живих ситуацій</h3></div>
+<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; color: var(--ink2)">Один розбір ваш: готуємо його вдвох, а&nbsp;група розпитує й&nbsp;ділиться досвідом. У&nbsp;решті ви слухаєте й&nbsp;допомагаєте іншим.</p>
 </li>
-<li data-a="r" style="--i: 3; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); min-height: clamp(88px, 16vh, 180px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px)">
-<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--n0); box-shadow: 0 8px 14px -9px rgba(var(--sh), 0.5); color: var(--ink); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">2</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 5px">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Вам здається, що ви займаєте чуже місце.</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Результати є, вас хвалять, а всередині відчуття, що вам просто пощастило.</p>
-</div>
+<li class="pg-tile" data-a="up" style="--i: 3; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px); display: flex; flex-direction: column; gap: clamp(8px, 1.6vh, 14px)">
+<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700; border: 2px solid var(--ink); background: var(--n0); box-shadow: 0 8px 14px -9px rgba(var(--sh), 0.5); color: var(--ink)">2</span><h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Практика</h3></div>
+<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; color: var(--ink2)">У&nbsp;трійках репетируємо розмови, які страшно починати. Разом обговорюємо управлінські дилеми без правильної відповіді.</p>
 </li>
-<li data-a="l" style="--i: 4; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); min-height: clamp(88px, 16vh, 180px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px)">
-<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--n0); box-shadow: 0 8px 14px -9px rgba(var(--sh), 0.5); color: var(--ink); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">3</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 5px">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Ви втомилися, але сказати про це не можете.</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Якщо керівник каже, що втомився, команда чує, що справи погані.</p>
-</div>
-</li>
-<li data-a="r" style="--i: 5; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); min-height: clamp(88px, 16vh, 180px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px)">
-<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--n0); box-shadow: 0 8px 14px -9px rgba(var(--sh), 0.5); color: var(--ink); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">4</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 5px">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Без вас усе зупиняється, тому вихідних у&nbsp;вас немає.</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Ви найсильніший експерт у компанії і водночас її вузьке місце.</p>
-</div>
-</li>
-<li data-a="l" style="--i: 6; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); min-height: clamp(88px, 16vh, 180px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px)">
-<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--n0); box-shadow: 0 8px 14px -9px rgba(var(--sh), 0.5); color: var(--ink); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">5</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 5px">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Ви вже не впевнені, що хочете лишатися на цій посаді.</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Хочеться піти, але страшно втратити дохід і статус.</p>
-</div>
-</li>
-<li data-a="r" style="--i: 7; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); min-height: clamp(88px, 16vh, 180px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px)">
-<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--n0); box-shadow: 0 8px 14px -9px rgba(var(--sh), 0.5); color: var(--ink); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">6</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 5px">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Ви пішли з посади і тепер розбираєтеся, хто ви без неї.</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Разом із посадою зникли звичний розпорядок, статус і половина контактів.</p>
-</div>
+<li class="pg-tile" data-a="r" style="--i: 4; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px); display: flex; flex-direction: column; gap: clamp(8px, 1.6vh, 14px)">
+<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700; border: 2px solid var(--ink); background: var(--n0); box-shadow: 0 8px 14px -9px rgba(var(--sh), 0.5); color: var(--ink)">3</span><h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Щира розмова</h3></div>
+<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; color: var(--ink2)">Тут ви один із восьми. Можна сказати, що втомилися чи заплуталися, а&nbsp;можна мовчки послухати інших і&nbsp;побачити, що ви в&nbsp;цьому не&nbsp;самі.</p>
 </li>
 </ol>
+<div data-a="up" style="--i: 5; display: flex; flex-direction: column; gap: 10px">
+<div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">З чим сюди приходять</div>
+<ul class="pg-chips" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px"><li class="pg-chip">Звільнити людину, з&nbsp;якою починали</li><li class="pg-chip">Без вас усе зупиняється</li><li class="pg-chip">Відчуття, що займаєте чуже місце</li><li class="pg-chip">Втома, якої не&nbsp;покажеш команді</li><li class="pg-chip">Лишатися на посаді чи&nbsp;йти</li></ul>
 </div>
-</div>
-</section>
-
-<section class="pg-screen" id="s3" aria-label="Ви не одні" data-dark style="background: radial-gradient(120% 130% at 0% 0%, var(--dark-a) 0%, var(--dark-b) 60%); color: var(--on-dark)">
-<div class="pg-bokeh" aria-hidden="true">
-<div class="pg-bk" style="left: -9%; top: -14%; width: clamp(203px, 29vw, 493px); --c: var(--ac); --o: 0.17; --dx: 26px; --dy: 22px; --t: 24s; --dl: 0s"></div>
-<div class="pg-bk" style="left: 15%; top: 68%; width: clamp(91px, 13vw, 221px); --c: var(--on-dark); --o: 0.07; --dx: -18px; --dy: -22px; --t: 19s; --dl: -6s"></div>
-<div class="pg-bk" style="left: 37%; top: 9%; width: clamp(42px, 6vw, 102px); --c: var(--ac); --o: 0.3; --dx: 14px; --dy: 18px; --t: 15s; --dl: -3s"></div>
-<div class="pg-bk" style="left: 66%; top: 70%; width: clamp(161px, 23vw, 391px); --c: var(--on-dark-2); --o: 0.07; --dx: -24px; --dy: -18px; --t: 27s; --dl: -12s"></div>
-<div class="pg-bk" style="left: 88%; top: 4%; width: clamp(77px, 11vw, 187px); --c: var(--ac); --o: 0.2; --dx: -16px; --dy: 20px; --t: 18s; --dl: -8s"></div>
-<div class="pg-bk" style="left: 46%; top: 30%; width: clamp(28px, 4vw, 68px); --c: var(--on-dark); --o: 0.14; --dx: 12px; --dy: -14px; --t: 14s; --dl: -5s"></div>
-<div class="pg-bk" style="left: 27%; top: 86%; width: clamp(56px, 8vw, 136px); --c: var(--ac); --o: 0.22; --dx: 16px; --dy: -12px; --t: 16s; --dl: -10s"></div>
-</div>
-<div class="pg-body">
-<div class="pg-in pg-split">
-<h2 data-a="words" style="margin: 0; font-size: var(--f-state); line-height: 1.03; letter-spacing: -0.022em; font-weight: 700"><span style="display: block"><span class="pg-w" style="--w: 0">Так</span> <span class="pg-w" style="--w: 1">буває</span></span>
-<span style="display: block"><span class="pg-w" style="--w: 2">не</span> <span class="pg-w" style="--w: 3">тільки</span></span>
-<span style="display: block"><span class="pg-w" style="--w: 4">у</span> <span class="pg-w" style="--w: 5">вас.</span></span></h2>
-<div data-a="up" style="--i: 4; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(14px, 2.6vh, 26px); padding: clamp(20px, 3.4vh, 40px) clamp(20px, 2.8vw, 40px); border-radius: 24px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 30px 60px -34px rgba(0, 0, 0, 0.7)">
-<div data-a="set" role="img" aria-label="Чому топменеджери українського IT йдуть із компаній: 43,8% через розбіжність у цінностях або культурі, 19,5% через зарплату." style="display: flex; flex-direction: column; gap: clamp(14px, 2.6vh, 26px)">
-<div style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Чому топменеджери українського IT йдуть із компаній</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px">
-<div data-count style="min-width: 2.62em; font-size: clamp(52px, min(6vw, 11vh), 96px); line-height: 1; letter-spacing: -0.03em; font-weight: 700">43,8%</div>
-<div style="flex: 1 1 200px; min-width: 0; font-size: var(--f-lead); line-height: 1.3">через розбіжність у цінностях або культурі</div>
-</div>
-<div style="height: 14px; border-radius: 0 4px 4px 0; background: rgba(255, 255, 255, 0.09)">
-<div class="pg-seg" style="--i: 2; width: 43.8%; height: 100%; border-radius: 0 4px 4px 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 62%), var(--ac)"></div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px">
-<div data-count style="min-width: 2.62em; font-size: clamp(32px, min(3.3vw, 6vh), 50px); line-height: 1; letter-spacing: -0.03em; font-weight: 700">19,5%</div>
-<div style="flex: 1 1 200px; min-width: 0; font-size: var(--f-lead); line-height: 1.3">через зарплату</div>
-</div>
-<div style="height: 14px; border-radius: 0 4px 4px 0; background: rgba(255, 255, 255, 0.09)">
-<div class="pg-seg" style="--i: 5; width: 19.5%; height: 100%; border-radius: 0 4px 4px 0; background: var(--on-dark-2)"></div>
-</div>
-</div>
-</div>
-<p style="margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; font-weight: 700; text-wrap: balance">А про цінності з власником зазвичай не поговориш.</p>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Дослідження Indigo Tech Recruiters і Gidni Executive Search, 2026&nbsp;рік. 210&nbsp;керівників назвали головну причину.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="pg-screen" id="s4" aria-label="Шлях рішення" style="background: linear-gradient(180deg, var(--n1) 0%, var(--n3) 100%); color: var(--ink)">
-<div class="pg-bokeh" aria-hidden="true">
-<div class="pg-bk" style="left: -10%; top: -18%; width: clamp(168px, 24vw, 408px); --c: var(--n0); --o: 0.75; --dx: 22px; --dy: 24px; --t: 26s; --dl: -2s"></div>
-<div class="pg-bk" style="left: 85%; top: 72%; width: clamp(140px, 20vw, 340px); --c: var(--ac); --o: 0.06; --dx: -24px; --dy: -20px; --t: 23s; --dl: -9s"></div>
-</div>
-<div class="pg-body">
-<div class="pg-in" style="display: flex; flex-direction: column; gap: var(--g)">
-<div class="pg-hd">
-<h2 data-a="up" style="--i: 0; margin: 0; font-size: var(--f-h2); line-height: 1.04; letter-spacing: -0.018em; font-weight: 700; text-wrap: balance">Шлях одного рішення</h2>
-<p data-a="up" style="--i: 1; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; flex: 0 1 29em; color: var(--ink2)">За пілот кожен приносить у групу одне своє рішення. Ось що з&nbsp;ним відбувається далі.</p>
-</div>
-<div class="pg-path">
-<div class="pg-spine" aria-hidden="true" style="background: var(--n6)"></div>
-<p class="pg-cap" data-a="up" style="--i: 2; margin: 0; padding: 9px 18px; border-radius: 999px; background: var(--n0); box-shadow: inset 0 0 0 1px rgba(var(--sh), 0.1), 0 10px 18px -14px rgba(var(--sh), 0.45); font-size: var(--f-body); line-height: 1.3"><strong>Ви приходите</strong> з рішенням, яке тижнями крутите в голові наодинці.</p>
-<ol class="pg-steps">
-<li class="pg-row pg-l">
-<div class="pg-node" data-a="zoom" aria-hidden="true" style="--i: 3; width: 40px; height: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 16px; line-height: 1; font-weight: 700; background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 62%), var(--ac); box-shadow: 0 8px 14px -8px rgba(var(--sh), 0.55); color: var(--ac-ink)">1</div>
-<div class="pg-card" data-a="l" style="--i: 3; max-width: 34em; display: flex; flex-direction: column; gap: 3px; font-size: var(--f-step); line-height: 1.42">
-<div style="color: var(--muted)">Ви і ведучий<span class="pg-when"> · 45&nbsp;хв, за тиждень до зустрічі</span></div>
-<h3 style="margin: 0; font-size: 1.33em; line-height: 1.18; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Особиста зустріч зі мною</h3>
-<p class="pg-x4" style="margin: 0; color: var(--ink2); text-wrap: pretty">Відділяємо факти від припущень і формулюємо одне питання до групи.</p>
-</div>
-<div class="pg-side" data-a="r" style="--i: 3; flex-direction: column; gap: 2px; font-size: var(--f-step); line-height: 1.42">
-<span style="font-size: 2.3em; line-height: 1; letter-spacing: -0.02em; font-weight: 700; color: var(--n9)">45&nbsp;хв</span>
-<span style="color: var(--muted)">за тиждень до зустрічі</span>
-</div>
-</li>
-<li class="pg-row pg-r">
-<div class="pg-node" data-a="zoom" aria-hidden="true" style="--i: 4; width: 40px; height: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 16px; line-height: 1; font-weight: 700; background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 62%), var(--ac); box-shadow: 0 8px 14px -8px rgba(var(--sh), 0.55); color: var(--ac-ink)">2</div>
-<div class="pg-card" data-a="r" style="--i: 4; max-width: 34em; display: flex; flex-direction: column; gap: 3px; font-size: var(--f-step); line-height: 1.42">
-<div style="color: var(--muted)">Ви<span class="pg-when"> · 5&nbsp;хв, далі на зустрічі групи</span></div>
-<h3 style="margin: 0; font-size: 1.33em; line-height: 1.18; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Ви розповідаєте ситуацію</h3>
-<p class="pg-x4" style="margin: 0; color: var(--ink2); text-wrap: pretty">Що сталося, що на кону і яке рішення ви зважуєте.</p>
-</div>
-<div class="pg-side" data-a="l" style="--i: 4; flex-direction: column; gap: 2px; font-size: var(--f-step); line-height: 1.42">
-<span style="font-size: 2.3em; line-height: 1; letter-spacing: -0.02em; font-weight: 700; color: var(--n9)">5&nbsp;хв</span>
-<span style="color: var(--muted)">далі на зустрічі групи</span>
-</div>
-</li>
-<li class="pg-row pg-l">
-<div class="pg-node" data-a="zoom" aria-hidden="true" style="--i: 5; width: 40px; height: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 16px; line-height: 1; font-weight: 700; border: 2px solid var(--ink); background: var(--n0); color: var(--ink)">3</div>
-<div class="pg-card" data-a="l" style="--i: 5; max-width: 34em; display: flex; flex-direction: column; gap: 3px; font-size: var(--f-step); line-height: 1.42">
-<div style="color: var(--muted)">Група<span class="pg-when"> · 8&nbsp;хв</span></div>
-<h3 style="margin: 0; font-size: 1.33em; line-height: 1.18; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Група розпитує</h3>
-<p class="pg-x4" style="margin: 0; color: var(--ink2); text-wrap: pretty">Тільки запитання, щоб зрозуміти картину. Порад ще ніхто не дає.</p>
-</div>
-<div class="pg-side" data-a="r" style="--i: 5; flex-direction: column; gap: 2px; font-size: var(--f-step); line-height: 1.42">
-<span style="font-size: 2.3em; line-height: 1; letter-spacing: -0.02em; font-weight: 700; color: var(--n9)">8&nbsp;хв</span>
-</div>
-</li>
-<li class="pg-row pg-r">
-<div class="pg-node" data-a="zoom" aria-hidden="true" style="--i: 6; width: 40px; height: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 16px; line-height: 1; font-weight: 700; border: 2px solid var(--ink); background: var(--n0); color: var(--ink)">4</div>
-<div class="pg-card" data-a="r" style="--i: 6; max-width: 34em; display: flex; flex-direction: column; gap: 3px; font-size: var(--f-step); line-height: 1.42">
-<div style="color: var(--muted)">Група<span class="pg-when"> · 16&nbsp;хв</span></div>
-<h3 style="margin: 0; font-size: 1.33em; line-height: 1.18; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Семеро розповідають, як було в них</h3>
-<p class="pg-x4" style="margin: 0; color: var(--ink2); text-wrap: pretty">Що робили в схожій ситуації, що спрацювало і про що шкодують.</p>
-</div>
-<div class="pg-side" data-a="l" style="--i: 6; flex-direction: column; gap: 2px; font-size: var(--f-step); line-height: 1.42">
-<span style="font-size: 2.3em; line-height: 1; letter-spacing: -0.02em; font-weight: 700; color: var(--n9)">16&nbsp;хв</span>
-</div>
-</li>
-<li class="pg-row pg-l">
-<div class="pg-node" data-a="zoom" aria-hidden="true" style="--i: 7; width: 40px; height: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 16px; line-height: 1; font-weight: 700; border: 2px dashed var(--muted); background: var(--n1); color: var(--muted)">5</div>
-<div class="pg-card" data-a="l" style="--i: 7; max-width: 34em; display: flex; flex-direction: column; gap: 3px; font-size: var(--f-step); line-height: 1.42">
-<div style="color: var(--muted)">Ведучий<span class="pg-when"> · 5&nbsp;хв</span></div>
-<h3 style="margin: 0; font-size: 1.33em; line-height: 1.18; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Я кажу, які бачу варіанти</h3>
-<p class="pg-x4" style="margin: 0; color: var(--ink2); text-wrap: pretty">І яка ціна кожного: у&nbsp;грошах, часі та стосунках. Рішення лишається за вами.</p>
-</div>
-<div class="pg-side" data-a="r" style="--i: 7; flex-direction: column; gap: 2px; font-size: var(--f-step); line-height: 1.42">
-<span style="font-size: 2.3em; line-height: 1; letter-spacing: -0.02em; font-weight: 700; color: var(--n9)">5&nbsp;хв</span>
-</div>
-</li>
-<li class="pg-row pg-r">
-<div class="pg-node" data-a="zoom" aria-hidden="true" style="--i: 8; width: 40px; height: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 16px; line-height: 1; font-weight: 700; background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 62%), var(--ac); box-shadow: 0 8px 14px -8px rgba(var(--sh), 0.55); color: var(--ac-ink)">6</div>
-<div class="pg-card" data-a="r" style="--i: 8; max-width: 34em; display: flex; flex-direction: column; gap: 3px; font-size: var(--f-step); line-height: 1.42">
-<div style="color: var(--muted)">Ви<span class="pg-when"> · 4&nbsp;хв</span></div>
-<h3 style="margin: 0; font-size: 1.33em; line-height: 1.18; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Ви кажете, що берете</h3>
-<p class="pg-x4" style="margin: 0; color: var(--ink2); text-wrap: pretty">І називаєте один крок на найближчі два тижні.</p>
-</div>
-<div class="pg-side" data-a="l" style="--i: 8; flex-direction: column; gap: 2px; font-size: var(--f-step); line-height: 1.42">
-<span style="font-size: 2.3em; line-height: 1; letter-spacing: -0.02em; font-weight: 700; color: var(--n9)">4&nbsp;хв</span>
-</div>
-</li>
-</ol>
-<p class="pg-cap" data-a="up" style="--i: 9; margin: 0; padding: 9px 18px; border-radius: 999px; background: linear-gradient(180deg, var(--dark-a) 0%, var(--dark-b) 72%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 20px -14px rgba(var(--sh), 0.7); color: var(--on-dark); font-size: var(--f-body); line-height: 1.3"><strong>Ви йдете</strong> з варіантами, ціною кожного і першим кроком.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="pg-screen" id="s5" aria-label="Дві години" style="background: linear-gradient(180deg, var(--tint-a) 0%, var(--tint-b) 100%); color: var(--ink)">
-<div class="pg-bokeh" aria-hidden="true">
-<div style="position: absolute; right: -9%; top: 50%; width: clamp(280px, 40vw, 640px); aspect-ratio: 1 / 1; box-sizing: border-box; transform: translateY(-50%); border: clamp(26px, 4vw, 62px) solid color-mix(in srgb, var(--dark-a) 9%, transparent); border-radius: 50%"></div>
-<div class="pg-bk" style="left: 62%; top: 8%; width: clamp(91px, 13vw, 221px); --c: var(--n0); --o: 0.6; --dx: -20px; --dy: 22px; --t: 21s; --dl: -3s"></div>
-<div class="pg-bk" style="left: 80%; top: 58%; width: clamp(133px, 19vw, 323px); --c: var(--ac); --o: 0.1; --dx: -26px; --dy: -18px; --t: 25s; --dl: -8s"></div>
-<div class="pg-bk" style="left: 48%; top: 72%; width: clamp(49px, 7vw, 119px); --c: var(--n0); --o: 0.7; --dx: 16px; --dy: -16px; --t: 16s; --dl: -5s"></div>
-<div class="pg-bk" style="left: -6%; top: 72%; width: clamp(119px, 17vw, 289px); --c: var(--dark-a); --o: 0.06; --dx: 22px; --dy: -22px; --t: 23s; --dl: -12s"></div>
-<div class="pg-bk" style="left: 72%; top: 36%; width: clamp(35px, 5vw, 85px); --c: var(--ac); --o: 0.16; --dx: 12px; --dy: 16px; --t: 14s; --dl: -6s"></div>
-</div>
-<div class="pg-body">
-<div class="pg-in" style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--g)">
-<h2 data-a="words" style="margin: 0; font-size: var(--f-state); line-height: 1.03; letter-spacing: -0.022em; font-weight: 700"><span style="display: block"><span class="pg-w" style="--w: 0">Дві</span> <span class="pg-w" style="--w: 1">години,</span></span>
-<span style="display: block"><span class="pg-w" style="--w: 2">коли</span> <span class="pg-w" style="--w: 3">від</span> <span class="pg-w" style="--w: 4">вас</span> <span class="pg-w" style="--w: 5">не</span> <span class="pg-w" style="--w: 6">чекають</span></span>
-<span style="display: block"><span class="pg-w" style="--w: 7">відповідей.</span></span></h2>
-<p data-a="up" style="--i: 9; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; max-width: 27em; color: var(--ink2)">Тут ви один із восьми. Можна сказати «я&nbsp;не&nbsp;знаю» і нічого не втратити.</p>
-</div>
-</div>
-</section>
-
-<section class="pg-screen" id="s6" aria-label="Зустріч зсередини" style="background: linear-gradient(180deg, var(--n1) 0%, var(--n3) 100%); color: var(--ink)">
-<div class="pg-bokeh" aria-hidden="true">
-<div class="pg-bk" style="left: 82%; top: -26%; width: clamp(175px, 25vw, 425px); --c: var(--n0); --o: 0.75; --dx: -22px; --dy: 24px; --t: 25s; --dl: -6s"></div>
-<div class="pg-bk" style="left: -8%; top: 72%; width: clamp(126px, 18vw, 306px); --c: var(--ac); --o: 0.06; --dx: 22px; --dy: -18px; --t: 22s; --dl: -1s"></div>
-</div>
-<div class="pg-body">
-<div class="pg-in" style="display: flex; flex-direction: column; gap: var(--g)">
-<div class="pg-hd">
-<h2 data-a="up" style="--i: 0; margin: 0; font-size: var(--f-h2); line-height: 1.04; letter-spacing: -0.018em; font-weight: 700; text-wrap: balance">Одна зустріч зсередини</h2>
-<p data-a="up" style="--i: 1; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; flex: 0 1 30em; color: var(--ink2)">Дві години онлайн, дві третини часу йдуть на розбори. Перша зустріч довша: на ній ще знайомимося.</p>
-</div>
-<div data-a="set" style="display: flex; flex-direction: column; gap: 8px">
-<div role="img" aria-label="Зустріч на 120 хвилин: дилема 8 хвилин, три цифри 10, розбір 40, пауза 5, розбір 40, практика в трійках 12, наступний крок 5." style="display: flex; gap: 2px; height: clamp(34px, 5.8vh, 54px); font-size: var(--f-body); line-height: 1; font-weight: 700">
-<div class="pg-seg" style="--i: 0; flex: 8 1 0; display: flex; align-items: center; justify-content: center; min-width: 0; background: var(--n6); color: var(--ink); border-radius: 10px 0 0 10px">1</div>
-<div class="pg-seg" style="--i: 1; flex: 10 1 0; display: flex; align-items: center; justify-content: center; min-width: 0; background: var(--n6); color: var(--ink)">2</div>
-<div class="pg-seg" style="--i: 2; flex: 40 1 0; display: flex; align-items: center; justify-content: center; min-width: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 62%), var(--ac); color: var(--ac-ink)">3</div>
-<div class="pg-seg" style="--i: 3; flex: 5 1 0; display: flex; align-items: center; justify-content: center; min-width: 0; background: var(--n0); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(var(--sh), 0.08)"></div>
-<div class="pg-seg" style="--i: 4; flex: 40 1 0; display: flex; align-items: center; justify-content: center; min-width: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 62%), var(--ac); color: var(--ac-ink)">3</div>
-<div class="pg-seg" style="--i: 5; flex: 12 1 0; display: flex; align-items: center; justify-content: center; min-width: 0; background: var(--n6); color: var(--ink)">4</div>
-<div class="pg-seg" style="--i: 6; flex: 5 1 0; display: flex; align-items: center; justify-content: center; min-width: 0; background: var(--n6); color: var(--ink); border-radius: 0 10px 10px 0">5</div>
-</div>
-<div aria-hidden="true" style="display: flex; gap: 2px; font-size: var(--f-small); line-height: 1.3; color: var(--muted); white-space: nowrap">
-<div style="flex: 8 1 0; min-width: 0">0:00</div>
-<div style="flex: 10 1 0; min-width: 0"></div>
-<div style="flex: 40 1 0; min-width: 0"></div>
-<div style="flex: 5 1 0; min-width: 0; display: flex; justify-content: center">пауза</div>
-<div style="flex: 40 1 0; min-width: 0"></div>
-<div style="flex: 12 1 0; min-width: 0"></div>
-<div style="flex: 5 1 0; min-width: 0; display: flex; justify-content: flex-end">2:00</div>
-</div>
-</div>
+<details class="pg-more" data-a="up" style="--i: 6; --ln: var(--n6)">
+<summary>Як минає одна зустріч</summary>
+<div class="pg-more-in">
 <ol class="pg-g5" style="list-style: none; margin: 0; padding: 0">
-<li data-a="l" style="--i: 4; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; align-items: flex-start; gap: 10px">
-<span aria-hidden="true" style="flex: 0 0 26px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--n6); color: var(--ink); font-size: 14px; line-height: 1; font-weight: 700">1</span>
-<h3 style="margin: 0; font-size: clamp(17.5px, min(1.42vw, 2.6vh), 21px); line-height: 1.24; letter-spacing: -0.005em; font-weight: 700">Дилема</h3>
-</div>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)"><strong>8&nbsp;хв.</strong> Управлінська ситуація без правильної відповіді. Усі голосують анонімно.</p>
-</li>
-<li data-a="l" style="--i: 5; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; align-items: flex-start; gap: 10px">
-<span aria-hidden="true" style="flex: 0 0 26px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--n6); color: var(--ink); font-size: 14px; line-height: 1; font-weight: 700">2</span>
-<h3 style="margin: 0; font-size: clamp(17.5px, min(1.42vw, 2.6vh), 21px); line-height: 1.24; letter-spacing: -0.005em; font-weight: 700">Три цифри</h3>
-</div>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)"><strong>10&nbsp;хв.</strong> Кожен оцінює від 0 до 10 роботу, сили й життя поза роботою.</p>
-</li>
-<li data-a="up" style="--i: 6; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; align-items: flex-start; gap: 10px">
-<span aria-hidden="true" style="flex: 0 0 26px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 62%), var(--ac); color: var(--ac-ink); font-size: 14px; line-height: 1; font-weight: 700">3</span>
-<h3 style="margin: 0; font-size: clamp(17.5px, min(1.42vw, 2.6vh), 21px); line-height: 1.24; letter-spacing: -0.005em; font-weight: 700">Два розбори</h3>
-</div>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)"><strong>По 40&nbsp;хв.</strong> Двоє учасників розбирають із групою свої рішення.</p>
-</li>
-<li data-a="r" style="--i: 7; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; align-items: flex-start; gap: 10px">
-<span aria-hidden="true" style="flex: 0 0 26px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--n6); color: var(--ink); font-size: 14px; line-height: 1; font-weight: 700">4</span>
-<h3 style="margin: 0; font-size: clamp(17.5px, min(1.42vw, 2.6vh), 21px); line-height: 1.24; letter-spacing: -0.005em; font-weight: 700">Практика в трійках</h3>
-</div>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)"><strong>12&nbsp;хв.</strong> Репетиція складної розмови, яка в&nbsp;когось попереду.</p>
-</li>
-<li data-a="r" style="--i: 8; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; align-items: flex-start; gap: 10px">
-<span aria-hidden="true" style="flex: 0 0 26px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--n6); color: var(--ink); font-size: 14px; line-height: 1; font-weight: 700">5</span>
-<h3 style="margin: 0; font-size: clamp(17.5px, min(1.42vw, 2.6vh), 21px); line-height: 1.24; letter-spacing: -0.005em; font-weight: 700">Наступний крок</h3>
-</div>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)"><strong>5&nbsp;хв.</strong> Кожен називає одну річ, яку зробить за два тижні.</p>
-</li>
+<li style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: var(--f-body); line-height: 1.24; font-weight: 700">1. Дилема</h3><p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)"><strong>8&nbsp;хв.</strong> Управлінська ситуація без правильної відповіді. Усі голосують анонімно.</p></li>
+<li style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: var(--f-body); line-height: 1.24; font-weight: 700">2. Три цифри</h3><p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)"><strong>10&nbsp;хв.</strong> Кожен оцінює від 0 до 10 роботу, сили й&nbsp;життя поза роботою.</p></li>
+<li style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: var(--f-body); line-height: 1.24; font-weight: 700">3. Два розбори</h3><p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)"><strong>По 40&nbsp;хв.</strong> Автор розповідає ситуацію, група розпитує, семеро діляться досвідом, я називаю варіанти та їхню ціну.</p></li>
+<li style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: var(--f-body); line-height: 1.24; font-weight: 700">4. Практика в трійках</h3><p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)"><strong>12&nbsp;хв.</strong> Репетиція складної розмови, яка в&nbsp;когось попереду.</p></li>
+<li style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: var(--f-body); line-height: 1.24; font-weight: 700">5. Наступний крок</h3><p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)"><strong>5&nbsp;хв.</strong> Кожен називає одну річ, яку зробить за два тижні.</p></li>
 </ol>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: clamp(8px, 1vw, 14px)">
-<li data-a="up" style="--i: 9; flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--dark-a) 0%, var(--dark-b) 72%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 22px 36px -24px rgba(var(--sh), 0.7); color: var(--on-dark); border-radius: 16px; padding: clamp(10px, 1.8vh, 18px) clamp(14px, 1.4vw, 22px)">
-<div style="display: flex; align-items: baseline; gap: 7px"><span style="font-size: clamp(24px, min(2.4vw, 4.3vh), 36px); line-height: 1; letter-spacing: -0.02em; font-weight: 700">7</span><span style="font-size: var(--f-body); line-height: 1.2; font-weight: 700">січня</span></div>
-<div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">3&nbsp;години, знайомство</div>
-</li>
-<li data-a="up" style="--i: 10; flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); border-radius: 16px; padding: clamp(10px, 1.8vh, 18px) clamp(14px, 1.4vw, 22px)">
-<div style="display: flex; align-items: baseline; gap: 7px"><span style="font-size: clamp(24px, min(2.4vw, 4.3vh), 36px); line-height: 1; letter-spacing: -0.02em; font-weight: 700">21</span><span style="font-size: var(--f-body); line-height: 1.2; font-weight: 700">січня</span></div>
-<div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">2&nbsp;години</div>
-</li>
-<li data-a="up" style="--i: 11; flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); border-radius: 16px; padding: clamp(10px, 1.8vh, 18px) clamp(14px, 1.4vw, 22px)">
-<div style="display: flex; align-items: baseline; gap: 7px"><span style="font-size: clamp(24px, min(2.4vw, 4.3vh), 36px); line-height: 1; letter-spacing: -0.02em; font-weight: 700">4</span><span style="font-size: var(--f-body); line-height: 1.2; font-weight: 700">лютого</span></div>
-<div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">2&nbsp;години</div>
-</li>
-<li data-a="up" style="--i: 12; flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); border-radius: 16px; padding: clamp(10px, 1.8vh, 18px) clamp(14px, 1.4vw, 22px)">
-<div style="display: flex; align-items: baseline; gap: 7px"><span style="font-size: clamp(24px, min(2.4vw, 4.3vh), 36px); line-height: 1; letter-spacing: -0.02em; font-weight: 700">18</span><span style="font-size: var(--f-body); line-height: 1.2; font-weight: 700">лютого</span></div>
-<div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">2&nbsp;години</div>
-</li>
-<li data-a="up" style="--i: 13; flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); border-radius: 16px; padding: clamp(10px, 1.8vh, 18px) clamp(14px, 1.4vw, 22px)">
-<div style="display: flex; align-items: baseline; gap: 7px"><span style="font-size: clamp(24px, min(2.4vw, 4.3vh), 36px); line-height: 1; letter-spacing: -0.02em; font-weight: 700">4</span><span style="font-size: var(--f-body); line-height: 1.2; font-weight: 700">березня</span></div>
-<div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">2&nbsp;години, підсумок</div>
-</li>
-</ol>
-<p data-a="up" style="--i: 14; margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">П’ять четвергів, раз на два тижні. Зустрічі українською, час узгодимо з групою.</p>
+<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted); margin-top: 12px">До свого розбору готуємося вдвох: 45&nbsp;хвилин за тиждень до зустрічі. Перша зустріч триває три години, бо на ній ще знайомимося.</p>
 </div>
+</details>
 </div>
 </div>
 </section>
 
-<section class="pg-screen" id="s7" aria-label="Правила" data-dark style="background: radial-gradient(120% 130% at 0% 0%, var(--dark-a) 0%, var(--dark-b) 60%); color: var(--on-dark)">
+<section class="pg-screen" id="s3" aria-label="Формат і правила" data-dark style="background: radial-gradient(120% 130% at 0% 0%, var(--dark-a) 0%, var(--dark-b) 60%); color: var(--on-dark)">
 <div class="pg-bokeh" aria-hidden="true">
 <div class="pg-bk" style="left: 80%; top: -20%; width: clamp(168px, 24vw, 408px); --c: var(--ac); --o: 0.13; --dx: -24px; --dy: 24px; --t: 25s; --dl: -4s"></div>
 <div class="pg-bk" style="left: -10%; top: 70%; width: clamp(140px, 20vw, 340px); --c: var(--on-dark-2); --o: 0.06; --dx: 24px; --dy: -20px; --t: 23s; --dl: -10s"></div>
@@ -603,58 +391,45 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <div class="pg-body">
 <div class="pg-in" style="display: flex; flex-direction: column; gap: var(--g)">
 <div class="pg-hd">
-<h2 data-a="up" style="--i: 0; margin: 0; font-size: var(--f-h2); line-height: 1.04; letter-spacing: -0.018em; font-weight: 700; text-wrap: balance">Правила групи</h2>
-<p data-a="up" style="--i: 1; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; flex: 0 1 27em; color: var(--on-dark-2)">Кожен учасник письмово погоджується з ними до першої зустрічі.</p>
+<h2 data-a="up" style="--i: 0; margin: 0; font-size: var(--f-h2); line-height: 1.04; letter-spacing: -0.018em; font-weight: 700; text-wrap: balance">П’ять четвергів і&nbsp;три правила</h2>
+<p data-a="up" style="--i: 1; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; flex: 0 1 27em; color: var(--on-dark-2)">Раз на два тижні, онлайн, українською. Перша зустріч триває три години, решта по&nbsp;дві. Час узгодимо з&nbsp;групою.</p>
 </div>
-<ol class="pg-g2" style="list-style: none; margin: 0; padding: 0">
-<li data-a="l" style="--i: 2; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 22px 36px -24px rgba(0, 0, 0, 0.55); min-height: clamp(88px, 16vh, 180px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px)">
-<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255, 255, 255, 0.5); border-radius: 50%; background: rgba(255, 255, 255, 0.07); color: var(--on-dark); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">1</span>
+<ol class="pg-dates">
+<li class="pg-date pg-date-1" data-a="up" style="--i: 2"><b><span>7</span><i>січня</i></b><small>3&nbsp;години, знайомство</small></li>
+<li class="pg-date" data-a="up" style="--i: 3"><b><span>21</span><i>січня</i></b><small>2&nbsp;години</small></li>
+<li class="pg-date" data-a="up" style="--i: 4"><b><span>4</span><i>лютого</i></b><small>2&nbsp;години</small></li>
+<li class="pg-date" data-a="up" style="--i: 5"><b><span>18</span><i>лютого</i></b><small>2&nbsp;години</small></li>
+<li class="pg-date" data-a="up" style="--i: 6"><b><span>4</span><i>березня</i></b><small>2&nbsp;години, підсумок</small></li>
+</ol>
+<ol class="pg-g3" style="list-style: none; margin: 0; padding: 0; column-gap: clamp(12px, 1.4vw, 20px); align-items: stretch">
+<li class="pg-tile" data-a="l" style="--i: 7; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 22px 36px -24px rgba(0, 0, 0, 0.55); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px)">
+<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700; border: 2px solid rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.07); color: var(--on-dark)">1</span>
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 5px">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Сказане на зустрічах лишається між учасниками.</h3>
+<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Сказане лишається між учасниками.</h3>
 <p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Імена, компанії та деталі назовні не виходять.</p>
 </div>
 </li>
-<li data-a="r" style="--i: 3; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 22px 36px -24px rgba(0, 0, 0, 0.55); min-height: clamp(88px, 16vh, 180px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px)">
-<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255, 255, 255, 0.5); border-radius: 50%; background: rgba(255, 255, 255, 0.07); color: var(--on-dark); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">2</span>
+<li class="pg-tile" data-a="up" style="--i: 8; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 22px 36px -24px rgba(0, 0, 0, 0.55); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px)">
+<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700; border: 2px solid rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.07); color: var(--on-dark)">2</span>
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 5px">
 <h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Жодного запису.</h3>
 <p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Ні відео, ні диктофона, ні AI-нотаток.</p>
 </div>
 </li>
-<li data-a="l" style="--i: 4; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 22px 36px -24px rgba(0, 0, 0, 0.55); min-height: clamp(88px, 16vh, 180px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px)">
-<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255, 255, 255, 0.5); border-radius: 50%; background: rgba(255, 255, 255, 0.07); color: var(--on-dark); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">3</span>
+<li class="pg-tile" data-a="r" style="--i: 9; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 22px 36px -24px rgba(0, 0, 0, 0.55); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px)">
+<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700; border: 2px solid rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.07); color: var(--on-dark)">3</span>
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 5px">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">На зустрічах ніхто нічого не продає.</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Ні послуг, ні вакансій, ні проєктів. Про спільні справи домовляються окремо.</p>
-</div>
-</li>
-<li data-a="r" style="--i: 5; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 22px 36px -24px rgba(0, 0, 0, 0.55); min-height: clamp(88px, 16vh, 180px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px)">
-<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255, 255, 255, 0.5); border-radius: 50%; background: rgba(255, 255, 255, 0.07); color: var(--on-dark); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">4</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 5px">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Можна не відповідати.</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Ніхто не тисне і не вимагає відвертості.</p>
-</div>
-</li>
-<li data-a="l" style="--i: 6; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 22px 36px -24px rgba(0, 0, 0, 0.55); min-height: clamp(88px, 16vh, 180px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px)">
-<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255, 255, 255, 0.5); border-radius: 50%; background: rgba(255, 255, 255, 0.07); color: var(--on-dark); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">5</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 5px">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Усі п’ять дат бронюємо заздалегідь.</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Якщо вже знаєте, що пропустите дві зустрічі, краще дочекатися наступного набору.</p>
-</div>
-</li>
-<li data-a="r" style="--i: 7; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 22px 36px -24px rgba(0, 0, 0, 0.55); min-height: clamp(88px, 16vh, 180px); display: flex; align-items: center; gap: clamp(14px, 1.5vw, 22px); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px)">
-<span aria-hidden="true" style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255, 255, 255, 0.5); border-radius: 50%; background: rgba(255, 255, 255, 0.07); color: var(--on-dark); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">6</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 5px">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Чат лише для організаційних питань.</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Усі розмови відбуваються на зустрічах.</p>
+<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Ніхто нічого не&nbsp;продає.</h3>
+<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Ні послуг, ні вакансій, ні проєктів. Я&nbsp;теж.</p>
 </div>
 </li>
 </ol>
+<p data-a="up" style="--i: 10; margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; max-width: 62em; color: var(--on-dark-2)">Ще домовляємося: можна не відповідати, усі п’ять дат бронюємо заздалегідь, чат лише для організаційних питань. Із&nbsp;правилами кожен письмово погоджується до першої зустрічі.</p>
 </div>
 </div>
 </section>
 
-<section class="pg-screen" id="s8" aria-label="Хто поруч" style="background: linear-gradient(180deg, var(--n1) 0%, var(--n3) 100%); color: var(--ink)">
+<section class="pg-screen" id="s4" aria-label="Хто поруч" style="background: linear-gradient(180deg, var(--n1) 0%, var(--n3) 100%); color: var(--ink)">
 <div class="pg-bokeh" aria-hidden="true">
 <div class="pg-bk" style="left: -9%; top: -22%; width: clamp(161px, 23vw, 391px); --c: var(--n0); --o: 0.75; --dx: 22px; --dy: 24px; --t: 24s; --dl: -3s"></div>
 <div class="pg-bk" style="left: 85%; top: 74%; width: clamp(133px, 19vw, 323px); --c: var(--ac); --o: 0.055; --dx: -22px; --dy: -18px; --t: 26s; --dl: -12s"></div>
@@ -663,37 +438,35 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <div class="pg-in" style="display: flex; flex-direction: column; gap: var(--g)">
 <div class="pg-hd">
 <h2 data-a="up" style="--i: 0; margin: 0; font-size: var(--f-h2); line-height: 1.04; letter-spacing: -0.018em; font-weight: 700; text-wrap: balance">Хто буде поруч</h2>
-<p data-a="up" style="--i: 1; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; flex: 0 1 31em; color: var(--ink2)">Користь від такої групи залежить від того, хто в ній. Тому з кожним кандидатом я спершу говорю сам, і місце отримують не всі.</p>
+<p data-a="up" style="--i: 1; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; flex: 0 1 31em; color: var(--ink2)">Із&nbsp;кожним кандидатом я спершу говорю сам, і&nbsp;місце отримують не всі.</p>
 </div>
 <div class="pg-g2">
 <div data-a="l" style="--i: 2; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px); display: flex; flex-direction: column; gap: clamp(8px, 1.8vh, 16px)">
 <h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Кого я шукаю</h3>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(6px, 1.3vh, 12px); font-size: var(--f-body); line-height: 1.42">
-<li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="min-width: 0">CEO, засновників і співвласників, а також топменеджерів, які підпорядковуються першій особі.</span></li>
-<li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="min-width: 0">Людей, які керують командами щонайменше три роки.</span></li>
-<li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="min-width: 0">Тих, у кого в компанії чи напрямі від 20&nbsp;людей.</span></li>
-<li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="min-width: 0">Тих, хто готовий і розповідати про своє, і слухати інших.</span></li>
+<li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="min-width: 0">CEO, засновників і&nbsp;топменеджерів, які відповідають за людей і&nbsp;гроші.</span></li>
+<li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="min-width: 0">Тих, хто керує командами від трьох років і&nbsp;має від 20&nbsp;людей у&nbsp;компанії чи напрямі.</span></li>
+<li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="min-width: 0">Тих, хто готовий і&nbsp;розповідати про своє, і&nbsp;слухати інших.</span></li>
 </ul>
 </div>
 <div data-a="r" style="--i: 3; box-sizing: border-box; border-radius: 20px; padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px); box-shadow: inset 0 0 0 1.5px var(--n6); display: flex; flex-direction: column; gap: clamp(8px, 1.8vh, 16px)">
 <h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Кому група не підійде</h3>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(6px, 1.3vh, 12px); font-size: var(--f-body); line-height: 1.42">
-<li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="8.25" style="stroke: var(--n8)" stroke-width="1.5"></circle><path d="M5.8 9h6.4" style="stroke: var(--muted)" stroke-width="1.8" stroke-linecap="round"></path></svg><span style="min-width: 0">Тим, у кого все гаразд і немає питань до себе. Вам буде нудно.</span></li>
 <li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="8.25" style="stroke: var(--n8)" stroke-width="1.5"></circle><path d="M5.8 9h6.4" style="stroke: var(--muted)" stroke-width="1.8" stroke-linecap="round"></path></svg><span style="min-width: 0">Тим, хто шукає клієнтів, підрядників чи інвесторів.</span></li>
-<li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="8.25" style="stroke: var(--n8)" stroke-width="1.5"></circle><path d="M5.8 9h6.4" style="stroke: var(--muted)" stroke-width="1.8" stroke-linecap="round"></path></svg><span style="min-width: 0">Тим, кому зараз настільки важко, що потрібен психотерапевт. Краще почати з нього.</span></li>
-<li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="8.25" style="stroke: var(--n8)" stroke-width="1.5"></circle><path d="M5.8 9h6.4" style="stroke: var(--muted)" stroke-width="1.8" stroke-linecap="round"></path></svg><span style="min-width: 0">Тим, чий колега або прямий конкурент уже в групі.</span></li>
+<li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="8.25" style="stroke: var(--n8)" stroke-width="1.5"></circle><path d="M5.8 9h6.4" style="stroke: var(--muted)" stroke-width="1.8" stroke-linecap="round"></path></svg><span style="min-width: 0">Тим, кому зараз потрібен психотерапевт. Краще почати з&nbsp;нього.</span></li>
+<li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="8.25" style="stroke: var(--n8)" stroke-width="1.5"></circle><path d="M5.8 9h6.4" style="stroke: var(--muted)" stroke-width="1.8" stroke-linecap="round"></path></svg><span style="min-width: 0">Тим, чий колега або прямий конкурент уже в&nbsp;групі.</span></li>
 </ul>
 </div>
 </div>
 <div data-a="up" style="--i: 5; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--dark-a) 0%, var(--dark-b) 72%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 22px 36px -24px rgba(var(--sh), 0.7); color: var(--on-dark); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px">
 <h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance; flex: 0 1 auto">До оплати ви знатимете, хто ще в групі.</h3>
-<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; flex: 1 1 26em; min-width: 0; color: var(--on-dark-2)">Коли зберу склад, розповім про кожного учасника: роль, галузь і масштаб компанії, без імен. Якщо склад вам не підійде, ви просто не платите.</p>
+<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; flex: 1 1 26em; min-width: 0; color: var(--on-dark-2)">Розповім про кожного: роль, галузь і&nbsp;масштаб компанії, без імен. Якщо склад вам не підійде, ви не&nbsp;платите.</p>
 </div>
 </div>
 </div>
 </section>
 
-<section class="pg-screen" id="s9" aria-label="Хто веде" data-dark style="background: radial-gradient(120% 130% at 0% 0%, var(--dark-a) 0%, var(--dark-b) 60%); color: var(--on-dark)">
+<section class="pg-screen" id="s5" aria-label="Хто веде" data-dark style="background: radial-gradient(120% 130% at 0% 0%, var(--dark-a) 0%, var(--dark-b) 60%); color: var(--on-dark)">
 <div class="pg-bokeh" aria-hidden="true">
 <div class="pg-bk" style="left: -8%; top: 68%; width: clamp(147px, 21vw, 357px); --c: var(--ac); --o: 0.12; --dx: 22px; --dy: -22px; --t: 24s; --dl: -5s"></div>
 <div class="pg-bk" style="left: 40%; top: -24%; width: clamp(140px, 20vw, 340px); --c: var(--on-dark-2); --o: 0.05; --dx: -18px; --dy: 22px; --t: 26s; --dl: -11s"></div>
@@ -702,9 +475,9 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <div class="pg-body">
 <div class="pg-in pg-split pg-s32">
 <div style="min-width: 0; display: flex; flex-direction: column; gap: clamp(10px, 2vh, 18px)">
-<h2 data-a="up" style="--i: 0; margin: 0; font-size: var(--f-h2); line-height: 1.04; letter-spacing: -0.018em; font-weight: 700; text-wrap: balance">Хто веде</h2>
+<div data-a="up" style="--i: 0; display: flex; align-items: center; gap: 14px"><picture class="pg-ava"><source srcset="host.webp" type="image/webp"><img src="host.jpg" alt="" width="64" height="64" decoding="async"></picture><h2 style="margin: 0; font-size: var(--f-h2); line-height: 1.04; letter-spacing: -0.018em; font-weight: 700; text-wrap: balance">Хто веде</h2></div>
 <p data-a="up" style="--i: 1; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; max-width: 31em"><strong>Нікіта Конєв.</strong> 13&nbsp;років в EdTech. Останні два в Neoversity: прийшов комерційним директором, пішов із посади CEO.</p>
-<p data-a="up" style="--i: 2; margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; max-width: 36em; color: var(--on-dark-2)">Пішов у вересні, сам і в нікуди. Два роки стежив, щоб у команди були сили, і забув глянути на власну батарейку. Тоді й зрозумів, що поговорити про це мені нема з ким. Так з’явилася ця група.</p>
+<p data-a="up" style="--i: 2; margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; max-width: 36em; color: var(--on-dark-2)">Пішов у&nbsp;вересні, сам і&nbsp;в&nbsp;нікуди. Про сумніви говорив із&nbsp;засновником компанії та вдома, і&nbsp;з&nbsp;цим мені пощастило. А&nbsp;серед таких самих керівників розмова щоразу поверталася до цифр. Тому збираю місце, де можна інакше.</p>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.8vh, 18px) clamp(18px, 2.4vw, 36px); padding-top: clamp(10px, 2vh, 18px); border-top: 1px solid var(--dark-line)">
 <div data-a="l" style="--i: 4; min-width: 0; display: flex; flex-direction: column; gap: 3px">
 <div style="font-size: clamp(25px, min(2.6vw, 4.7vh), 40px); line-height: 1; letter-spacing: -0.02em; font-weight: 700">$85&nbsp;млн</div>
@@ -724,13 +497,11 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 </div>
 </div>
 <ul class="pg-x9" data-a="up" style="--i: 8; list-style: none; margin: 0; padding: clamp(10px, 2vh, 18px) 0 0; border-top: 1px solid var(--dark-line); display: flex; flex-direction: column; gap: 6px; font-size: var(--f-small); line-height: 1.42; color: var(--on-dark-2)">
-<li>Neoversity: найбільша онлайн-магістратура в Україні та AI Conf на 10&nbsp;000+ учасників.</li>
-<li>Придумав назву «Сяйво» для української національної LLM.</li>
 <li>Стратегічні сесії та ретроспективи для команд проводив не раз.</li>
 </ul>
 <a data-a="up" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" style="--i: 9; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: var(--on-dark); font-size: var(--f-body); font-weight: 700; text-decoration: underline; text-underline-offset: 4px">Уся кар’єра в LinkedIn</a>
 </div>
-<div class="pg-face" data-a="zoom" style="--i: 3; position: relative; z-index: 0; justify-self: center">
+<div class="pg-face pg-hide-m" data-a="zoom" style="--i: 3; position: relative; z-index: 0; justify-self: center">
 <div data-bg aria-hidden="true" style="position: absolute; z-index: -1; left: -45%; right: -45%; top: -22%; bottom: -30%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.7) 46%, rgba(0, 0, 0, 0) 100%); pointer-events: none"></div>
 <picture style="display: block"><source srcset="host.webp" type="image/webp"><img src="host.jpg" loading="lazy" decoding="async" alt="Нікіта Конєв" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 26%, #000 74%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 26%, #000 74%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%); mask-composite: intersect"></picture>
 </div>
@@ -738,7 +509,7 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 </div>
 </section>
 
-<section class="pg-screen" id="s10" aria-label="Ціна" style="background: linear-gradient(180deg, var(--tint-a) 0%, var(--tint-b) 100%); color: var(--ink)">
+<section class="pg-screen" id="s6" aria-label="Ціна" style="background: linear-gradient(180deg, var(--tint-a) 0%, var(--tint-b) 100%); color: var(--ink)">
 <div class="pg-bokeh" aria-hidden="true">
 <div class="pg-bk" style="left: -8%; top: -22%; width: clamp(168px, 24vw, 408px); --c: var(--n0); --o: 0.55; --dx: 22px; --dy: 24px; --t: 24s; --dl: -4s"></div>
 <div class="pg-bk" style="left: 84%; top: 68%; width: clamp(147px, 21vw, 357px); --c: var(--ac); --o: 0.08; --dx: -24px; --dy: -20px; --t: 26s; --dl: -9s"></div>
@@ -749,10 +520,10 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <div style="min-width: 0; display: flex; flex-direction: column; gap: clamp(10px, 2vh, 20px)">
 <h2 data-a="up" style="--i: 0; margin: 0; font-size: var(--f-h2); line-height: 1.04; letter-spacing: -0.018em; font-weight: 700; text-wrap: balance">Скільки коштує</h2>
 <div data-a="up" style="--i: 1; font-size: clamp(54px, min(6.6vw, 12vh), 108px); line-height: 0.96; letter-spacing: -0.03em; font-weight: 700; white-space: nowrap">11&nbsp;499&nbsp;грн</div>
-<p data-a="up" style="--i: 2; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; max-width: 24em">За весь пілот. 3&nbsp;000&nbsp;грн із&nbsp;цієї суми йдуть на донати.</p>
+<p data-a="up" style="--i: 2; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; max-width: 24em">За весь пілот. 3&nbsp;000&nbsp;грн із&nbsp;цієї суми йдуть на донат у&nbsp;фонд, який оберемо разом.</p>
 <div data-a="l" style="--i: 4; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px); display: flex; flex-direction: column; gap: 6px; margin-top: clamp(2px, 1vh, 10px)">
 <h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Можна передумати</h3>
-<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; color: var(--ink2)">Якщо після першої зустрічі зрозумієте, що група не для вас, напишіть мені до 14&nbsp;січня. Поверну 8&nbsp;499&nbsp;грн, тобто все, крім донату.</p>
+<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; color: var(--ink2)">Якщо після першої зустрічі зрозумієте, що група не для вас, напишіть мені до 14&nbsp;січня. Поверну все, крім донату.</p>
 </div>
 </div>
 <div style="min-width: 0; display: flex; flex-direction: column; gap: clamp(12px, 2.4vh, 24px)">
@@ -765,127 +536,20 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <li data-a="r" style="--i: 6; display: flex; align-items: flex-start; gap: 11px; padding: clamp(7px, 1.5vh, 13px) 0; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent)"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="min-width: 0">Репетиція складної розмови в трійці</span></li>
 </ul>
 </div>
-<div data-a="r" style="--i: 7; display: flex; flex-direction: column; gap: 4px">
+<div class="pg-hide-m" data-a="r" style="--i: 7; display: flex; flex-direction: column; gap: 4px">
 <h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Як платити</h3>
-<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; color: var(--ink2)">Одним платежем, коли вже знатимете, хто ще в групі. Реквізити надішлю особисто.</p>
+<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; color: var(--ink2)">Одним платежем, коли вже знатимете, хто ще в&nbsp;групі.</p>
 </div>
-<div data-a="r" style="--i: 8; display: flex; flex-direction: column; gap: 4px">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Куди йдуть 3&nbsp;000&nbsp;грн</h3>
-<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; color: var(--ink2)">У фонд, який ми разом оберемо на першій зустрічі. З&nbsp;восьми учасників це 24&nbsp;000&nbsp;грн. Після пілота покажу квитанції й напишу в LinkedIn загальну суму, без імен.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="pg-screen" id="s11" aria-label="Варто знати" style="background: linear-gradient(180deg, var(--n1) 0%, var(--n3) 100%); color: var(--ink)">
-<div class="pg-bokeh" aria-hidden="true">
-<div class="pg-bk" style="left: -10%; top: 60%; width: clamp(175px, 25vw, 425px); --c: var(--n0); --o: 0.75; --dx: 22px; --dy: -24px; --t: 25s; --dl: -7s"></div>
-<div class="pg-bk" style="left: 30%; top: -26%; width: clamp(133px, 19vw, 323px); --c: var(--ac); --o: 0.055; --dx: -20px; --dy: 22px; --t: 23s; --dl: -2s"></div>
-</div>
-<div class="pg-body">
-<div class="pg-in pg-split pg-s23">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: clamp(10px, 2vh, 18px)">
-<h2 data-a="up" style="--i: 0; margin: 0; font-size: var(--f-h2); line-height: 1.04; letter-spacing: -0.018em; font-weight: 700; text-wrap: balance">Що варто знати заздалегідь</h2>
-<p data-a="up" style="--i: 1; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; max-width: 20em; color: var(--ink2)">Чотири речі, які краще знати до заявки.</p>
-</div>
-<div style="min-width: 0; display: flex; flex-direction: column; border-bottom: 1px solid var(--n6)">
-<div data-a="r" style="--i: 2; display: flex; flex-direction: column; gap: 5px; padding: clamp(12px, 2.6vh, 28px) 0; border-top: 1px solid var(--n6)">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Це пілот.</h3>
-<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; max-width: 38em; color: var(--ink2)">Групу в такому форматі я веду вперше і можу помилятися. Після другої зустрічі спитаю кожного, що працює, а що ні.</p>
-</div>
-<div data-a="l" style="--i: 3; display: flex; flex-direction: column; gap: 5px; padding: clamp(12px, 2.6vh, 28px) 0; border-top: 1px solid var(--n6)">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Що далі.</h3>
-<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; max-width: 38em; color: var(--ink2)">Якщо пілот вдасться, запущу наступний цикл. Ціну назву до четвертої зустрічі, а продовжувати чи ні, вирішите самі.</p>
-</div>
-<div data-a="r" style="--i: 4; display: flex; flex-direction: column; gap: 5px; padding: clamp(12px, 2.6vh, 28px) 0; border-top: 1px solid var(--n6)">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Це не аудит бізнесу і не терапія.</h3>
-<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; max-width: 38em; color: var(--ink2)">Ми розбираємо управлінські ситуації: рішення, конфлікти, вашу поведінку в них.</p>
-</div>
-<div data-a="l" style="--i: 5; display: flex; flex-direction: column; gap: 5px; padding: clamp(12px, 2.6vh, 28px) 0; border-top: 1px solid var(--n6)">
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Я консультую компанії.</h3>
-<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; max-width: 38em; color: var(--ink2)">У групі й на особистій зустрічі я нічого не продаю. Якщо захочете попрацювати зі мною окремо, домовимося про це поза групою.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="pg-screen" id="s12" aria-label="Як потрапити" style="background: linear-gradient(180deg, var(--n1) 0%, var(--n3) 100%); color: var(--ink)">
-<div class="pg-bokeh" aria-hidden="true">
-<div class="pg-bk" style="left: 84%; top: -24%; width: clamp(161px, 23vw, 391px); --c: var(--n0); --o: 0.75; --dx: -22px; --dy: 24px; --t: 24s; --dl: -8s"></div>
-<div class="pg-bk" style="left: -9%; top: 72%; width: clamp(133px, 19vw, 323px); --c: var(--ac); --o: 0.055; --dx: 22px; --dy: -18px; --t: 26s; --dl: -3s"></div>
-</div>
-<div class="pg-body">
-<div class="pg-in" style="display: flex; flex-direction: column; gap: var(--g)">
-<div class="pg-hd">
-<h2 data-a="up" style="--i: 0; margin: 0; font-size: var(--f-h2); line-height: 1.04; letter-spacing: -0.018em; font-weight: 700; text-wrap: balance">Як потрапити</h2>
-</div>
-<ol class="pg-g5" style="list-style: none; margin: 0; padding: 0; column-gap: 0">
-<li data-a="l" style="--i: 2; min-width: 0; display: flex; flex-direction: column; gap: clamp(8px, 1.8vh, 16px)">
-<div aria-hidden="true" style="display: flex; align-items: center">
-<span style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 62%), var(--ac); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 14px -8px rgba(var(--sh), 0.55); color: var(--ac-ink); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">1</span>
-<span style="flex: 1 1 auto; height: 1.5px; background: var(--ink)"></span>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px; padding-right: clamp(10px, 1.6vw, 24px)">
-<div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">до 18&nbsp;грудня</div>
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Заявка</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)">Заповніть коротку анкету: хто ви, скількома людьми керуєте і з яким питанням прийшли б у групу.</p>
-</div>
-</li>
-<li data-a="l" style="--i: 3; min-width: 0; display: flex; flex-direction: column; gap: clamp(8px, 1.8vh, 16px)">
-<div aria-hidden="true" style="display: flex; align-items: center">
-<span style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--n0); box-shadow: 0 8px 14px -9px rgba(var(--sh), 0.5); color: var(--ink); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">2</span>
-<span style="flex: 1 1 auto; height: 1.5px; background: var(--ink)"></span>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px; padding-right: clamp(10px, 1.6vw, 24px)">
-<div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">20&nbsp;хвилин</div>
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Розмова</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)">Я напишу вам і запропоную час. Розпитаю вас, а ви мене. Якщо група вам не підійде, скажу прямо.</p>
-</div>
-</li>
-<li data-a="up" style="--i: 4; min-width: 0; display: flex; flex-direction: column; gap: clamp(8px, 1.8vh, 16px)">
-<div aria-hidden="true" style="display: flex; align-items: center">
-<span style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--n0); box-shadow: 0 8px 14px -9px rgba(var(--sh), 0.5); color: var(--ink); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">3</span>
-<span style="flex: 1 1 auto; height: 1.5px; background: var(--ink)"></span>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px; padding-right: clamp(10px, 1.6vw, 24px)">
-<div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">після 18&nbsp;грудня</div>
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Склад і оплата</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)">Розповім, хто ще в групі. Якщо склад підходить, оплачуєте участь, письмово погоджуєтеся з правилами і бронюєте п’ять дат.</p>
-</div>
-</li>
-<li data-a="r" style="--i: 5; min-width: 0; display: flex; flex-direction: column; gap: clamp(8px, 1.8vh, 16px)">
-<div aria-hidden="true" style="display: flex; align-items: center">
-<span style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--n0); box-shadow: 0 8px 14px -9px rgba(var(--sh), 0.5); color: var(--ink); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">4</span>
-<span style="flex: 1 1 auto; height: 1.5px; background: var(--ink)"></span>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px; padding-right: clamp(10px, 1.6vw, 24px)">
-<div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">7&nbsp;січня</div>
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Перша зустріч</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)">Три години онлайн. Знайомимося, домовляємося про правила, робимо перший розбір і обираємо фонд для донату.</p>
-</div>
-</li>
-<li data-a="r" style="--i: 6; min-width: 0; display: flex; flex-direction: column; gap: clamp(8px, 1.8vh, 16px)">
-<div aria-hidden="true" style="display: flex; align-items: center">
-<span style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--n0); box-shadow: 0 8px 14px -9px rgba(var(--sh), 0.5); color: var(--ink); font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700">5</span>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px; padding-right: clamp(10px, 1.6vw, 24px)">
-<div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">до 14&nbsp;січня</div>
-<h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Можна передумати</h3>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--ink2)">Якщо після першої зустрічі зрозумієте, що група не для вас, поверну все, крім донату.</p>
-</div>
-</li>
-</ol>
-<div data-a="up" style="--i: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<div data-a="r" style="--i: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px">
 <a class="pz-btn" href="https://tally.so/r/zE7A2g" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 9px 0 clamp(20px, 5vw, 28px); box-sizing: border-box; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 64%), var(--ac); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(var(--sh), 0.16), 0 1px 2px rgba(var(--sh), 0.24), 0 12px 22px -12px var(--ac), 0 20px 36px -20px rgba(var(--sh), 0.4); color: var(--ink); font-size: clamp(17px, 4.6vw, 19px); font-weight: 700; text-decoration: none; transition: transform .16s ease, box-shadow .16s ease" style-hover="opacity: 1; transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(var(--sh), 0.16), 0 2px 3px rgba(var(--sh), 0.24), 0 18px 28px -12px var(--ac), 0 28px 46px -22px rgba(var(--sh), 0.45)" style-active="transform: translateY(1px); box-shadow: inset 0 2px 5px rgba(var(--sh), 0.3), 0 1px 1px rgba(var(--sh), 0.2)"><span>Залишити заявку</span><span class="pz-chip" aria-hidden="true" style="flex: 0 0 42px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 5px rgba(var(--sh), 0.35)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" style="stroke: var(--n0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
-<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; color: var(--ink2)">Якщо є питання, <a href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" style="text-decoration: underline; text-underline-offset: 4px">напишіть мені в LinkedIn</a>.</p>
+<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Анкета на одну хвилину.<br>Набір до 18&nbsp;грудня.</p>
+</div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="pg-screen" id="s13" aria-label="Заявка" data-dark style="background: radial-gradient(120% 130% at 0% 0%, var(--dark-a) 0%, var(--dark-b) 60%); color: var(--on-dark)">
+<section class="pg-screen" id="s7" aria-label="Заявка" data-dark style="background: radial-gradient(120% 130% at 0% 0%, var(--dark-a) 0%, var(--dark-b) 60%); color: var(--on-dark)">
 <div class="pg-bokeh" aria-hidden="true">
 <div class="pg-bk" style="left: -9%; top: -16%; width: clamp(189px, 27vw, 459px); --c: var(--ac); --o: 0.16; --dx: 24px; --dy: 22px; --t: 24s; --dl: -1s"></div>
 <div class="pg-bk" style="left: 22%; top: 66%; width: clamp(84px, 12vw, 204px); --c: var(--on-dark); --o: 0.07; --dx: -16px; --dy: -20px; --t: 19s; --dl: -7s"></div>
@@ -895,16 +559,30 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <div class="pg-bk" style="left: 78%; top: 86%; width: clamp(28px, 4vw, 68px); --c: var(--on-dark); --o: 0.14; --dx: 10px; --dy: -12px; --t: 14s; --dl: -5s"></div>
 </div>
 <div class="pg-body">
-<div class="pg-in pg-split pg-s32">
+<div class="pg-in" style="display: flex; flex-direction: column; gap: var(--g)">
+<div class="pg-split pg-s32">
 <div style="min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--g)">
-<h2 data-a="up" style="--i: 0; margin: 0; font-size: var(--f-state); line-height: 1.03; letter-spacing: -0.022em; font-weight: 700; text-wrap: balance">Місць лише вісім. Набір до 18&nbsp;грудня.</h2>
-<div data-a="up" style="--i: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px">
+<h2 data-a="up" style="--i: 0; margin: 0; font-size: var(--f-h2); line-height: 1.04; letter-spacing: -0.018em; font-weight: 700; text-wrap: balance">Місць лише вісім. Набір до 18&nbsp;грудня.</h2>
+<ol class="pg-steps3">
+<li data-a="up" style="--i: 2">
+<div class="pg-st-n" aria-hidden="true"><span style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700; background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 62%), var(--ac); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 14px -8px rgba(var(--sh), 0.55); color: var(--ac-ink)">1</span><span class="pg-st-l"></span></div>
+<div class="pg-st-t"><div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">до 18&nbsp;грудня</div><h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Заявка</h3><p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Три поля: ім’я, роль і&nbsp;контакт. Одна хвилина.</p></div>
+</li>
+<li data-a="up" style="--i: 3">
+<div class="pg-st-n" aria-hidden="true"><span style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700; border: 2px solid rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.07); color: var(--on-dark)">2</span><span class="pg-st-l"></span></div>
+<div class="pg-st-t"><div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">20&nbsp;хвилин</div><h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Розмова</h3><p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Розпитаю вас, а&nbsp;ви мене. Якщо група вам не підійде, скажу прямо.</p></div>
+</li>
+<li data-a="up" style="--i: 4">
+<div class="pg-st-n" aria-hidden="true"><span style="flex: 0 0 auto; width: clamp(32px, 2.9vw, 42px); height: clamp(32px, 2.9vw, 42px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: clamp(15px, 1.25vw, 18px); line-height: 1; font-weight: 700; border: 2px solid rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.07); color: var(--on-dark)">3</span><span class="pg-st-l"></span></div>
+<div class="pg-st-t"><div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">після 18&nbsp;грудня</div><h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Склад і&nbsp;оплата</h3><p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Розповім, хто ще в&nbsp;групі. Якщо склад підходить, оплачуєте й&nbsp;бронюєте п’ять дат.</p></div>
+</li>
+</ol>
+<div data-a="up" style="--i: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px">
 <a class="pz-btn" href="https://tally.so/r/zE7A2g" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 9px 0 clamp(20px, 5vw, 28px); box-sizing: border-box; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 64%), var(--ac); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(var(--sh), 0.16), 0 1px 2px rgba(var(--sh), 0.24), 0 12px 22px -12px var(--ac), 0 20px 36px -20px rgba(var(--sh), 0.4); color: var(--ink); font-size: clamp(17px, 4.6vw, 19px); font-weight: 700; text-decoration: none; transition: transform .16s ease, box-shadow .16s ease" style-hover="opacity: 1; transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(var(--sh), 0.16), 0 2px 3px rgba(var(--sh), 0.24), 0 18px 28px -12px var(--ac), 0 28px 46px -22px rgba(var(--sh), 0.45)" style-active="transform: translateY(1px); box-shadow: inset 0 2px 5px rgba(var(--sh), 0.3), 0 1px 1px rgba(var(--sh), 0.2)"><span>Залишити заявку</span><span class="pz-chip" aria-hidden="true" style="flex: 0 0 42px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 5px rgba(var(--sh), 0.35)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" style="stroke: var(--n0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
-<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Анкета на 5–7&nbsp;хвилин.</p>
+<p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Якщо є питання, <a href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" style="color: var(--on-dark); text-decoration: underline; text-underline-offset: 4px">напишіть мені в&nbsp;LinkedIn</a>.</p>
 </div>
-<p data-a="up" style="--i: 3; margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; max-width: 31em; color: var(--on-dark-2)">P.S. Якщо група не для вас, але ви знаєте людину, якій вона зараз потрібна, перешліть їй цю сторінку.</p>
 </div>
-<div data-a="zoom" data-bg aria-hidden="true" style="--i: 1; position: relative; justify-self: center; width: min(100%, 44vh, 400px); aspect-ratio: 1 / 1">
+<div class="pg-hide-t" data-a="zoom" data-bg aria-hidden="true" style="--i: 1; position: relative; justify-self: center; width: min(100%, 40vh, 360px); aspect-ratio: 1 / 1">
 <div style="position: absolute; left: 8%; top: 8%; width: 84%; height: 84%; box-sizing: border-box; border: 1.5px solid rgba(255, 255, 255, 0.2); border-radius: 50%"></div>
 <div style="position: absolute; left: 27%; top: 27%; width: 46%; height: 46%; border-radius: 50%; background: radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%); box-shadow: 0 22px 34px -22px rgba(0, 0, 0, 0.5)"></div>
 <div style="position: absolute; left: 58.57%; top: 3.7%; width: 15%; aspect-ratio: 1 / 1; box-sizing: border-box; border: 2px solid rgba(255, 255, 255, 0.5); border-radius: 50%; background: rgba(255, 255, 255, 0.07)"></div>
@@ -917,8 +595,21 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <div style="position: absolute; left: 26.43%; top: 3.7%; width: 15%; aspect-ratio: 1 / 1; box-sizing: border-box; border-radius: 50%; background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 62%), var(--ac); box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.6)"></div>
 </div>
 </div>
-<footer data-a="up" style="--i: 5; position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: var(--w); margin: 0 auto; padding-top: clamp(12px, 2.2vh, 20px); border-top: 1px solid var(--dark-line); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 40px; font-size: var(--f-small); line-height: 1.45; color: var(--on-dark-2)">
-<p style="margin: 0; flex: 1 1 30em; min-width: 0; max-width: 48em; text-wrap: pretty">Крім групи, я працюю з компаніями напряму: консультую власників, CEO і комерційних директорів, приходжу як партнер зі зростання або проводжу одну розмову про одне рішення. Про це <a href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" style="color: var(--on-dark); text-decoration: underline; text-underline-offset: 4px">пишіть мені в LinkedIn</a>.</p>
+<details class="pg-more" data-a="up" style="--i: 6; --ln: var(--dark-line)">
+<summary>Що варто знати заздалегідь</summary>
+<div class="pg-more-in pg-faq">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: var(--f-body); line-height: 1.3; font-weight: 700">Це пілот.</h3><p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Групу в&nbsp;такому форматі я веду вперше і&nbsp;можу помилятися. Після другої зустрічі спитаю кожного, що працює, а&nbsp;що ні.</p></div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: var(--f-body); line-height: 1.3; font-weight: 700">Що далі.</h3><p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Якщо пілот вдасться, запущу наступний цикл. Ціну назву до четвертої зустрічі, а&nbsp;продовжувати чи ні, вирішите самі.</p></div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: var(--f-body); line-height: 1.3; font-weight: 700">Це не аудит бізнесу і&nbsp;не терапія.</h3><p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Ми розбираємо управлінські ситуації: рішення, конфлікти, вашу поведінку в&nbsp;них.</p></div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: var(--f-body); line-height: 1.3; font-weight: 700">Я консультую компанії.</h3><p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">У&nbsp;групі й&nbsp;на особистій зустрічі я нічого не продаю. Якщо захочете попрацювати зі мною окремо, домовимося про це поза групою.</p></div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: var(--f-body); line-height: 1.3; font-weight: 700">Куди йдуть 3&nbsp;000&nbsp;грн.</h3><p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">У&nbsp;фонд, який ми разом оберемо на першій зустрічі. З&nbsp;восьми учасників це 24&nbsp;000&nbsp;грн. Після пілота покажу квитанції й&nbsp;напишу в&nbsp;LinkedIn загальну суму, без імен.</p></div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: var(--f-body); line-height: 1.3; font-weight: 700">Як платити.</h3><p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--on-dark-2)">Одним платежем після того, як дізнаєтеся склад групи. Реквізити надішлю особисто.</p></div>
+</div>
+</details>
+<p data-a="up" style="--i: 7; margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; max-width: 46em; color: var(--on-dark-2)">Знаєте людину, якій така група зараз потрібна? Перешліть їй цю сторінку.</p>
+</div>
+<footer data-a="up" style="--i: 8; position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: var(--w); margin: 0 auto; padding-top: clamp(12px, 2.2vh, 20px); border-top: 1px solid var(--dark-line); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 40px; font-size: var(--f-small); line-height: 1.45; color: var(--on-dark-2)">
+<p style="margin: 0; flex: 1 1 30em; min-width: 0; max-width: 48em; text-wrap: pretty">Крім групи, я консультую власників, CEO і&nbsp;комерційних директорів. Про це <a href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" style="color: var(--on-dark); text-decoration: underline; text-underline-offset: 4px">пишіть мені в LinkedIn</a>.</p>
 <div style="white-space: nowrap">Нікіта Конєв, 2026</div>
 </footer>
 </div>
@@ -928,28 +619,16 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 
 <nav class="pg-rail" aria-label="Екрани">
 <button type="button" class="pg-dot" data-go="1" aria-label="Екран 1: Початок"><span aria-hidden="true">Початок</span></button>
-<button type="button" class="pg-dot" data-go="2" aria-label="Екран 2: З чим приходять"><span aria-hidden="true">З чим приходять</span></button>
-<button type="button" class="pg-dot" data-go="3" aria-label="Екран 3: Ви не одні"><span aria-hidden="true">Ви не одні</span></button>
-<button type="button" class="pg-dot" data-go="4" aria-label="Екран 4: Шлях рішення"><span aria-hidden="true">Шлях рішення</span></button>
-<button type="button" class="pg-dot" data-go="5" aria-label="Екран 5: Дві години"><span aria-hidden="true">Дві години</span></button>
-<button type="button" class="pg-dot" data-go="6" aria-label="Екран 6: Зустріч зсередини"><span aria-hidden="true">Зустріч зсередини</span></button>
-<button type="button" class="pg-dot" data-go="7" aria-label="Екран 7: Правила"><span aria-hidden="true">Правила</span></button>
-<button type="button" class="pg-dot" data-go="8" aria-label="Екран 8: Хто поруч"><span aria-hidden="true">Хто поруч</span></button>
-<button type="button" class="pg-dot" data-go="9" aria-label="Екран 9: Хто веде"><span aria-hidden="true">Хто веде</span></button>
-<button type="button" class="pg-dot" data-go="10" aria-label="Екран 10: Ціна"><span aria-hidden="true">Ціна</span></button>
-<button type="button" class="pg-dot" data-go="11" aria-label="Екран 11: Варто знати"><span aria-hidden="true">Варто знати</span></button>
-<button type="button" class="pg-dot" data-go="12" aria-label="Екран 12: Як потрапити"><span aria-hidden="true">Як потрапити</span></button>
-<button type="button" class="pg-dot" data-go="13" aria-label="Екран 13: Заявка"><span aria-hidden="true">Заявка</span></button>
+<button type="button" class="pg-dot" data-go="2" aria-label="Екран 2: Що відбувається"><span aria-hidden="true">Що відбувається</span></button>
+<button type="button" class="pg-dot" data-go="3" aria-label="Екран 3: Формат і правила"><span aria-hidden="true">Формат і правила</span></button>
+<button type="button" class="pg-dot" data-go="4" aria-label="Екран 4: Хто поруч"><span aria-hidden="true">Хто поруч</span></button>
+<button type="button" class="pg-dot" data-go="5" aria-label="Екран 5: Хто веде"><span aria-hidden="true">Хто веде</span></button>
+<button type="button" class="pg-dot" data-go="6" aria-label="Екран 6: Ціна"><span aria-hidden="true">Ціна</span></button>
+<button type="button" class="pg-dot" data-go="7" aria-label="Екран 7: Заявка"><span aria-hidden="true">Заявка</span></button>
 <button type="button" class="pg-next" data-go="next" aria-label="Наступний екран"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v10.5M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="pg-tip" aria-hidden="true">Гортайте</span></button>
 </nav>
 
 <div class="pg-track" aria-hidden="true">
-<div class="pg-snap"></div>
-<div class="pg-snap"></div>
-<div class="pg-snap"></div>
-<div class="pg-snap"></div>
-<div class="pg-snap"></div>
-<div class="pg-snap"></div>
 <div class="pg-snap"></div>
 <div class="pg-snap"></div>
 <div class="pg-snap"></div>
