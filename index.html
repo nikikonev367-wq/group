@@ -239,16 +239,12 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 /* phones, 2 December 2026: first screen at once, facts on it, application button at the thumb */
 .pg-flow-on #s1 [data-a],.pg-flow-on #s1 .pg-w{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
 .pg-flow-on #s1 [data-a="line"]{border-top-color:var(--n5)!important}
-.pg-why,.pg-bar{display:none}
+.pg-facts,.pg-bar{display:none}
 @media (max-width:719px){
-.pg-why{display:flex;flex-direction:column;gap:9px;align-self:stretch;margin:2px 0 0;padding-top:16px;border-top:1px solid var(--n5)}
-.pg-why p{margin:0;font-size:var(--f-small);line-height:1.42;text-wrap:pretty}
-.pg-why-h{color:var(--muted)}
-.pg-why ul{list-style:none;margin:0 0 5px;padding:0;display:flex;flex-direction:column;gap:9px;font-size:var(--f-body);line-height:1.38}
-.pg-why li{display:flex;align-items:flex-start;gap:11px;text-wrap:pretty}
-.pg-why li span{min-width:0}
-.pg-why svg{flex:0 0 18px;margin-top:.2em}
-.pg-why-f{color:var(--ink2)}
+.pg-facts{display:grid;gap:7px;align-self:stretch;margin:2px 0 0;padding-top:14px;border-top:1px solid var(--n5);font-size:var(--f-small);line-height:1.38}
+.pg-facts div{display:grid;grid-template-columns:4.9em minmax(0,1fr);column-gap:12px}
+.pg-facts dt{color:var(--muted)}
+.pg-facts dd{margin:0;text-wrap:pretty}
 .pg-bar{position:fixed;z-index:29;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:6px 8px 6px 22px;box-sizing:border-box;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 64%),var(--ac);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(var(--sh),.16),0 1px 2px rgba(var(--sh),.24),0 14px 26px -12px rgba(var(--sh),.6);color:var(--ink);font-size:17px;line-height:1.2;text-decoration:none;opacity:0;visibility:hidden;transform:translate3d(0,14px,0);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
 .pg-bar b{font-weight:700}
 .pg-bar i{flex:0 0 42px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 5px rgba(var(--sh),.35)}
@@ -298,16 +294,12 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <a class="pz-btn" href="https://tally.so/r/zE7A2g" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 9px 0 clamp(20px, 5vw, 28px); box-sizing: border-box; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 64%), var(--ac); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(var(--sh), 0.16), 0 1px 2px rgba(var(--sh), 0.24), 0 12px 22px -12px var(--ac), 0 20px 36px -20px rgba(var(--sh), 0.4); color: var(--ink); font-size: clamp(17px, 4.6vw, 19px); font-weight: 700; text-decoration: none; transition: transform .16s ease, box-shadow .16s ease" style-hover="opacity: 1; transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(var(--sh), 0.16), 0 2px 3px rgba(var(--sh), 0.24), 0 18px 28px -12px var(--ac), 0 28px 46px -22px rgba(var(--sh), 0.45)" style-active="transform: translateY(1px); box-shadow: inset 0 2px 5px rgba(var(--sh), 0.3), 0 1px 1px rgba(var(--sh), 0.2)"><span>Залишити заявку</span><span class="pz-chip" aria-hidden="true" style="flex: 0 0 42px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 5px rgba(var(--sh), 0.35)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" style="stroke: var(--n0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
 <p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Анкета на одну хвилину.<br>Набір до 18&nbsp;грудня.</p>
 </div>
-<div class="pg-why">
-<p class="pg-why-h">Що це вам дасть</p>
-<ul>
-<li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Розберете з&nbsp;групою рішення, яке тижнями крутите в&nbsp;голові наодинці.</span></li>
-<li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Почуєте, як у&nbsp;схожих ситуаціях діяли інші керівники.</span></li>
-<li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Відрепетируєте розмову, яку страшно починати.</span></li>
-</ul>
-<p class="pg-why-f">Для CEO, засновників, C-level і&nbsp;керівників напрямів: усіх, хто відповідає за&nbsp;людей і&nbsp;гроші.</p>
-<p class="pg-why-f">Веде <strong>Нікіта Конєв</strong>: 14&nbsp;років у&nbsp;найбільших EdTech-компаніях, екс-CEO Neoversity.</p>
-</div>
+<dl class="pg-facts">
+<div><dt>Для кого</dt><dd>CEO, засновники й&nbsp;топменеджери</dd></div>
+<div><dt>Коли</dt><dd>П’ять четвергів із&nbsp;7&nbsp;січня до 4&nbsp;березня, онлайн</dd></div>
+<div><dt>Хто веде</dt><dd><strong>Нікіта Конєв</strong>, до вересня 2026&nbsp;року CEO Neoversity</dd></div>
+<div><dt>Ціна</dt><dd><strong>11&nbsp;499&nbsp;грн</strong> за весь пілот</dd></div>
+</dl>
 </div>
 <div data-a="zoom" style="--i: 3; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2vh, 20px)">
 <div style="position: relative; width: min(100%, 54vh, 560px)">
@@ -355,7 +347,7 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <div class="pg-g3 pg-hide-m" data-a="line" style="padding-top: clamp(12px, 2.2vh, 22px); border-top: 1px solid var(--n5)">
 <div data-a="l" style="--i: 9; display: flex; flex-direction: column; gap: 4px">
 <div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Для кого</div>
-<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty">CEO, засновники, C-level і&nbsp;керівники напрямів, які відповідають за людей і&nbsp;гроші.</p>
+<p style="margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty">CEO, засновники й топменеджери, які відповідають за людей і гроші.</p>
 </div>
 <div data-a="up" style="--i: 10; display: flex; flex-direction: column; gap: 4px">
 <div style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Коли</div>
@@ -480,7 +472,7 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <div data-a="l" style="--i: 2; box-sizing: border-box; border-radius: 20px; background: linear-gradient(180deg, var(--n0) 0%, var(--n1) 100%); box-shadow: inset 0 1px 0 var(--n0), 0 0 0 1px rgba(var(--sh), 0.05), 0 2px 4px rgba(var(--sh), 0.04), 0 22px 40px -28px rgba(var(--sh), 0.4); padding: clamp(14px, 2.3vh, 26px) clamp(16px, 1.9vw, 30px); display: flex; flex-direction: column; gap: clamp(8px, 1.8vh, 16px)">
 <h3 style="margin: 0; font-size: var(--f-h3); line-height: 1.2; letter-spacing: -0.005em; font-weight: 700; text-wrap: balance">Кого я шукаю</h3>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(6px, 1.3vh, 12px); font-size: var(--f-body); line-height: 1.42">
-<li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="min-width: 0">CEO, засновників, C-level і&nbsp;керівників напрямів, які відповідають за людей і&nbsp;гроші.</span></li>
+<li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="min-width: 0">CEO, засновників і&nbsp;топменеджерів, які відповідають за людей і&nbsp;гроші.</span></li>
 <li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="min-width: 0">Тих, хто керує командами від трьох років і&nbsp;має від 20&nbsp;людей у&nbsp;компанії чи напрямі.</span></li>
 <li style="display: flex; align-items: flex-start; gap: 11px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex: 0 0 18px; margin-top: 0.24em"><circle cx="9" cy="9" r="9" style="fill: var(--ac)"></circle><path d="M5.2 9.3l2.5 2.5 5-5.4" style="stroke: var(--ac-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="min-width: 0">Тих, хто готовий і&nbsp;розповідати про своє, і&nbsp;слухати інших.</span></li>
 </ul>
@@ -512,7 +504,7 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <div class="pg-in pg-split pg-s32">
 <div style="min-width: 0; display: flex; flex-direction: column; gap: clamp(10px, 2vh, 18px)">
 <div data-a="up" style="--i: 0; display: flex; align-items: center; gap: 14px"><picture class="pg-ava"><source srcset="host.webp" type="image/webp"><img src="host.jpg" alt="" width="64" height="64" decoding="async"></picture><h2 style="margin: 0; font-size: var(--f-h2); line-height: 1.04; letter-spacing: -0.018em; font-weight: 700; text-wrap: balance">Хто веде</h2></div>
-<p data-a="up" style="--i: 1; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; max-width: 31em"><strong>Нікіта Конєв.</strong> 14&nbsp;років в EdTech. Останні два в Neoversity: прийшов комерційним директором, пішов із посади CEO.</p>
+<p data-a="up" style="--i: 1; margin: 0; font-size: var(--f-lead); line-height: 1.42; text-wrap: pretty; max-width: 31em"><strong>Нікіта Конєв.</strong> 13&nbsp;років в EdTech. Останні два в Neoversity: прийшов комерційним директором, пішов із посади CEO.</p>
 <p data-a="up" style="--i: 2; margin: 0; font-size: var(--f-body); line-height: 1.48; text-wrap: pretty; max-width: 36em; color: var(--on-dark-2)">Пішов у&nbsp;вересні, сам і&nbsp;в&nbsp;нікуди. Про сумніви говорив із&nbsp;засновником компанії та вдома, і&nbsp;з&nbsp;цим мені пощастило. А&nbsp;серед таких самих керівників розмова щоразу поверталася до цифр. Тому збираю місце, де можна інакше.</p>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.8vh, 18px) clamp(18px, 2.4vw, 36px); padding-top: clamp(10px, 2vh, 18px); border-top: 1px solid var(--dark-line)">
 <div data-a="l" style="--i: 4; min-width: 0; display: flex; flex-direction: column; gap: 3px">
@@ -1199,7 +1191,7 @@ ev('screen_' + (n.length < 2 ? '0' + n : n));
 }
 var c = app.className;
 tag('mode', c.indexOf('pg-stage-on') >= 0 ? 'pages' : c.indexOf('pg-flow-on') >= 0 ? 'scroll' : 'plain');
-tag('ver', 'phone-1202b');
+tag('ver', 'phone-1202');
 if (c.indexOf('pg-armed') >= 0 && window.MutationObserver) {
 var mo = new MutationObserver(function (list) { list.forEach(function (m) { if (m.target.classList.contains('is-in')) reached(m.target); }); });
 screens.forEach(function (s) { mo.observe(s, { attributes: true, attributeFilter: ['class'] }); if (s.classList.contains('is-in')) reached(s); });
