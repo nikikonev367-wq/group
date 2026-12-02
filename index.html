@@ -236,6 +236,26 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 .pg-st-l{display:none}
 .pg-st-t{padding-right:0}
 }
+/* phones, 2 December 2026: first screen at once, facts on it, application button at the thumb */
+.pg-flow-on #s1 [data-a],.pg-flow-on #s1 .pg-w{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.pg-flow-on #s1 [data-a="line"]{border-top-color:var(--n5)!important}
+.pg-facts,.pg-bar{display:none}
+@media (max-width:719px){
+.pg-facts{display:grid;gap:7px;align-self:stretch;margin:2px 0 0;padding-top:14px;border-top:1px solid var(--n5);font-size:var(--f-small);line-height:1.38}
+.pg-facts div{display:grid;grid-template-columns:4.9em minmax(0,1fr);column-gap:12px}
+.pg-facts dt{color:var(--muted)}
+.pg-facts dd{margin:0;text-wrap:pretty}
+.pg-bar{position:fixed;z-index:29;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:6px 8px 6px 22px;box-sizing:border-box;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 64%),var(--ac);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(var(--sh),.16),0 1px 2px rgba(var(--sh),.24),0 14px 26px -12px rgba(var(--sh),.6);color:var(--ink);font-size:17px;line-height:1.2;text-decoration:none;opacity:0;visibility:hidden;transform:translate3d(0,14px,0);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
+.pg-bar b{font-weight:700}
+.pg-bar i{flex:0 0 42px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 5px rgba(var(--sh),.35)}
+.pg-bar path{stroke:var(--n0)}
+.pg-bar.is-on,.pg-bar.is-on:hover{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.pg-bar-on .pg-pill{opacity:0;visibility:hidden}
+.pg-app:not(.pg-stage-on) .pg-screen:last-of-type .pg-body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:359px){.pg-bar{padding-left:18px;font-size:15.5px}}
+@media (prefers-reduced-motion:reduce){.pg-bar{transition:none!important}}
+@media print{.pg-bar{display:none!important}}
 </style>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zlxqmkfcxn");</script>
 </head>
@@ -247,6 +267,7 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <div style="font-size: 22px; line-height: 1; font-weight: 700; letter-spacing: -0.01em">Поза роллю</div>
 <a class="pg-pill" href="https://tally.so/r/zE7A2g" rel="noopener">Залишити заявку</a>
 </header>
+<a class="pg-bar" href="https://tally.so/r/zE7A2g" rel="noopener"><span><b>Залишити заявку</b> до 18&nbsp;грудня</span><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a>
 
 <main class="pg-stage">
 
@@ -273,6 +294,12 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 <a class="pz-btn" href="https://tally.so/r/zE7A2g" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 9px 0 clamp(20px, 5vw, 28px); box-sizing: border-box; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 64%), var(--ac); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(var(--sh), 0.16), 0 1px 2px rgba(var(--sh), 0.24), 0 12px 22px -12px var(--ac), 0 20px 36px -20px rgba(var(--sh), 0.4); color: var(--ink); font-size: clamp(17px, 4.6vw, 19px); font-weight: 700; text-decoration: none; transition: transform .16s ease, box-shadow .16s ease" style-hover="opacity: 1; transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(var(--sh), 0.16), 0 2px 3px rgba(var(--sh), 0.24), 0 18px 28px -12px var(--ac), 0 28px 46px -22px rgba(var(--sh), 0.45)" style-active="transform: translateY(1px); box-shadow: inset 0 2px 5px rgba(var(--sh), 0.3), 0 1px 1px rgba(var(--sh), 0.2)"><span>Залишити заявку</span><span class="pz-chip" aria-hidden="true" style="flex: 0 0 42px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 5px rgba(var(--sh), 0.35)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" style="stroke: var(--n0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
 <p style="margin: 0; font-size: var(--f-small); line-height: 1.42; text-wrap: pretty; color: var(--muted)">Анкета на одну хвилину.<br>Набір до 18&nbsp;грудня.</p>
 </div>
+<dl class="pg-facts">
+<div><dt>Для кого</dt><dd>CEO, засновники й&nbsp;топменеджери</dd></div>
+<div><dt>Коли</dt><dd>П’ять четвергів із&nbsp;7&nbsp;січня до 4&nbsp;березня, онлайн</dd></div>
+<div><dt>Хто веде</dt><dd><strong>Нікіта Конєв</strong>, до вересня 2026&nbsp;року CEO Neoversity</dd></div>
+<div><dt>Ціна</dt><dd><strong>11&nbsp;499&nbsp;грн</strong> за весь пілот</dd></div>
+</dl>
 </div>
 <div data-a="zoom" style="--i: 3; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2vh, 20px)">
 <div style="position: relative; width: min(100%, 54vh, 560px)">
@@ -1140,7 +1167,7 @@ if (host && host !== location.hostname.replace(/^www\./, '')) keep.utm_source = 
 [].forEach.call(document.querySelectorAll('a[href*="tally.so/r/"]'), function (a) {
 var s = a.closest('.pg-screen');
 var u = new URL(a.href);
-u.searchParams.set('button', s ? 'screen-' + s.id.replace('s', '') : 'header');
+u.searchParams.set('button', s ? 'screen-' + s.id.replace('s', '') : a.className.indexOf('pg-bar') >= 0 ? 'bar' : 'header');
 for (var k in keep) u.searchParams.set(k, keep[k]);
 a.href = u.toString();
 });
@@ -1164,6 +1191,7 @@ ev('screen_' + (n.length < 2 ? '0' + n : n));
 }
 var c = app.className;
 tag('mode', c.indexOf('pg-stage-on') >= 0 ? 'pages' : c.indexOf('pg-flow-on') >= 0 ? 'scroll' : 'plain');
+tag('ver', 'phone-1202');
 if (c.indexOf('pg-armed') >= 0 && window.MutationObserver) {
 var mo = new MutationObserver(function (list) { list.forEach(function (m) { if (m.target.classList.contains('is-in')) reached(m.target); }); });
 screens.forEach(function (s) { mo.observe(s, { attributes: true, attributeFilter: ['class'] }); if (s.classList.contains('is-in')) reached(s); });
@@ -1176,10 +1204,31 @@ var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
 if (!a) return;
 var h = a.getAttribute('href') || '';
 var s = a.closest('.pg-screen');
-var from = s ? 'screen-' + s.id.replace('s', '') : 'header';
+var from = s ? 'screen-' + s.id.replace('s', '') : a.className.indexOf('pg-bar') >= 0 ? 'bar' : 'header';
 if (h.indexOf('tally.so') >= 0) { ev('cta_click'); tag('cta_from', from); try { window.clarity('upgrade', 'cta_click'); } catch (x) {} }
 else if (h.indexOf('linkedin.com') >= 0) { ev('linkedin_click'); tag('linkedin_from', from); }
 }, true);
+})();
+</script>
+<script>
+(function () {
+// Phones: the application button stays at the bottom once the first one is scrolled away, and steps aside while another one is on screen.
+var app = document.getElementById('app');
+var bar = app && app.querySelector('.pg-bar');
+if (!bar || !window.IntersectionObserver) return;
+var btns = [].slice.call(app.querySelectorAll('.pg-screen a[href*="tally.so"]'));
+if (!btns.length) return;
+var first = btns[0], seen = [], past = false;
+var io = new IntersectionObserver(function (list) {
+list.forEach(function (en) {
+var i = seen.indexOf(en.target);
+if (en.isIntersecting) { if (i < 0) seen.push(en.target); } else if (i >= 0) seen.splice(i, 1);
+if (en.target === first) past = !en.isIntersecting && en.boundingClientRect.top < 0;
+});
+var on = past && !seen.length;
+if (on) { bar.classList.add('is-on'); app.classList.add('pg-bar-on'); } else { bar.classList.remove('is-on'); app.classList.remove('pg-bar-on'); }
+});
+btns.forEach(function (b) { io.observe(b); });
 })();
 </script>
 </body>
