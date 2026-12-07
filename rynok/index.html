@@ -28,6 +28,7 @@ button,select,input{font:inherit;color:inherit}
 .muted{color:var(--ink2);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zlxqmkfcxn");</script>
 </head>
 <body>
 
@@ -35,11 +36,26 @@ button,select,input{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:20;background:rgba(238,241,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;height:54px}
 .brand{font-family:var(--display);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
-.nav{display:flex;gap:16px;font-size:14px;overflow-x:auto}.nav a{text-decoration:none;color:var(--ink2);white-space:nowrap}.nav a:hover{color:var(--ink)}
+.brand .bs{display:none}
+.nav{display:flex;gap:16px;font-size:14px;margin-left:auto}.nav a{text-decoration:none;color:var(--ink2);white-space:nowrap}.nav a:hover{color:var(--ink)}.nav .om{display:none}
+.topr{display:flex;gap:8px;align-items:center;flex:none}
+.navcta{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;background:var(--mark);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.navcta:hover{filter:brightness(.96)}
+.burger{display:none;width:40px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;padding:0;align-items:center;justify-content:center}
+.burger i{display:block;width:16px;height:2px;background:var(--ink);border-radius:2px;box-shadow:0 5px 0 var(--ink),0 -5px 0 var(--ink)}
+.burger:focus-visible,.navcta:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:1040px){
+.top .wrap{gap:10px;position:relative}.burger{display:inline-flex}
+.nav{display:none;position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;box-shadow:0 14px 28px rgba(13,22,38,.12);padding:6px 20px 10px;max-height:calc(100vh - 54px);overflow:auto}
+.nav.open{display:flex}.nav a{padding:13px 0;font-size:16px;color:var(--ink);border-bottom:1px solid var(--line)}.nav a:last-child{border-bottom:0}.nav .om{display:block}
+}
+@media (max-width:520px){.brand .bl{display:none}.brand .bs{display:inline}.brand{font-size:13px}}
+@media (max-width:359px){.navcta .x{display:none}}
 </style>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#top">Ринок керівних вакансій<span class="br2"> · Україна</span></a>
-  <nav class="nav" aria-label="Розділи"><a href="#findings">Спостереження</a><a href="#explorer">Вакансії</a><a href="#survey">Опитування</a><a href="#method">Методологія</a><a href="#audit">Аудит бізнесу</a><a href="#club">Клуб керівників</a><a href="#author">Автор</a></nav>
+  <a class="brand" href="#top"><span class="bl">Ринок керівних вакансій<span class="br2"> · Україна</span></span><span class="bs">Керівні вакансії</span></a>
+  <nav class="nav" id="nav" aria-label="Розділи"><a href="#findings">Спостереження</a><a href="#explorer">Вакансії</a><a class="om" href="#survey">Опитування</a><a href="#method">Методологія</a><a href="#audit">Аудит бізнесу</a><a href="#club">Клуб керівників</a><a href="#author">Автор</a></nav>
+  <div class="topr"><a class="navcta" data-sv="nav" href="#survey">Анкета<span class="x">&nbsp;· 3 хв</span></a><button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i></button></div>
 </div></header>
 
 <style>
@@ -47,6 +63,8 @@ button,select,input{font:inherit;color:inherit}
 .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px}
 .hero h1{font-size:clamp(28px,4.6vw,52px);font-weight:700;max-width:20ch}
 .hero p.lead{font-size:19px;max-width:62ch;margin:20px 0 0}
+.hbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.hbtn .btn{justify-content:center}
+@media (max-width:520px){.hbtn .btn{flex:1 1 100%}.hero{padding:34px 0 24px}.hero p.lead{font-size:17px}}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
 .tile{background:var(--ink);color:#fff;border-radius:14px;padding:18px 18px 16px}
 .tile .num{font-size:clamp(26px,3.4vw,40px);font-weight:700;display:block}
@@ -65,6 +83,7 @@ button,select,input{font:inherit;color:inherit}
   <div class="eyebrow">Дослідження · зріз 7 грудня 2026</div>
   <h1>Де в Україні шукають керівників і скільки їм пропонують</h1>
   <p class="lead">Тут зібрано <b>1 741 відкрите оголошення</b> керівних ролей із DOU, Djinni, work.ua, robota.ua і Happy Monday. Нижче видно, які це ролі, де вони опубліковані, скільки за них пропонують, а кожну вакансію можна відкрити на сайті, де її знайдено.</p>
+  <div class="hbtn"><a class="btn" href="#explorer" data-ev="hero_vacancies">Знайти вакансію</a><a class="btn ghost" data-sv="hero" href="#survey">Пройти анкету · 3 хв</a></div>
   <div class="tiles">
     <div class="tile"><span class="num" data-count="1741">1 741</span><span class="l">стільки керівних вакансій у переліку нижче</span></div>
     <div class="tile"><span class="num" data-count="368">368</span><span class="l">унікальні позиції рівня C-suite</span></div>
@@ -121,7 +140,7 @@ select,input[type=search]{border:1px solid var(--line);background:var(--card);bo
     <div class="card"><b class="t">«Генеральний директор»</b><span class="arrow">у тексті вакансії ↓</span>Волонтерська роль у благодійному фонді без стабільної зарплати. robota.ua</div>
     <div class="card"><b class="t">«Операційний директор»</b><span class="arrow">у тексті вакансії ↓</span>Керівник однієї студії площею 400 м². work.ua</div>
   </div>
-  <p class="cnote">Чи занижені суми в оголошеннях проти реальних оферів, із самих оголошень не видно. Це перевіряє <a href="#survey">анкета</a>.</p>
+  <p class="cnote">Чи занижені суми в оголошеннях проти реальних оферів, із самих оголошень не видно. Це перевіряє анкета: <a data-sv="obs1" href="#survey">пройти її можна за 3 хвилини</a>.</p>
 </div></section>
 
 <section class="blk"><div class="wrap">
@@ -204,6 +223,21 @@ td .e{color:var(--ink2)}td.n{font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:12px;padding:11px 18px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--ink)}.btn[disabled]{opacity:.4;cursor:default;transform:none}
 .btn.sm{padding:6px 12px;border-radius:10px;font-weight:500}
+@media (max-width:720px){
+.tblwrap{overflow:visible;border:0;background:none;border-radius:0}
+table{display:block;min-width:0;font-size:14px}thead{display:none}tbody{display:grid;gap:10px}
+tbody tr{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+tbody td{display:block;padding:0;border:0;font-size:13px;color:var(--ink2);order:3}
+tbody td:nth-child(1){flex:1 0 100%;order:1;font-size:16px;color:var(--ink)}tbody td:nth-child(1) .e{font-size:14px;margin-top:3px}
+tbody td:nth-child(5){flex:1 0 100%;order:2;font-size:16px;font-weight:600;color:var(--ink)}
+tbody td:nth-child(5)::before{content:"Зарплата: ";font-weight:400;font-size:13px;color:var(--ink2)}tbody td:nth-child(5) .e{font-weight:400;font-size:14px}
+tbody td:nth-child(3) .e{display:inline}tbody td:nth-child(3) .e::before{content:" · "}
+tbody td:nth-child(6)::before{content:"Відгуків: "}tbody td.z{display:none}
+tbody td[colspan]{font-size:15px;color:var(--ink)}
+.ctl select,.ctl input[type=search]{flex:1 1 100%;min-width:0!important;font-size:16px}.ctl label.lab{flex:1 0 100%;margin-top:4px}
+.pager{justify-content:center;gap:14px}.pager .btn.sm{padding:10px 18px}#exCount{flex:1 0 100%;text-align:center}
+.cta{padding:24px 20px}.cta .btn{width:100%;justify-content:center}
+}
 </style>
 <section class="blk" id="explorer"><div class="wrap">
   <div class="kicker">Усі вакансії</div>
@@ -264,19 +298,20 @@ footer{padding:26px 0 44px;color:var(--ink2);font-size:13px}
   <div class="card" style="margin-top:18px"><h3 style="font-size:18px;margin-bottom:10px">Хто це зібрав</h3><p style="margin:0;max-width:70ch">14 років в EdTech, більшість із них на управлінських посадах: керував продажами, був комерційним директором і CEO. Консультую бізнес і запустив закриту групу для керівників «Поза роллю».</p></div>
   <div class="about" style="margin-top:16px">
     <div class="card" id="audit"><h3>Аудит бізнесу і консалтинг</h3><p style="margin:0">Роблю аудит бізнесу, консультую власників і керівників, працюю едвайзером. Теми: стратегія, економіка бізнесу, продажі. Щоб обговорити задачу, напишіть мені в LinkedIn.</p>
-      <div class="btns"><a class="btn" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" target="_blank" rel="noopener">Написати в LinkedIn</a></div></div>
+      <div class="btns"><a class="btn" data-ev="cta_linkedin" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" target="_blank" rel="noopener">Написати в LinkedIn</a></div></div>
     <div class="card" id="club"><h3>Клуб керівників «Поза роллю»</h3><p style="margin:0">Закрита група для CEO, засновників і топменеджерів: вісім учасників, п'ять онлайн-зустрічей, розбори управлінських ситуацій і розмови без порівняння цифр.</p>
-      <div class="btns"><a class="btn ghost" href="https://koniev.com.ua/" target="_blank" rel="noopener">Сайт клубу</a></div></div>
+      <div class="btns"><a class="btn ghost" data-ev="cta_club" href="https://koniev.com.ua/" target="_blank" rel="noopener">Сайт клубу</a></div></div>
   </div>
 </div></section>
 
-<footer><div class="wrap">Дані: відкриті оголошення на jobs.dou.ua, djinni.co, work.ua, robota.ua, happymonday.ua станом на 7 грудня 2026. Рівень ролі визначено за назвою посади; якщо бачите помилку, напишіть авторові в LinkedIn.</div></footer>
+<footer><div class="wrap">Дані: відкриті оголошення на jobs.dou.ua, djinni.co, work.ua, robota.ua, happymonday.ua станом на 7 грудня 2026. Рівень ролі визначено за назвою посади; якщо бачите помилку, напишіть авторові в LinkedIn. Сторінка збирає знеособлену статистику відвідувань через Microsoft Clarity.</div></footer>
 
 <script>
 const DOU={"m":["2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11"],"v":[24,25,22,14,20,21,18,28,22,38,31,23,35,32,37,36,37,31,34,55,63,55,49,34,58,54,47,60,56,53,66,58,68,77,57,56,85,63,83,77,62,74,68,73,60,72,77],"r":[10.9,11.2,16.7,21.8,18.3,12.3,9.9,11.4,12.3,11.0,19.1,19.7,13.0,15.8,13.1,16.2,15.9,16.2,17.7,13.4,13.9,16.2,15.1,14.8,14.0,14.4,20.3,14.2,13.2,17.8,15.4,20.0,15.7,18.2,16.8,16.2,13.5,17.6,17.2,22.6,23.3,20.3,28.3,19.9,28.8,23.3,21.6],"a":[22.5,26.8,26.7,28.4,25.4,26.6,26.9,29.8,32.3,29.9,31.7,29.7,28.8,33.4,31.8,30.4,27.7,29.5,29.4,29.1,31.0,30.0,28.1,24.7,26.4,28.0,26.5,25.3,24.9,24.8,23.5,25.2,24.3,22.9,24.8,21.8,23.6,26.0,27.1,27.8,27.5,28.4,30.8,34.3,39.7,39.4,41.6]}, WU={"m":["2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"roles":["генеральний директор","фінансовий директор","комерційний директор","технічний директор","директор з маркетингу","директор з персоналу"],"J":[[111.0,144.0,134.0,126.0,133.0,144.0,123.0,140.0,127.0,143.0,139.0,147.0,122.0,160.0,161.0,179.0,164.0,168.0,154.0,167.0,161.0,154.0,152.0,156.0,139.0,144.0,174.0,155.0,160.0,143.0,154.0,166.0,153.0,149.0,154.0,165.0,153.0],[86.0,102.0,116.0,101.0,121.0,113.0,102.0,94.0,97.0,100.0,107.0,93.0,95.0,134.0,121.0,104.0,107.0,97.0,96.0,105.0,89.0,87.0,108.0,97.0,92.0,104.0,120.0,119.0,119.0,111.0,110.0,128.0,118.0,120.0,118.0,110.0,108.0],[289.0,356.0,369.0,355.0,345.0,311.0,302.0,321.0,313.0,334.0,358.0,355.0,305.0,431.0,409.0,443.0,394.0,378.0,355.0,379.0,374.0,354.0,379.0,331.0,287.0,357.0,359.0,357.0,369.0,339.0,365.0,375.0,299.0,307.0,294.0,288.0,288.0],[36.0,42.0,42.0,39.0,50.0,43.0,41.0,48.0,36.0,39.0,48.0,44.0,32.0,51.0,40.0,53.0,40.0,56.0,46.0,56.0,64.0,48.0,50.0,49.0,36.0,55.0,37.0,60.0,67.0,53.0,66.0,67.0,56.0,62.0,53.0,60.0,58.0],[115.0,132.0,136.0,126.0,112.0,111.0,115.0,102.0,118.0,116.0,122.0,104.0,121.0,133.0,127.0,110.0,122.0,136.0,98.0,127.0,112.0,128.0,128.0,123.0,107.0,124.0,104.0,114.0,116.0,126.0,125.0,125.0,93.0,94.0,83.0,84.0,76.0],[72.0,76.0,59.0,67.0,73.0,74.0,61.0,82.0,72.0,82.0,65.0,66.0,76.0,71.0,67.0,66.0,64.0,55.0,56.0,55.0,64.0,59.0,69.0,81.0,69.0,67.0,77.0,56.0,73.0,71.0,83.0,81.0,70.0,62.0,53.0,57.0,53.0]],"S":[[45000.0,47500.0,50000.0,52000.0,50500.0,50000.0,50000.0,50000.0,50000.0,50000.0,50000.0,55000.0,60000.0,60000.0,60000.0,60000.0,60000.0,65000.0,65000.0,60000.0,60000.0,58500.0,60000.0,65000.0,65000.0,65000.0,67500.0,70000.0,70000.0,70000.0,67500.0,65000.0,65000.0,70000.0,72500.0,75000.0,75000.0],[50000.0,55000.0,55000.0,55000.0,55000.0,50000.0,55000.0,57500.0,60000.0,60000.0,60000.0,60000.0,60000.0,60000.0,65000.0,65000.0,70000.0,67500.0,65000.0,65000.0,65000.0,70000.0,70000.0,70000.0,70000.0,70000.0,80000.0,79400.0,79400.0,79400.0,80000.0,80500.0,80500.0,80000.0,85000.0,85000.0,85000.0],[45000.0,45000.0,45000.0,45000.0,45000.0,48500.0,50000.0,50000.0,50000.0,50000.0,50000.0,55000.0,57500.0,60000.0,60000.0,65000.0,65000.0,65000.0,65000.0,65000.0,65000.0,67500.0,67500.0,70000.0,70000.0,70000.0,70000.0,70000.0,70000.0,72000.0,75000.0,75000.0,75000.0,75000.0,75000.0,75000.0,75000.0],[32500.0,32500.0,35000.0,37500.0,37500.0,35000.0,35000.0,36000.0,37500.0,40000.0,40000.0,40000.0,40000.0,40000.0,40000.0,40000.0,40000.0,42500.0,45000.0,45000.0,50000.0,45000.0,47500.0,45000.0,50000.0,50000.0,50000.0,44000.0,50000.0,50000.0,55000.0,60000.0,56000.0,55000.0,52500.0,55000.0,55000.0],[47500.0,50000.0,50000.0,55000.0,55000.0,60000.0,55000.0,60000.0,60000.0,60000.0,60000.0,60000.0,60000.0,65000.0,65000.0,67500.0,67500.0,70000.0,70000.0,70000.0,75000.0,78500.0,80000.0,80000.0,85000.0,80000.0,85000.0,85000.0,80000.0,78000.0,80000.0,80000.0,85000.0,90000.0,90000.0,80000.0,85000.0],[37500.0,40000.0,40000.0,37500.0,35000.0,32500.0,32500.0,37500.0,40000.0,45000.0,45000.0,45000.0,45000.0,45000.0,45000.0,47500.0,42500.0,47500.0,50000.0,50000.0,50000.0,45000.0,45000.0,50000.0,45000.0,45000.0,47500.0,47500.0,50000.0,50000.0,50000.0,50000.0,52500.0,55000.0,55000.0,60000.0,60000.0]]}, SURVEY_URL="https://tally.so/r/RW04MJ";
 const SITES=["DOU","Djinni","work.ua","robota.ua"], SC={"DOU":"var(--dou)","Djinni":"var(--dj)","work.ua":"var(--wu)","robota.ua":"var(--ro)","Happy Monday":"var(--hm)"}, EX_SITES=[...SITES,"Happy Monday"];
 const LAYERS=["C-suite","Директори функцій","Head of"];
 const nf=new Intl.NumberFormat("uk-UA"), $=s=>document.querySelector(s);
+const ev=n=>{try{window.clarity&&window.clarity("event",n)}catch(e){}};
 const med=a=>{a=a.slice().sort((x,y)=>x-y);const n=a.length;return n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):null};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -288,7 +323,7 @@ function chips(box,items,onPick,multi){ // items: [{k,label,on}]
       onPick([...el.querySelectorAll('.chip[aria-pressed="true"]')].map(x=>x.dataset.k))};el.appendChild(b)});
 }
 function lineChart(el,{labels,series,fmt}){
-  const W=640,H=250,L=46,R=64,T=12,B=26,n=labels.length;
+  const sm=innerWidth<600,W=sm?360:640,H=sm?230:250,L=sm?40:46,R=sm?50:64,T=12,B=26,n=labels.length;
   const max=Math.max(...series.flatMap(s=>s.data))*1.08,x=i=>L+(W-L-R)*i/(n-1),y=v=>T+(H-T-B)*(1-v/max);
   const step=Math.pow(10,Math.floor(Math.log10(max)))*(max/Math.pow(10,Math.floor(Math.log10(max)))>4?2:max/Math.pow(10,Math.floor(Math.log10(max)))>2?1:.5);
   let g="";for(let v=0;v<=max;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
@@ -322,7 +357,11 @@ function drawWu(){const i=+$("#wuRole").value;lineChart($("#wuChart"),{labels:WU
 $("#wuRole").onchange=drawWu;
 $("#wuCtl").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;$("#wuCtl").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));wuM=b.dataset.m;drawWu()};
 drawWu();
-if(SURVEY_URL)$("#surveyBox").innerHTML=`<a class="btn" href="${SURVEY_URL}" target="_blank" rel="noopener">Пройти опитування</a>`;
+if(SURVEY_URL){$("#surveyBox").innerHTML=`<a class="btn" data-sv="block" href="${SURVEY_URL}" target="_blank" rel="noopener">Пройти анкету · 3 хв</a>`;document.querySelectorAll("[data-sv]").forEach(a=>{a.href=SURVEY_URL;a.target="_blank";a.rel="noopener"})}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-sv]");if(a){ev("survey_click");ev("survey_click_"+a.dataset.sv);try{clarity("set","survey_from",a.dataset.sv)}catch(x){}}const b=e.target.closest("[data-ev]");if(b)ev(b.dataset.ev)});
+(function(){const n=$("#nav"),b=$("#burger"),set=o=>{n.classList.toggle("open",o);b.setAttribute("aria-expanded",o)};b.onclick=()=>{const o=!n.classList.contains("open");set(o);if(o)ev("menu_open")};n.addEventListener("click",e=>{const a=e.target.closest("a");if(a){set(false);ev("nav_"+a.getAttribute("href").slice(1))}});document.addEventListener("click",e=>{if(!e.target.closest(".top"))set(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false)})})();
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){ev("reach_"+x.target.id);io.unobserve(x.target)}}),{threshold:.05});["findings","explorer","survey","author"].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)})}
+$("#methodBox").addEventListener("toggle",e=>{if(e.target.open)ev("method_open")});
 if(!reduce)document.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count,t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=nf.format(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
 
 /* Дані оголошень: [site,title,employer,layer,fn,place,payRaw,cur,min,max,apps,flags,url,pos] */
@@ -346,11 +385,11 @@ function init(rows){
   const pair=(a,b)=>Object.values(bySite).filter(s=>s.has(a)&&s.has(b)).length;
   const isIT=s=>s==="DOU"||s==="Djinni",cross=Object.values(bySite).filter(s=>[...s].some(isIT)&&[...s].some(x=>x==="work.ua"||x==="robota.ua")).length;
   $("#m-total").textContent=nf.format(uniq(mg));$("#m-cross").textContent=cross;$("#m-mass").textContent=pair("work.ua","robota.ua");$("#m-it").textContent=pair("DOU","Djinni");
-  (function(){const W=900,H=300,P={"DOU":[150,210],"Djinni":[330,210],"work.ua":[570,210],"robota.ua":[750,210]};let arcs="";
+  (function(){const sm=innerWidth<600,W=sm?380:900,H=sm?270:300,X=sm?[48,140,240,332]:[150,330,570,750],Y=sm?188:210,rr=sm?27:34,P={"DOU":[X[0],Y],"Djinni":[X[1],Y],"work.ua":[X[2],Y],"robota.ua":[X[3],Y]};let arcs="";
     for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const a=SITES[i],b=SITES[j],n=pair(a,b);if(!n)continue;const [x1,y1]=P[a],[x2,y2]=P[b],mx=(x1+x2)/2,h=40+(x2-x1)*.28;
-      arcs+=`<path d="M${x1} ${y1-34}Q${mx} ${y1-34-h} ${x2} ${y2-34}" fill="none" stroke="var(--ink)" stroke-opacity="${isIT(a)===isIT(b)?.85:.3}" stroke-width="${Math.max(1.5,n*.55)}" stroke-linecap="round"><title>${a} і ${b}: ${n} спільних позицій</title></path><text x="${mx}" y="${y1-34-h/2-8}" text-anchor="middle" style="fill:var(--ink);font:600 15px var(--body);paint-order:stroke;stroke:#fff;stroke-width:5px">${n}</text>`}
-    const nodes=SITES.map(s=>{const [x,y]=P[s],n=uniq(mg.filter(r=>r.site===s));return `<circle cx="${x}" cy="${y}" r="34" fill="${SC[s]}"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:#fff;font:700 15px var(--display)">${n}</text><text x="${x}" y="${y+56}" text-anchor="middle" style="fill:var(--ink);font:600 14px var(--body)">${s}</text>`}).join("");
-    $("#markets").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Перетин позицій між майданчиками"><text x="240" y="292" text-anchor="middle">IT-майданчики</text><text x="660" y="292" text-anchor="middle">Масові сайти</text><line x1="450" x2="450" y1="30" y2="270" stroke="var(--line)" stroke-dasharray="4 5"/>${arcs}${nodes}</svg>`})();
+      arcs+=`<path d="M${x1} ${y1-rr}Q${mx} ${y1-rr-h} ${x2} ${y2-rr}" fill="none" stroke="var(--ink)" stroke-opacity="${isIT(a)===isIT(b)?.85:.3}" stroke-width="${Math.max(1.5,n*.55)}" stroke-linecap="round"><title>${a} і ${b}: ${n} спільних позицій</title></path><text x="${mx}" y="${y1-rr-h/2-8}" text-anchor="middle" style="fill:var(--ink);font:600 15px var(--body);paint-order:stroke;stroke:#fff;stroke-width:5px">${n}</text>`}
+    const nodes=SITES.map(s=>{const [x,y]=P[s],n=uniq(mg.filter(r=>r.site===s));return `<circle cx="${x}" cy="${y}" r="${rr}" fill="${SC[s]}"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:#fff;font:700 15px var(--display)">${n}</text><text x="${x}" y="${y+rr+22}" text-anchor="middle" style="fill:var(--ink);font:600 14px var(--body)">${s}</text>`}).join("");
+    $("#markets").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Перетин позицій між майданчиками"><text x="${(X[0]+X[1])/2}" y="${H-8}" text-anchor="middle">IT-майданчики</text><text x="${(X[2]+X[3])/2}" y="${H-8}" text-anchor="middle">Масові сайти</text><line x1="${(X[1]+X[2])/2}" x2="${(X[1]+X[2])/2}" y1="30" y2="${H-30}" stroke="var(--line)" stroke-dasharray="4 5"/>${arcs}${nodes}</svg>`})();
 
   /* 3. частка із сумою */
   let payL="0";
@@ -379,18 +418,20 @@ function init(rows){
   chips("#fnCtl2",[...LAYERS.map((l,i)=>({k:String(i),label:l,on:i===0})),{k:"all",label:"Усі шари"}],k=>{fnL=k[0];drawFn()});drawFn();
 
   /* перелік вакансій */
-  let st={sites:new Set(EX_SITES),layers:new Set([0,1]),page:0};const PER=25;
+  let st={sites:new Set(EX_SITES),layers:new Set([0,1]),page:0};const MOB=matchMedia("(max-width:720px)").matches,PER=MOB?10:25;
   $("#exFn").add(new Option("Усі функції",""));FNS.forEach(f=>$("#exFn").add(new Option(f[0].toUpperCase()+f.slice(1),f)));
   const draw=()=>{const q=$("#exQ").value.trim().toLowerCase(),F=$("#exFn").value,pay=$("#exPay").checked,so=$("#exSort").value;
     let a=R.filter(r=>st.sites.has(r.site)&&st.layers.has(r.layer)&&(!F||r.fn===F)&&(!pay||r.cur)&&(!q||(r.title+" "+r.emp).toLowerCase().includes(q)));
     if(!so)a=a.slice().sort((x,y)=>x.layer-y.layer||(x.cur?0:1)-(y.cur?0:1));if(so==="uah")a=a.filter(r=>r.cur==="UAH").sort((x,y)=>y.mid-x.mid);if(so==="usd")a=a.filter(r=>r.cur==="USD").sort((x,y)=>y.mid-x.mid);if(so==="apps")a=a.filter(r=>r.apps!=null).sort((x,y)=>y.apps-x.apps);
     const pages=Math.max(1,Math.ceil(a.length/PER));st.page=Math.min(st.page,pages-1);
-    $("#exBody").innerHTML=a.slice(st.page*PER,st.page*PER+PER).map(r=>`<tr><td><a class="t" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><div class="e">${esc(r.emp||"Роботодавця приховано")}${r.flags?r.flags.split("; ").map(f=>`<span class="pill">${esc(f)}</span>`).join(""):""}</div></td><td><i class="dot" style="background:${SC[r.site]}"></i> ${r.site}</td><td>${LAYERS[r.layer]}<div class="e">${esc(r.fn)}</div></td><td>${esc(r.place||"—")}</td><td class="n">${r.pay?esc(r.pay):'<span class="e">не вказано</span>'}</td><td class="n">${r.apps!=null?r.apps+' <span class="e">за 30 днів</span>':'<span class="e">—</span>'}</td></tr>`).join("")||'<tr><td colspan="6">За цими фільтрами вакансій немає. Зніміть один із фільтрів.</td></tr>';
+    $("#exBody").innerHTML=a.slice(st.page*PER,st.page*PER+PER).map(r=>`<tr><td><a class="t" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><div class="e">${esc(r.emp||"Роботодавця приховано")}${r.flags?r.flags.split("; ").map(f=>`<span class="pill">${esc(f)}</span>`).join(""):""}</div></td><td><i class="dot" style="background:${SC[r.site]}"></i> ${r.site}</td><td>${LAYERS[r.layer]}<div class="e">${esc(r.fn)}</div></td><td>${esc(r.place||"—")}</td><td class="n">${r.pay?esc(r.pay):'<span class="e">не вказано</span>'}</td><td class="n${r.apps!=null?"":" z"}">${r.apps!=null?r.apps+' <span class="e">за 30 днів</span>':'<span class="e">—</span>'}</td></tr>`).join("")||'<tr><td colspan="6">За цими фільтрами вакансій немає. Зніміть один із фільтрів.</td></tr>';
     $("#exCount").textContent=`${nf.format(a.length)} оголошень, ${nf.format(uniq(a))} унікальних позицій`;$("#exPage").textContent=`${st.page+1} із ${pages}`;$("#exPrev").disabled=st.page===0;$("#exNext").disabled=st.page>=pages-1};
   chips("#exSite",EX_SITES.map(s=>({k:s,label:s,on:true})),k=>{st.sites=new Set(k);st.page=0;draw()},true);
   chips("#exLayer",LAYERS.map((l,i)=>({k:String(i),label:l,on:i<2})),k=>{st.layers=new Set(k.map(Number));st.page=0;draw()},true);
   ["exFn","exSort","exPay"].forEach(id=>$("#"+id).onchange=()=>{st.page=0;draw()});$("#exQ").oninput=()=>{st.page=0;draw()};
-  $("#exPrev").onclick=()=>{st.page--;draw()};$("#exNext").onclick=()=>{st.page++;draw()};draw();
+  const toTop=()=>{const y=$("#exSite").getBoundingClientRect().top;if(y<0)scrollTo({top:scrollY+y-70,behavior:"instant"});ev("list_page")};$("#exPrev").onclick=()=>{st.page--;draw();toTop()};$("#exNext").onclick=()=>{st.page++;draw();toTop()};draw();
+  let fu=0;const used=n=>{if(!fu){fu=1;ev("filter_use")}ev(n)};$("#exSite").addEventListener("click",()=>used("filter_site"));$("#exLayer").addEventListener("click",()=>used("filter_layer"));["exFn","exSort","exPay"].forEach(id=>$("#"+id).addEventListener("change",()=>used("filter_"+id.slice(2).toLowerCase())));let su=0;$("#exQ").addEventListener("input",()=>{if(!su){su=1;used("search_use")}});
+  $("#exBody").addEventListener("click",e=>{const a=e.target.closest("a.t");if(a){ev("vacancy_open");try{clarity("set","vacancy_site",new URL(a.href).hostname.replace("www.",""))}catch(x){}}});
 }
 </script>
 </body>
