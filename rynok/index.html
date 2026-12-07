@@ -101,6 +101,8 @@ select,input[type=search]{border:1px solid var(--line);background:var(--card);bo
 .bar .v{font-variant-numeric:tabular-nums;text-align:right;font-weight:600;white-space:nowrap}.bar .v small{font-weight:400;color:var(--ink2)}
 .bar:hover .tr{background:#e2e7ef}
 @media (max-width:520px){.bar{grid-template-columns:1fr 70px}.bar .tr{grid-column:1/-1;order:3}}
+#opBars .bar{grid-template-columns:minmax(150px,240px) 1fr minmax(200px,auto);margin:9px 0}
+@media (max-width:640px){#opBars .bar{grid-template-columns:1fr auto}#opBars .bar .tr{grid-column:1/-1;order:3}#opBars .bar .v small{display:block;text-align:right}}
 .hist{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--line)}
 .hist div{flex:1;background:var(--ink);border-radius:4px 4px 0 0;min-height:1px;transition:height .6s cubic-bezier(.2,.7,.2,1)}
 .hist div:hover{background:var(--dou)}
@@ -110,13 +112,27 @@ select,input[type=search]{border:1px solid var(--line);background:var(--card);bo
 
 <section class="blk" id="findings"><div class="wrap">
   <div class="kicker">Спостереження 1</div>
+  <h2>Оголошення про керівну роль <mark>майже нічого не каже</mark> про саму роль</h2>
+  <p class="say"><b id="op-nopay">Три з чотирьох</b> оголошень рівня C-suite не називають суму. У 60 оголошеннях, які перевірено вручну, розмір команди вказали в 4, а кому підпорядковується роль — у 17. В <b>11 із 60</b> рівень ролі виявився нижчим, ніж обіцяла назва.</p>
+  <div class="card"><p class="ctitle">Що можна дізнатися з оголошення</p><div id="opBars"></div><p class="cnote">Сума — за всіма оголошеннями рівня C-suite у зрізі. Решта — ручна перевірка 60 оголошень, по 15 з DOU, Djinni, work.ua і robota.ua. Вибірка мала, тому ці частки орієнтовні.</p></div>
+  <p class="say" style="margin-top:22px">Ось що стоїть за гучною назвою:</p>
+  <div class="ex3">
+    <div class="card"><b class="t">«Фінансовий директор»</b><span class="arrow">у тексті вакансії ↓</span>Головний бухгалтер, який веде облік і зводить звіти. work.ua</div>
+    <div class="card"><b class="t">«Генеральний директор»</b><span class="arrow">у тексті вакансії ↓</span>Волонтерська роль у благодійному фонді без стабільної зарплати. robota.ua</div>
+    <div class="card"><b class="t">«Операційний директор»</b><span class="arrow">у тексті вакансії ↓</span>Керівник однієї студії площею 400 м². work.ua</div>
+  </div>
+  <p class="cnote">Чи занижені суми в оголошеннях проти реальних оферів, із самих оголошень не видно. Це перевіряє <a href="#survey">анкета</a>.</p>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <div class="kicker">Спостереження 2</div>
   <h2>IT і решта бізнесу шукають керівників <mark>у різних місцях</mark></h2>
   <p class="say">З <b id="m-total">651</b> позиції рівня C-suite і директорів функцій лише <b id="m-cross">кілька</b> опубліковано і на IT-майданчику, і на масовому сайті. Усередині кожної пари перетин помітний: work.ua і robota.ua ділять <b id="m-mass">39</b> позицій, DOU і Djinni — <b id="m-it">10</b>.</p>
   <div class="card"><div class="lc" id="markets"></div><p class="cnote">Товщина дуги показує, скільки унікальних позицій опубліковано на обох майданчиках. Позиції зведено автоматично за роботодавцем, функцією і назвою; оголошення агенцій і прихованих роботодавців зводяться лише за точним збігом.</p></div>
 </div></section>
 
 <section class="blk"><div class="wrap">
-  <div class="kicker">Спостереження 2</div>
+  <div class="kicker">Спостереження 3</div>
   <h2>В IT керівників шукають <mark>утричі частіше</mark>, ніж у 2023-му. Поза IT попит стоїть</h2>
   <p class="say">У категорії C-level на DOU було в середньому 24 вакансії на місяць у 2023 році і 72 у 2026-му. На work.ua вакансій комерційного директора стільки ж, скільки було у 2024-му, генерального стало більше на 16%. Суми в оголошеннях за три роки зросли на 60–79%.</p>
   <div class="grid2">
@@ -136,7 +152,7 @@ select,input[type=search]{border:1px solid var(--line);background:var(--card);bo
 </div></section>
 
 <section class="blk"><div class="wrap">
-  <div class="kicker">Спостереження 3</div>
+  <div class="kicker">Спостереження 4</div>
   <h2>Суму зарплати кандидат бачить <mark>у меншості вакансій</mark></h2>
   <p class="say">На work.ua і robota.ua що вища роль, то рідше роботодавець називає гроші. На Djinni сума для керівних ролей майже завжди прихована за позначкою рівня.</p>
   <div class="card">
@@ -147,7 +163,7 @@ select,input[type=search]{border:1px solid var(--line);background:var(--card);bo
 </div></section>
 
 <section class="blk"><div class="wrap">
-  <div class="kicker">Спостереження 4</div>
+  <div class="kicker">Спостереження 5</div>
   <h2>Скільки пропонують там, де <mark>суму видно</mark></h2>
   <p class="say">Розподіл сум з оголошень. Якщо вказано вилку, береться її середина. Оголошення без суми сюди не потрапляють, тому це не ринкова медіана.</p>
   <div class="card">
@@ -159,7 +175,7 @@ select,input[type=search]{border:1px solid var(--line);background:var(--card);bo
 </div></section>
 
 <section class="blk"><div class="wrap">
-  <div class="kicker">Спостереження 5</div>
+  <div class="kicker">Спостереження 6</div>
   <h2>Кого шукають: <mark>фінанси й операції</mark> попереду</h2>
   <p class="say">Унікальні позиції за функцією. На масових сайтах найчастіше шукають фінансових директорів, на IT-майданчиках — операційних і маркетингових. Перемкніть майданчик, щоб порівняти.</p>
   <div class="card">
@@ -175,17 +191,6 @@ select,input[type=search]{border:1px solid var(--line);background:var(--card);bo
 .big{font-family:var(--display);font-size:clamp(34px,5vw,56px);font-weight:700;line-height:1}
 @media (max-width:860px){.ex3{grid-template-columns:1fr}}
 </style>
-<section class="blk"><div class="wrap">
-  <div class="kicker">Спостереження 6</div>
-  <h2>Назва посади <mark>завищує рівень</mark> приблизно в кожному п'ятому оголошенні</h2>
-  <p class="say">60 оголошень перевірено вручну, по 15 з кожного сайту. В <b>11 із 60</b> справжній рівень ролі виявився нижчим, ніж обіцяла назва. Розмір команди назвали лише в 4 оголошеннях, підпорядкування згадали в 17.</p>
-  <div class="ex3">
-    <div class="card"><b class="t">«Фінансовий директор»</b><span class="arrow">у тексті вакансії ↓</span>Головний бухгалтер, який веде облік і зводить звіти. work.ua</div>
-    <div class="card"><b class="t">«Генеральний директор»</b><span class="arrow">у тексті вакансії ↓</span>Волонтерська роль у благодійному фонді без стабільної зарплати. robota.ua</div>
-    <div class="card"><b class="t">«Операційний директор»</b><span class="arrow">у тексті вакансії ↓</span>Керівник однієї студії площею 400 м². work.ua</div>
-  </div>
-</div></section>
-
 <style>
 .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px;table-layout:fixed}
@@ -210,7 +215,7 @@ td .e{color:var(--ink2)}td.n{font-variant-numeric:tabular-nums}
     <label class="lab" for="exFn">Функція</label><select id="exFn"></select>
     <label class="lab" for="exSort">Сортування</label><select id="exSort"><option value="">Спершу C-suite із сумою</option><option value="uah">Сума в гривнях, від більшої</option><option value="usd">Сума в доларах, від більшої</option><option value="apps">Відгуків на Djinni, від більшої</option></select>
     <label><input type="checkbox" id="exPay"> лише із сумою</label>
-    <input type="search" id="exQ" placeholder="Назва або роботодавець" aria-label="Пошук за назвою або роботодавцем">
+    <input type="search" id="exQ" placeholder="Назва або компанія" style="min-width:230px" aria-label="Пошук за назвою або роботодавцем">
   </div>
   <div class="tblwrap"><table><thead><tr><th>Вакансія</th><th>Майданчик</th><th>Шар і функція</th><th>Місце</th><th>Зарплата</th><th>Відгуків</th></tr></thead><tbody id="exBody"><tr><td colspan="6">Завантажую оголошення…</td></tr></tbody></table></div>
   <div class="pager"><span id="exCount" class="muted"></span><span><button class="btn ghost sm" id="exPrev">Назад</button> <span id="exPage" class="muted"></span> <button class="btn ghost sm" id="exNext">Далі</button></span></div>
@@ -223,7 +228,7 @@ td .e{color:var(--ink2)}td.n{font-variant-numeric:tabular-nums}
 @media (max-width:760px){.cta{grid-template-columns:1fr}}
 </style>
 <section class="blk" id="survey"><div class="wrap"><div class="cta">
-  <div><h2>Друга частина: звідки насправді приходить офер</h2><p>Сайти вакансій показують лише відкриту частину ринку. Решту видно тільки з досвіду самих керівників: де вони вперше почули про роль, скільки тривав пошук, скільки було етапів. Анкета займає 5–7 хвилин, імені й назви компанії в ній немає.</p></div>
+  <div><h2>Друга частина: звідки насправді приходить офер</h2><p>Сайти вакансій показують лише відкриту частину ринку. Решту видно тільки з досвіду самих керівників: де вони вперше почули про роль, скільки тривав пошук, скільки було етапів. Анкета анонімна й займає 5–7 хвилин.</p></div>
   <div id="surveyBox"><p style="margin:0 0 12px">Анкета відкриється найближчими днями.</p><a class="btn" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" target="_blank" rel="noopener">Стежити в LinkedIn</a></div>
 </div></div></section>
 
@@ -239,7 +244,7 @@ footer{padding:26px 0 44px;color:var(--ink2);font-size:13px}
   <div class="kicker">Методологія й обмеження</div>
   <h2>Як зібрано дані і чого вони не показують</h2>
   <div class="card" style="margin-top:18px"><ul class="mlist">
-    <li><b>Джерела.</b> Категорія C-level на DOU, пошук за назвою посади на Djinni, категорія «Топменеджмент» на work.ua, вісім запитів про директорські ролі на robota.ua, перші чотири сторінки рівня Top на Happy Monday. Усього оголошень: 2 447, зібрано 5–7 грудня 2026. Happy Monday зібрано частково, тому в порівняннях майданчиків його немає, а вакансії з нього є в переліку.</li>
+    <li><b>Джерела.</b> Категорія C-level на DOU, пошук за назвою посади на Djinni, категорія «Топменеджмент» на work.ua, вісім запитів про директорські ролі на robota.ua, перші сторінки рівня Top на Happy Monday. Усього оголошень: 2 447, зріз 7 грудня 2026. Happy Monday зібрано частково: чотири сторінки із семи за 5–7 грудня 2026. Тому в порівняннях майданчиків його немає, а вакансії з нього є в переліку.</li>
     <li><b>Очищення.</b> Прибрано 118 оголошень: стрічку державної служби зайнятості та масові копії одного волонтерського фонду на robota.ua.</li>
     <li><b>Шари.</b> Рівень ролі визначено за назвою посади. Шар C-suite додатково переглянуто вручну: зі 143 нестандартних назв частину перенесено на нижчий рівень або прибрано, із 462 оголошень у шарі лишилося 424. Для решти шарів ручна перевірка 60 оголошень показала помилку рівня у 18% випадків.</li>
     <li><b>Позиції.</b> Оголошення одного роботодавця з тією самою функцією і схожою назвою вважаються однією позицією. Збіги не перевірено вручну.</li>
@@ -254,7 +259,7 @@ footer{padding:26px 0 44px;color:var(--ink2);font-size:13px}
   <div class="kicker">Про автора</div>
   <h2>Нікіта Конєв</h2>
   <div class="about" style="margin-top:18px">
-    <div class="card"><h3>Хто це зібрав</h3><p style="margin:0">13 років працюю в EdTech. Був комерційним директором, а потім CEO онлайн-університету Neoversity. Зараз консультую компанії та веду закриту групу для керівників «Поза роллю».</p>
+    <div class="card"><h3>Хто це зібрав</h3><p style="margin:0">14 років в EdTech, більшість із них на управлінських посадах: керував продажами, був комерційним директором і CEO. Консультую бізнес і запустив закриту групу для керівників «Поза роллю».</p>
       <div class="btns"><a class="btn" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" target="_blank" rel="noopener">Написати в LinkedIn</a></div>
       <p class="cnote">Роблю аудити, консалтинг і едвайзинг для компаній. Щоб обговорити задачу, напишіть мені в LinkedIn.</p></div>
     <div class="card"><h3>Поза роллю</h3><p style="margin:0">Закрита група для CEO, засновників і топменеджерів: вісім учасників, п'ять онлайн-зустрічей, розбори управлінських ситуацій і розмови без порівняння цифр.</p>
@@ -320,8 +325,10 @@ if(!reduce)document.querySelectorAll("[data-count]").forEach(el=>{const to=+el.d
 /* Дані оголошень: [site,title,employer,layer,fn,place,payRaw,cur,min,max,apps,flags,url,pos] */
 fetch("listings.json").then(r=>r.json()).then(init).catch(()=>{$("#exBody").innerHTML='<tr><td colspan="6">Не вдалося завантажити оголошення. Оновіть сторінку.</td></tr>'});
 function init(rows){
+  const drawOp=()=>{const cs=R.filter(r=>r.layer===0),w=cs.filter(r=>r.cur).length,pay=cs.length?w/cs.length:0;const it=[["Сума або вилка",pay,`${w} із ${cs.length} оголошень C-suite`],["Кому підпорядковується роль",17/60,"17 із 60 перевірених"],["Розмір команди",4/60,"4 із 60 перевірених"]];const el=$("#opBars");el.innerHTML=it.map(i=>`<div class="bar" title="${i[0]}: ${Math.round(i[1]*100)}%"><span>${i[0]}</span><div class="tr"><div class="fl" style="background:var(--ink)" data-w="${(i[1]*100).toFixed(1)}"></div></div><span class="v">${Math.round(i[1]*100)}% <small>${i[2]}</small></span></div>`).join("");requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll(".fl").forEach(f=>f.style.width=f.dataset.w+"%")));$("#op-nopay").textContent=Math.round((1-pay)*100)+"%"};
   const R=rows.map(a=>({site:a[0],title:a[1],emp:a[2],layer:a[3],fn:a[4],place:a[5],pay:a[6],cur:a[7],min:a[8],max:a[9],apps:a[10],flags:a[11],url:a[12],pos:a[13]}));
   R.forEach(r=>{r.mid=r.cur?((r.min??r.max)+(r.max??r.min))/2:null});
+  drawOp();
   const FNS=[...new Set(R.map(r=>r.fn))].sort((a,b)=>a.localeCompare(b,"uk"));
   const uniq=a=>new Set(a.map(r=>r.pos)).size;
 
