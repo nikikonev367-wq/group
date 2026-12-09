@@ -54,7 +54,7 @@ button,select,input{font:inherit;color:inherit}
 </style>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top"><span class="bl">Ринок керівних вакансій<span class="br2"> · Україна</span></span><span class="bs">Керівні вакансії</span></a>
-  <nav class="nav" id="nav" aria-label="Розділи"><a href="#findings">Спостереження</a><a href="#explorer">Вакансії</a><a class="om" href="#survey">Опитування</a><a href="#method">Методологія</a><a href="#audit">Аудит бізнесу</a><a href="#club">Клуб керівників</a><a href="#author">Автор</a></nav>
+  <nav class="nav" id="nav" aria-label="Розділи"><a href="#explorer">Вакансії</a><a href="#findings">Спостереження</a><a class="om" href="#survey">Опитування</a><a href="#method">Методологія</a><a href="#audit">Аудит бізнесу</a><a href="#club">Клуб керівників</a><a href="#author">Автор</a></nav>
   <div class="topr"><a class="navcta" data-sv="nav" href="#survey">Анкета<span class="x">&nbsp;· 3 хв</span></a><button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i></button></div>
 </div></header>
 
@@ -91,6 +91,70 @@ button,select,input{font:inherit;color:inherit}
     <div class="tile"><span class="num">25%</span><span class="l">вакансій C-suite показує суму зарплати</span></div>
   </div>
   <div class="ticker" id="ticker" aria-label="Приклади відкритих вакансій"><div class="row"></div><div class="row"></div></div>
+</div></section>
+
+<style>
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px;table-layout:fixed}
+th:nth-child(1){width:33%}th:nth-child(2){width:11%}th:nth-child(3){width:15%}th:nth-child(4){width:14%}th:nth-child(5){width:17%}th:nth-child(6){width:10%}td{overflow-wrap:anywhere}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);background:#f6f8fb;position:sticky;top:0}
+td a.t{font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}td a.t:hover{border-color:var(--ink)}
+td .e{color:var(--ink2)}td.n{font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--ink2);margin-left:4px;white-space:nowrap}
+.pager{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;font-size:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:12px;padding:11px 18px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--ink)}.btn[disabled]{opacity:.4;cursor:default;transform:none}
+.btn.sm{padding:6px 12px;border-radius:10px;font-weight:500}
+.addv{margin:0 0 18px;font-size:15px;color:var(--ink2)}.addv a{color:var(--ink);font-weight:600}
+@media (max-width:720px){
+.tblwrap{overflow:visible;border:0;background:none;border-radius:0}
+table{display:block;min-width:0;font-size:14px}thead{display:none}tbody{display:grid;gap:10px}
+tbody tr{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+tbody td{display:block;padding:0;border:0;font-size:13px;color:var(--ink2);order:3}
+tbody td:nth-child(1){flex:1 0 100%;order:1;font-size:16px;color:var(--ink)}tbody td:nth-child(1) .e{font-size:14px;margin-top:3px}
+tbody td:nth-child(5){flex:1 0 100%;order:2;font-size:16px;font-weight:600;color:var(--ink)}
+tbody td:nth-child(5)::before{content:"Зарплата: ";font-weight:400;font-size:13px;color:var(--ink2)}tbody td:nth-child(5) .e{font-weight:400;font-size:14px}
+tbody td:nth-child(3) .e{display:inline}tbody td:nth-child(3) .e::before{content:" · "}
+tbody td:nth-child(6)::before{content:"Відгуків: "}tbody td.z{display:none}
+tbody td[colspan]{font-size:15px;color:var(--ink)}
+.ctl select,.ctl input[type=search]{flex:1 1 100%;min-width:0!important;font-size:16px}.ctl label.lab{flex:1 0 100%;margin-top:4px}
+.pager{justify-content:center;gap:14px}.pager .btn.sm{padding:10px 18px}#exCount{flex:1 0 100%;text-align:center}
+.cta{padding:24px 20px}.cta .btn{width:100%;justify-content:center}
+}
+</style>
+<style>
+.exq{display:block;width:100%;max-width:560px;font-size:16px!important;padding:11px 14px!important;border-radius:12px!important;margin:0 0 12px}
+.exf summary{cursor:pointer;list-style:none;display:none;align-items:center;gap:6px;font-weight:600;font-size:15px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);margin-bottom:12px}
+.exf summary::-webkit-details-marker{display:none}.exf summary::after{content:"+";font-weight:400;color:var(--ink2);margin-left:4px}.exf[open] summary::after{content:"−"}.exf .fs{font-weight:400;color:var(--ink2);font-size:13px}
+tr.promo td{background:#fff8d6;padding:16px 14px;font-size:15px;color:var(--ink);line-height:1.45}tr.promo .btn{margin-top:10px}
+.follow{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.follow p{margin:0;max-width:62ch}
+#salHist div{cursor:pointer}
+@media (max-width:720px){
+.exf summary{display:inline-flex}
+tbody tr:not(.promo){cursor:pointer}
+tbody tr.promo{background:#fff8d6;border-color:#f1dc7a}tbody tr.promo td{flex:1 0 100%;background:none;padding:0}tr.promo .btn{width:100%;justify-content:center}
+.follow .btn{width:100%;justify-content:center}
+}
+</style>
+<section class="blk" id="explorer"><div class="wrap">
+  <div class="kicker">Усі вакансії</div>
+  <h2>Знайдіть свою і відкрийте <mark>оригінал оголошення</mark></h2>
+  <p class="say">Назва веде на сайт, де вакансію знайдено. Head of вимкнено за замовчуванням: на масових сайтах це переважно середня ланка.</p>
+  <p class="addv">Наймаєте керівника? <a href="https://tally.so/r/LDbkdy" target="_blank" rel="noopener" data-ev="add_vacancy">Додайте вакансію в перелік</a>: це безплатно, вона з'явиться з найближчим оновленням.</p>
+  <input type="search" id="exQ" class="exq" placeholder="Посада або компанія: CFO, фінансовий директор…" aria-label="Пошук за посадою або роботодавцем">
+  <details class="exf" id="exFilt" open><summary>Фільтри<span class="fs"> · майданчик, рівень, функція, сума</span></summary>
+  <div class="ctl" id="exSite"><span class="lab">Майданчик</span></div>
+  <div class="ctl" id="exLayer"><span class="lab">Шар</span></div>
+  <div class="ctl">
+    <label class="lab" for="exFn">Функція</label><select id="exFn"></select>
+    <label class="lab" for="exSort">Сортування</label><select id="exSort"><option value="">Спершу C-suite із сумою</option><option value="uah">Сума в гривнях, від більшої</option><option value="usd">Сума в доларах, від більшої</option><option value="apps">Відгуків на Djinni, від більшої</option></select>
+    <label><input type="checkbox" id="exPay"> лише із сумою</label>
+  </div>
+  </details>
+  <div class="tblwrap"><table><thead><tr><th>Вакансія</th><th>Майданчик</th><th>Шар і функція</th><th>Місце</th><th>Зарплата</th><th>Відгуків</th></tr></thead><tbody id="exBody"><tr><td colspan="6">Завантажую оголошення…</td></tr></tbody></table></div>
+  <div class="pager"><span id="exCount" class="muted"></span><span><button class="btn ghost sm" id="exPrev">Назад</button> <span id="exPage" class="muted"></span> <button class="btn ghost sm" id="exNext">Далі</button></span></div>
+  <div class="follow"><p><b>Перелік оновлюється щопонеділка.</b> Нові керівні вакансії і висновки з наступних зрізів публікую в LinkedIn.</p><a class="btn ghost" data-ev="follow_li" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" target="_blank" rel="noopener">Стежити в LinkedIn</a></div>
 </div></section>
 
 <style>
@@ -188,7 +252,7 @@ select,input[type=search]{border:1px solid var(--line);background:var(--card);bo
   <div class="card">
     <div class="ctl" id="salCtl"><span class="lab">Майданчики</span><button class="chip" aria-pressed="true" data-c="UAH">work.ua і robota.ua, грн</button><button class="chip" aria-pressed="false" data-c="USD">DOU і Djinni, $</button><label class="lab" for="salLayer">Шар</label><select id="salLayer"></select><label class="lab" for="salFn">Функція</label><select id="salFn"></select></div>
     <div class="stat3" id="salStat"></div>
-    <div class="hist" id="salHist" role="img" aria-label="Розподіл сум в оголошеннях"></div><div class="hx" id="salX"></div>
+    <div class="hist" id="salHist" role="img" aria-label="Розподіл сум в оголошеннях"></div><div class="hx" id="salX"></div><p class="cnote" id="salTip">Натисніть на стовпчик, щоб побачити діапазон і кількість оголошень.</p>
     <p class="cnote">work.ua вказує суми після податків, robota.ua не уточнює. На Djinni сума — це верхня межа «to $…». Медіану показано, якщо оголошень не менше 10.</p>
   </div>
 </div></section>
@@ -210,52 +274,6 @@ select,input[type=search]{border:1px solid var(--line);background:var(--card);bo
 .big{font-family:var(--display);font-size:clamp(34px,5vw,56px);font-weight:700;line-height:1}
 @media (max-width:860px){.ex3{grid-template-columns:1fr}}
 </style>
-<style>
-.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px;table-layout:fixed}
-th:nth-child(1){width:33%}th:nth-child(2){width:11%}th:nth-child(3){width:15%}th:nth-child(4){width:14%}th:nth-child(5){width:17%}th:nth-child(6){width:10%}td{overflow-wrap:anywhere}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);background:#f6f8fb;position:sticky;top:0}
-td a.t{font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}td a.t:hover{border-color:var(--ink)}
-td .e{color:var(--ink2)}td.n{font-variant-numeric:tabular-nums}
-.pill{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--ink2);margin-left:4px;white-space:nowrap}
-.pager{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;font-size:14px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:12px;padding:11px 18px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--ink)}.btn[disabled]{opacity:.4;cursor:default;transform:none}
-.btn.sm{padding:6px 12px;border-radius:10px;font-weight:500}
-.addv{margin:0 0 18px;font-size:15px;color:var(--ink2)}.addv a{color:var(--ink);font-weight:600}
-@media (max-width:720px){
-.tblwrap{overflow:visible;border:0;background:none;border-radius:0}
-table{display:block;min-width:0;font-size:14px}thead{display:none}tbody{display:grid;gap:10px}
-tbody tr{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-tbody td{display:block;padding:0;border:0;font-size:13px;color:var(--ink2);order:3}
-tbody td:nth-child(1){flex:1 0 100%;order:1;font-size:16px;color:var(--ink)}tbody td:nth-child(1) .e{font-size:14px;margin-top:3px}
-tbody td:nth-child(5){flex:1 0 100%;order:2;font-size:16px;font-weight:600;color:var(--ink)}
-tbody td:nth-child(5)::before{content:"Зарплата: ";font-weight:400;font-size:13px;color:var(--ink2)}tbody td:nth-child(5) .e{font-weight:400;font-size:14px}
-tbody td:nth-child(3) .e{display:inline}tbody td:nth-child(3) .e::before{content:" · "}
-tbody td:nth-child(6)::before{content:"Відгуків: "}tbody td.z{display:none}
-tbody td[colspan]{font-size:15px;color:var(--ink)}
-.ctl select,.ctl input[type=search]{flex:1 1 100%;min-width:0!important;font-size:16px}.ctl label.lab{flex:1 0 100%;margin-top:4px}
-.pager{justify-content:center;gap:14px}.pager .btn.sm{padding:10px 18px}#exCount{flex:1 0 100%;text-align:center}
-.cta{padding:24px 20px}.cta .btn{width:100%;justify-content:center}
-}
-</style>
-<section class="blk" id="explorer"><div class="wrap">
-  <div class="kicker">Усі вакансії</div>
-  <h2>Знайдіть свою і відкрийте <mark>оригінал оголошення</mark></h2>
-  <p class="say">Назва веде на сайт, де вакансію знайдено. Head of вимкнено за замовчуванням: на масових сайтах це переважно середня ланка.</p>
-  <p class="addv">Наймаєте керівника? <a href="https://tally.so/r/LDbkdy" target="_blank" rel="noopener" data-ev="add_vacancy">Додайте вакансію в перелік</a>: це безплатно, вона з'явиться з найближчим оновленням.</p>
-  <div class="ctl" id="exSite"><span class="lab">Майданчик</span></div>
-  <div class="ctl" id="exLayer"><span class="lab">Шар</span></div>
-  <div class="ctl">
-    <label class="lab" for="exFn">Функція</label><select id="exFn"></select>
-    <label class="lab" for="exSort">Сортування</label><select id="exSort"><option value="">Спершу C-suite із сумою</option><option value="uah">Сума в гривнях, від більшої</option><option value="usd">Сума в доларах, від більшої</option><option value="apps">Відгуків на Djinni, від більшої</option></select>
-    <label><input type="checkbox" id="exPay"> лише із сумою</label>
-    <input type="search" id="exQ" placeholder="Назва або компанія" style="min-width:230px" aria-label="Пошук за назвою або роботодавцем">
-  </div>
-  <div class="tblwrap"><table><thead><tr><th>Вакансія</th><th>Майданчик</th><th>Шар і функція</th><th>Місце</th><th>Зарплата</th><th>Відгуків</th></tr></thead><tbody id="exBody"><tr><td colspan="6">Завантажую оголошення…</td></tr></tbody></table></div>
-  <div class="pager"><span id="exCount" class="muted"></span><span><button class="btn ghost sm" id="exPrev">Назад</button> <span id="exPage" class="muted"></span> <button class="btn ghost sm" id="exNext">Далі</button></span></div>
-</div></section>
 
 <style>
 .cta{background:var(--ink);color:#fff;border-radius:18px;padding:34px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
@@ -337,7 +355,7 @@ function lineChart(el,{labels,series,fmt}){
   svg.onmousemove=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(n-1,Math.round((px-L)/(W-L-R)*(n-1))));
     cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i));cross.setAttribute("opacity",.35);
     tip.innerHTML=`<b>${labels[i]}</b><br>`+series.map(s=>`${esc(s.name)}: ${fmt(s.data[i])}`).join("<br>");tip.style.left=x(i)/W*100+"%";tip.style.top=y(Math.max(...series.map(s=>s.data[i])))/H*100+"%";tip.style.opacity=1};
-  svg.onmouseleave=()=>{tip.style.opacity=0;cross.setAttribute("opacity",0)};
+  svg.onclick=svg.onmousemove;svg.onmouseleave=()=>{tip.style.opacity=0;cross.setAttribute("opacity",0)};
 }
 function barList(el,items,fmt){ // items: [{label,value,color,extra}]
   const max=Math.max(...items.map(i=>i.value),1e-9);
@@ -409,6 +427,7 @@ function init(rows){
     a.forEach(v=>bins[Math.min(nb-1,Math.floor(v/step))]++);const mx=Math.max(...bins);
     $("#salHist").innerHTML=bins.map((c,i)=>`<div data-h="${c/mx*100}" style="height:0" title="${nf.format(i*step)}–${nf.format((i+1)*step)}${u}${i===nb-1?" і більше":""}: ${c} оголошень"></div>`).join("");
     requestAnimationFrame(()=>requestAnimationFrame(()=>$("#salHist").querySelectorAll("div").forEach(d=>d.style.height=d.dataset.h+"%")));
+    $("#salHist").onclick=e=>{const d=e.target.closest("div[title]");if(d){$("#salTip").textContent=d.title;ev("hist_tap")}};
     $("#salX").innerHTML=[0,.25,.5,.75,1].map(k=>`<span>${nf.format(Math.round(nb*step*k/step)*step)}${k===1?"+":""}${u}</span>`).join("")};
   $("#salCtl").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;$("#salCtl").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));salC=b.dataset.c;drawSal()};
   $("#salLayer").onchange=drawSal;$("#salFn").onchange=drawSal;drawSal();
@@ -420,20 +439,22 @@ function init(rows){
   chips("#fnCtl2",[...LAYERS.map((l,i)=>({k:String(i),label:l,on:i===0})),{k:"all",label:"Усі шари"}],k=>{fnL=k[0];drawFn()});drawFn();
 
   /* перелік вакансій */
-  let st={sites:new Set(EX_SITES),layers:new Set([0,1]),page:0};const MOB=matchMedia("(max-width:720px)").matches,PER=MOB?10:25;
+  let st={sites:new Set(EX_SITES),layers:new Set([0,1]),page:0};const MOB=matchMedia("(max-width:720px)").matches,PER=MOB?10:25;if(MOB)$("#exFilt").open=false;$("#exFilt").addEventListener("toggle",e=>{if(e.target.open&&MOB)ev("filters_open")});
+  const PROMO_SV=`<tr class="promo"><td colspan="6"><b>Ви теж керівник?</b> Сайти вакансій показують лише відкриту частину ринку. Розкажіть в анонімній анкеті, як ви знайшли свою останню роль: це 3 хвилини.<br><a class="btn sm" data-sv="list" href="${SURVEY_URL||"#survey"}" target="_blank" rel="noopener">Пройти анкету · 3 хв</a></td></tr>`;
+  const PROMO_CLUB=`<tr class="promo"><td colspan="6"><b>Закрита група для керівників «Поза роллю»</b><br>Вісім CEO і топменеджерів, п'ять онлайн-зустрічей. Тут не треба мірятися цифрами: можна сказати, що втомився чи заплутався, і почути, як це в інших.<br><a class="btn sm" data-ev="cta_club_list" href="https://koniev.com.ua/" target="_blank" rel="noopener">Дізнатися про групу</a></td></tr>`;
   $("#exFn").add(new Option("Усі функції",""));FNS.forEach(f=>$("#exFn").add(new Option(f[0].toUpperCase()+f.slice(1),f)));
   const draw=()=>{const q=$("#exQ").value.trim().toLowerCase(),F=$("#exFn").value,pay=$("#exPay").checked,so=$("#exSort").value;
     let a=R.filter(r=>st.sites.has(r.site)&&st.layers.has(r.layer)&&(!F||r.fn===F)&&(!pay||r.cur)&&(!q||(r.title+" "+r.emp).toLowerCase().includes(q)));
     if(!so)a=a.slice().sort((x,y)=>x.layer-y.layer||(x.cur?0:1)-(y.cur?0:1));if(so==="uah")a=a.filter(r=>r.cur==="UAH").sort((x,y)=>y.mid-x.mid);if(so==="usd")a=a.filter(r=>r.cur==="USD").sort((x,y)=>y.mid-x.mid);if(so==="apps")a=a.filter(r=>r.apps!=null).sort((x,y)=>y.apps-x.apps);
     const pages=Math.max(1,Math.ceil(a.length/PER));st.page=Math.min(st.page,pages-1);
-    $("#exBody").innerHTML=a.slice(st.page*PER,st.page*PER+PER).map(r=>`<tr><td><a class="t" href="${/^(https?:\/\/|mailto:)/.test(r.url)?esc(r.url):"#"}" target="_blank" rel="noopener">${esc(r.title)}</a><div class="e">${esc(r.emp||"Роботодавця приховано")}${r.flags?r.flags.split("; ").map(f=>`<span class="pill">${esc(f)}</span>`).join(""):""}</div></td><td><i class="dot" style="background:${SC[r.site]}"></i> ${r.site}</td><td>${LAYERS[r.layer]}<div class="e">${esc(r.fn)}</div></td><td>${esc(r.place||"—")}</td><td class="n">${r.pay?esc(r.pay):'<span class="e">не вказано</span>'}</td><td class="n${r.apps!=null?"":" z"}">${r.apps!=null?r.apps+' <span class="e">за 30 днів</span>':'<span class="e">—</span>'}</td></tr>`).join("")||'<tr><td colspan="6">За цими фільтрами вакансій немає. Зніміть один із фільтрів.</td></tr>';
+    const pg=a.slice(st.page*PER,st.page*PER+PER);$("#exBody").innerHTML=(x=>{if(x.length)x.splice(Math.min(5,x.length),0,st.page%2?PROMO_CLUB:PROMO_SV);return x.join("")})(pg.map(r=>`<tr><td><a class="t" href="${/^(https?:\/\/|mailto:)/.test(r.url)?esc(r.url):"#"}" target="_blank" rel="noopener">${esc(r.title)}</a><div class="e">${esc(r.emp||"Роботодавця приховано")}${r.flags?r.flags.split("; ").map(f=>`<span class="pill">${esc(f)}</span>`).join(""):""}</div></td><td><i class="dot" style="background:${SC[r.site]}"></i> ${r.site}</td><td>${LAYERS[r.layer]}<div class="e">${esc(r.fn)}</div></td><td>${esc(r.place||"—")}</td><td class="n">${r.pay?esc(r.pay):'<span class="e">не вказано</span>'}</td><td class="n${r.apps!=null?"":" z"}">${r.apps!=null?r.apps+' <span class="e">за 30 днів</span>':'<span class="e">—</span>'}</td></tr>`))||'<tr><td colspan="6">За цими фільтрами вакансій немає. Зніміть один із фільтрів.</td></tr>';
     $("#exCount").textContent=`${nf.format(a.length)} оголошень, ${nf.format(uniq(a))} унікальних позицій`;$("#exPage").textContent=`${st.page+1} із ${pages}`;$("#exPrev").disabled=st.page===0;$("#exNext").disabled=st.page>=pages-1};
   chips("#exSite",EX_SITES.map(s=>({k:s,label:s,on:true})),k=>{st.sites=new Set(k);st.page=0;draw()},true);
   chips("#exLayer",LAYERS.map((l,i)=>({k:String(i),label:l,on:i<2})),k=>{st.layers=new Set(k.map(Number));st.page=0;draw()},true);
   ["exFn","exSort","exPay"].forEach(id=>$("#"+id).onchange=()=>{st.page=0;draw()});$("#exQ").oninput=()=>{st.page=0;draw()};
-  const toTop=()=>{const y=$("#exSite").getBoundingClientRect().top;if(y<0)scrollTo({top:scrollY+y-70,behavior:"instant"});ev("list_page")};$("#exPrev").onclick=()=>{st.page--;draw();toTop()};$("#exNext").onclick=()=>{st.page++;draw();toTop()};draw();
+  const toTop=()=>{const y=$("#exQ").getBoundingClientRect().top;if(y<0)scrollTo({top:scrollY+y-70,behavior:"instant"});ev("list_page")};$("#exPrev").onclick=()=>{st.page--;draw();toTop()};$("#exNext").onclick=()=>{st.page++;draw();toTop()};draw();
   let fu=0;const used=n=>{if(!fu){fu=1;ev("filter_use")}ev(n)};$("#exSite").addEventListener("click",()=>used("filter_site"));$("#exLayer").addEventListener("click",()=>used("filter_layer"));["exFn","exSort","exPay"].forEach(id=>$("#"+id).addEventListener("change",()=>used("filter_"+id.slice(2).toLowerCase())));let su=0;$("#exQ").addEventListener("input",()=>{if(!su){su=1;used("search_use")}});
-  $("#exBody").addEventListener("click",e=>{const a=e.target.closest("a.t");if(a){ev("vacancy_open");try{clarity("set","vacancy_site",new URL(a.href).hostname.replace("www.",""))}catch(x){}}});
+  $("#exBody").addEventListener("click",e=>{const a=e.target.closest("a.t");if(a){ev("vacancy_open");try{clarity("set","vacancy_site",new URL(a.href).hostname.replace("www.",""))}catch(x){}}else if(MOB&&!e.target.closest("a")){const tr=e.target.closest("tr"),t=tr&&!tr.classList.contains("promo")&&tr.querySelector("a.t");if(t&&/^https?:/.test(t.href)){ev("vacancy_open");ev("card_tap");window.open(t.href,"_blank","noopener")}}});
 }
 </script>
 </body>
