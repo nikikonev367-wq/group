@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Мова бізнесу: квіз і словник для керівників</title>
 <meta name="description" content="Ситуації з роботи керівника і словник понять та метрик, які за ними стоять.">
-<link rel="canonical" href="https://koniev.com.ua/mova/">
+<link rel="canonical" href="https://koniev.com.ua/biznes/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:site_name" content="Мова бізнесу">
-<meta property="og:url" content="https://koniev.com.ua/mova/">
+<meta property="og:url" content="https://koniev.com.ua/biznes/">
 <meta property="og:title" content="15 ситуацій із роботи керівника і словник до них">
 <meta property="og:description" content="Квіз на 6 хвилин: гроші, продажі, люди, стратегія, операції. Результат за зонами і 120 статей словника. Це не оцінка вас як керівника.">
-<meta property="og:image" content="https://koniev.com.ua/mova/og.png">
+<meta property="og:image" content="https://koniev.com.ua/biznes/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -109,7 +109,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
   <button class="tab" id="tabDict" type="button">Словник</button>
 </div></header>
 <main><div class="wrap" id="app"></div></main>
-<footer><div class="wrap">Зібрав Нікіта Конєв: <a href="https://koniev.com.ua/?utm_source=mova&utm_medium=footer" target="_blank" rel="noopener" data-ev="club_click_footer">закрита група для керівників «Поза роллю»</a> · <a href="https://koniev.com.ua/rynok/" target="_blank" rel="noopener">ринок керівних вакансій</a> · <a href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" target="_blank" rel="noopener">LinkedIn</a>. Приклади на цифрах умовні. Кейси й орієнтири мають джерела. Сторінка збирає знеособлену статистику відвідувань через Microsoft Clarity.</div></footer>
+<footer><div class="wrap">Зібрав Нікіта Конєв: <a href="https://koniev.com.ua/?utm_source=kviz&utm_medium=footer" target="_blank" rel="noopener" data-ev="club_click_footer">закрита група для керівників «Поза роллю»</a> · <a href="https://koniev.com.ua/rynok/" target="_blank" rel="noopener">ринок керівних вакансій</a> · <a href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" target="_blank" rel="noopener">LinkedIn</a>. Приклади на цифрах умовні. Кейси й орієнтири мають джерела. Сторінка збирає знеособлену статистику відвідувань через Microsoft Clarity.</div></footer>
 <script>
 const ZONES={m:"Гроші й економіка",s:"Продажі й маркетинг",p:"Люди й структура",g:"Стратегія й управління",o:"Продукт і операції"};
 const ZHINT={m:"прибуток, гроші, беззбитковість",s:"воронка, залучення, відтік",p:"команди, плинність, відповідальність",g:"цілі, показники, рішення",o:"вузькі місця, тести, сервіс"};
@@ -452,7 +452,7 @@ function result(res){nav("quiz");res=res||store.get();if(!res){home();return}
   <details class="rev"><summary>Розбір відповідей</summary>${res.qs.map((qi,i)=>{const q=QUIZ[qi];return `<div class="rv ${res.ans[i]?"ok":"no"}"><div class="rq"><span>${res.ans[i]?"✓":"✗"}</span><div>${esc(q.q)}</div></div>${res.ans[i]?"":`<p><b>Правильна відповідь:</b> ${esc(q.a[0])}</p><p>${esc(q.w)}</p>`}</div>`}).join("")}</details>
   <div class="row"><button class="btn" id="copy" type="button">Скопіювати результат</button>${wrong.length?`<button class="btn ghost" id="retry" type="button">Повторити ситуації з помилками · ${wrong.length}</button>`:""}<button class="btn ghost" id="again" type="button">Пройти ще раз: будуть інші ситуації</button><a class="btn ghost" href="#dict">Весь словник</a></div>
   <p class="small" style="margin-top:12px">У скопійований текст потрапляють тільки зони, де всі відповіді правильні.</p>
-  <section class="club" id="club"><span class="kicker">Поза роллю</span><h3>Закрита група, де керівники не міряються цифрами</h3><p>Словник пояснить термін. А рішення, яке тижнями крутите в голові, легше розібрати серед своїх: з людьми, які бували в схожих ситуаціях. У «Поза роллю» вісім керівників розбирають живі управлінські ситуації одне одного. Можна сказати, що заплуталися, а можна просто послухати й побачити, що ви в цьому не самі.</p><p class="small">Веде Нікіта Конєв, автор цього словника.${Date.now()<Date.parse("2026-12-18T22:00:00Z")?" Набір у першу групу до 18 грудня.":""}</p><div class="row"><a class="btn" href="${CLUB}?utm_source=mova&utm_medium=result" target="_blank" rel="noopener" data-ev="club_click_result">Подивитися, як влаштована група</a></div></section>
+  <section class="club" id="club"><span class="kicker">Поза роллю</span><h3>Закрита група, де керівники не міряються цифрами</h3><p>Словник пояснить термін. А рішення, яке тижнями крутите в голові, легше розібрати серед своїх: з людьми, які бували в схожих ситуаціях. У «Поза роллю» вісім керівників розбирають живі управлінські ситуації одне одного. Можна сказати, що заплуталися, а можна просто послухати й побачити, що ви в цьому не самі.</p><p class="small">Веде Нікіта Конєв, автор цього словника.${Date.now()<Date.parse("2026-12-18T22:00:00Z")?" Набір у першу групу до 18 грудня.":""}</p><div class="row"><a class="btn" href="${CLUB}?utm_source=kviz&utm_medium=result" target="_blank" rel="noopener" data-ev="club_click_result">Подивитися, як влаштована група</a></div></section>
   <div class="card" style="margin-top:30px"><h3>Дайте пройти своїм керівникам</h3><p style="margin-top:8px">Квіз показує, які поняття команда розуміє по-різному. Після нього простіше домовитися про спільну мову щодо грошей, цілей і показників.</p><button class="btn ghost" id="team" type="button">Скопіювати запрошення для команди</button></div>`;
   $("#copy").onclick=e=>{copyTo(share,e.target);ev("result_copy")};$("#team").onclick=e=>{copyTo(team,e.target);ev("team_invite_copy")};
   if(wrong.length)$("#retry").onclick=()=>{ev("retry_wrong");start(shuffle(wrong))};
