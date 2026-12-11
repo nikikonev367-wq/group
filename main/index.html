@@ -6,7 +6,8 @@
 <title>Нікіта Конєв: консалтинг і проєкти для керівників</title>
 <meta name="description" content="Екс-CEO Neoversity, 14 років в EdTech. Консультую власників і керівників, веду закриту групу «Поза роллю», збираю базу керівних вакансій і словник мови бізнесу.">
 <link rel="canonical" href="https://koniev.com.ua/main/">
-<meta name="theme-color" content="#142019">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#17231E">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="uk_UA">
@@ -29,112 +30,101 @@
 <link rel="icon" href="/main/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/main/apple-touch-icon.png">
 <link rel="preload" href="/main/fixel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/host.webp" as="image" type="image/webp" fetchpriority="high">
-<script>document.documentElement.className='js'</script>
+<script>document.documentElement.className='js'+(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'':' js-motion')</script>
 <style>
 @font-face{font-family:'Fixel';src:url(/main/fixel.woff2) format('woff2');font-weight:100 900;font-stretch:87.5% 100%;font-style:normal;font-display:swap}
 :root{
-  --night:#142019;--night-2:#1D2C26;--paper:#FBFAF6;--fog:#B7C4BC;--ink:#142019;--ink-2:#4A5650;
-  --rule-d:rgba(251,250,246,.18);--rule-l:rgba(20,32,25,.16);
-  --gut:clamp(22px,5.6vw,64px);--max:1320px;
-  --cw:calc(min(100vw,var(--max)) - 2 * var(--gut));
-  --t-body:clamp(1.125rem,1.08rem + .22vw,1.25rem);
-  --t-lead:clamp(1.1875rem,1.1rem + .45vw,1.5rem);
-  --bar:72px;
+  --ground:#17231E;--raise:#22332B;--deep:#0B1310;--paper:#FBFAF6;--fog:#B9C5BE;--ink:#17231E;--ink-2:#46524C;
+  --clay:#CF6F43;--clay-hi:#E38D63;--sun:#FFE14D;--navy:#0D1626;
+  --gut:clamp(20px,5.4vw,56px);--max:1200px;--r:clamp(24px,2.6vw,34px);--bar:56px;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{overflow-x:clip}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--night);color:var(--paper);font-family:'Fixel',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-stretch:100%;font-size:var(--t-body);line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding-bottom:calc(var(--bar) + 24px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--ground);color:var(--paper);font-family:'Fixel',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-stretch:100%;font-size:clamp(1.0625rem,1.03rem + .2vw,1.1875rem);line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding-bottom:calc(var(--bar) + 36px + env(safe-area-inset-bottom))}
 h1,h2,h3,p,ul,ol,dl,dd,dt,figure{margin:0;padding:0}
 ul,ol{list-style:none}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1.5px}
 img,svg{display:block}
-:focus-visible{outline:2.5px solid currentColor;outline-offset:4px;border-radius:6px}
-.skip{position:absolute;left:12px;top:-60px;z-index:20;padding:12px 16px;border-radius:12px;background:var(--paper);color:var(--ink);font-weight:700}
+:focus-visible{outline:2.5px solid currentColor;outline-offset:4px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;z-index:40;padding:12px 16px;border-radius:12px;background:var(--paper);color:var(--ink);font-weight:700}
 .skip:focus{top:12px}
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
-.paper{background:var(--paper);color:var(--ink)}
-.scr{padding:clamp(64px,15vw,168px) 0}
-
-/* display type: Fixel Display width, the stylistic set with the hooked т */
-.disp,.chap,h1,.r-int,.n,.path,.fmts dt,.sub,.win h3{font-stretch:87.5%;font-feature-settings:'ss01'}
-.chap{display:block;font-size:min(var(--fmax),calc(var(--cw) / var(--w) * .985));font-weight:880;line-height:.86;letter-spacing:-.035em;white-space:nowrap;margin:0 0 clamp(28px,6vw,64px) -.035em}
-.chap span{display:inline-block}
+.sec{padding:clamp(52px,12vw,112px) 0 0}
+h1,h2,h3,.stmt,.fact dt,.fmt dt,.hl,.glow-w,.big{font-stretch:87.5%}
+h2{font-size:clamp(2.125rem,9vw,3.5rem);font-weight:700;line-height:1.02;letter-spacing:-.022em;text-wrap:balance;margin-bottom:clamp(20px,4.6vw,36px)}
+.sub{font-size:clamp(1.375rem,5.6vw,1.75rem);font-weight:700;line-height:1.1;letter-spacing:-.012em}
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;background:var(--night)}
-.who{position:absolute;z-index:3;top:calc(16px + env(safe-area-inset-top));left:var(--gut);font-size:1.125rem;font-weight:700;letter-spacing:-.005em}
-.hero-ph{position:relative;height:clamp(250px,47svh,560px);margin:0}
-.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:52% 20%;mix-blend-mode:lighten;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 52%,transparent 96%);mask-image:linear-gradient(180deg,#000 0,#000 52%,transparent 96%)}
-.hero-txt{position:relative;z-index:2;margin-top:-52px;padding-bottom:clamp(36px,7svh,80px)}
-h1{--w:7.2;font-size:min(9.5rem,calc(var(--hcw,var(--cw)) / var(--w) * .985));font-weight:860;line-height:.92;letter-spacing:-.034em;margin-left:-.03em}
-h1 .ln{display:block;white-space:nowrap}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .09em;margin:0 -.02em -.09em}
-.w>span{display:inline-block}
-.hero-lead{max-width:26em;margin-top:clamp(18px,3.4vw,30px);font-size:var(--t-lead);line-height:1.42;color:var(--fog)}
+.hero{padding-top:calc(18px + env(safe-area-inset-top))}
+.who{font-size:1.125rem;font-weight:700;letter-spacing:-.005em}
+h1{margin-top:clamp(20px,5.6vw,40px);font-size:min(11.4vw,5rem);font-weight:380;line-height:1.1;letter-spacing:-.028em}
+h1 .l{display:block}
+.nb{display:inline-block;white-space:nowrap}
+.chip{display:inline-block;padding:.02em .28em .1em;border-radius:.4em;font-weight:740;line-height:1.04;letter-spacing:-.02em;transform:rotate(var(--rot))}
+.chip-clay{--rot:-3deg;background:var(--clay);color:var(--ink)}
+.chip-sun{--rot:2.5deg;background:var(--sun);color:var(--navy)}
+.lead{max-width:27em;margin-top:clamp(14px,3.8vw,28px);font-size:clamp(1.125rem,1.06rem + .4vw,1.375rem);line-height:1.44;color:var(--fog)}
+.id{position:relative;margin-top:clamp(20px,5.4vw,40px);border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:4/5;box-shadow:0 0 0 1px rgba(251,250,246,.1)}
+.id img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;transform:scale(1.16);transform-origin:50% 52%}
+.stk{position:absolute;left:16px;right:16px;bottom:18px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.stk span{padding:10px 18px 11px;border-radius:999px;font-size:1.125rem;font-weight:700;line-height:1.1;color:var(--ink);transform:rotate(var(--rot))}
+.stk span:nth-child(1){--rot:-3deg;background:var(--paper)}
+.stk span:nth-child(2){--rot:2deg;background:var(--clay);margin-left:18px}
 
-/* ---------- routes ---------- */
-.routes-s{padding:clamp(56px,13vw,140px) 0 clamp(72px,15vw,160px);border-top:1px solid var(--rule-d)}
-.routes-s h2{--w:8.3;font-size:min(6rem,calc(var(--cw) / var(--w) * .985));font-weight:860;line-height:.95;letter-spacing:-.032em;margin:0 0 clamp(22px,5vw,48px) -.03em}
-.route{display:flex;align-items:center;gap:18px;padding:clamp(20px,4.6vw,30px) 0;border-top:1px solid var(--rule-d);text-decoration:none}
-.routes li:last-child .route{border-bottom:1px solid var(--rule-d)}
-.r-txt{flex:1;min-width:0}
-.r-int{display:block;font-size:clamp(1.75rem,7.6vw,3.25rem);font-weight:780;line-height:1.02;letter-spacing:-.026em;text-wrap:balance}
-.r-dest{display:block;margin-top:8px;font-size:1.0625rem;line-height:1.3;color:var(--fog)}
-.r-go{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1.5px solid var(--rule-d);transition:background-color .2s,color .2s,border-color .2s,transform .25s}
-.route:hover .r-go,.route:focus-visible .r-go{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.route:active .r-go{transform:scale(.92)}
+/* ---------- facts ---------- */
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fact{display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:168px;padding:18px 18px 20px;border-radius:var(--r)}
+.f-wide{grid-column:1/-1;min-height:0;padding:22px 22px 24px}
+.fact dt{font-size:12.6vw;font-weight:740;line-height:.9;letter-spacing:-.035em;white-space:nowrap}
+.f-wide dt{font-size:18vw}
+.fact dd{font-size:.9375rem;line-height:1.3}
+.f-wide dd{max-width:19em;font-size:1.0625rem;line-height:1.34}
+.f-paper{background:var(--paper);color:var(--ink)}
+.f-paper dd{color:var(--ink-2)}
+.f-clay{background:var(--clay);color:var(--ink)}
+.f-sun{background:var(--sun);color:var(--navy)}
+.f-line{box-shadow:inset 0 0 0 1.5px rgba(251,250,246,.3)}
+.f-line dd{color:var(--fog)}
 
 /* ---------- consulting ---------- */
-.stmt{font-stretch:87.5%;font-feature-settings:'ss01';font-size:clamp(1.75rem,7.4vw,3.6rem);font-weight:640;line-height:1.1;letter-spacing:-.022em;max-width:19em;text-wrap:pretty}
-.js-motion .rw{color:rgba(20,32,25,.5);transition:color .35s ease}
-.js-motion .rw.on{color:var(--ink)}
-.note{margin-top:clamp(18px,4vw,30px);max-width:30em;font-size:var(--t-lead);color:var(--ink-2)}
-.sub{font-size:clamp(1.625rem,6.4vw,2.75rem);font-weight:820;line-height:1;letter-spacing:-.026em}
-.tasks-h{margin-top:clamp(56px,13vw,128px)}
-.tasks{margin-top:clamp(16px,3.6vw,28px);counter-reset:none}
-.tasks li{padding:clamp(18px,4.2vw,28px) 0;border-top:1.5px solid var(--ink);font-size:clamp(1.3125rem,5.3vw,1.875rem);font-weight:540;line-height:1.24;letter-spacing:-.012em;text-wrap:pretty}
+.stmt{max-width:21em;font-size:clamp(1.625rem,6.7vw,3rem);font-weight:400;line-height:1.22;letter-spacing:-.018em}
+.c{display:inline-block;white-space:nowrap;padding:0 .3em .06em;border-radius:.4em;font-weight:700;line-height:1.16;color:var(--ink);transition:background-color .35s,color .35s,box-shadow .35s}
+.c1{background:var(--paper)}.c2{background:var(--sun);color:var(--navy)}.c3{background:var(--clay)}
+.js-motion .rw{color:rgba(251,250,246,.5);transition:color .35s}
+.js-motion .rw.on{color:var(--paper)}
+.js-motion .rw:not(.on) .c{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px rgba(251,250,246,.34)}
+.note{max-width:27em;margin-top:clamp(16px,4vw,24px);font-size:clamp(1.125rem,1.06rem + .4vw,1.375rem);color:var(--fog)}
+.cons-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(44px,10vw,72px);margin-top:clamp(44px,10vw,72px)}
+.cons-grid>*{min-width:0}
+.thread{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.msg{max-width:90%;padding:14px 18px 15px;border-radius:22px;font-size:1.125rem;line-height:1.36;text-wrap:pretty}
+.msg-you{align-self:flex-end;background:var(--paper);color:var(--ink);border-bottom-right-radius:6px;transform-origin:100% 100%}
+.msg-nk{align-self:flex-start;background:var(--raise);border-bottom-left-radius:6px;transform-origin:0 100%}
+.msg-nk b{display:block;margin-bottom:3px;font-size:.9375rem;color:var(--clay-hi)}
+.composer{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;margin-top:10px;padding:7px 7px 7px 24px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(251,250,246,.34);font-size:1.125rem;font-weight:700;text-decoration:none;transition:background-color .2s}
+.composer:hover{background:var(--raise)}
+.composer i{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--clay);color:var(--ink)}
+.also{align-self:flex-start;margin-top:8px;padding:6px 0;font-weight:700}
+.deck{margin:18px calc(var(--gut) * -1) 0;padding:0 var(--gut) 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.deck::-webkit-scrollbar{display:none}
+.deck dl{display:flex;gap:10px;width:max-content}
+.fmt{display:flex;flex-direction:column;justify-content:space-between;gap:28px;width:76vw;max-width:340px;min-height:212px;padding:22px 22px 24px;border-radius:var(--r);background:var(--raise);scroll-snap-align:start}
+.fmt dt{font-size:clamp(1.875rem,8vw,2.25rem);font-weight:700;line-height:1;letter-spacing:-.022em}
+.fmt dd{color:var(--fog);line-height:1.4}
 
-/* ---------- numbers ---------- */
-.nums-lead{max-width:24em;margin-top:-6px;font-size:var(--t-lead);color:var(--fog)}
-.nums-list{margin-top:clamp(34px,8vw,72px)}
-.num{padding:clamp(26px,6.4vw,52px) 0 clamp(30px,7vw,60px);border-top:1px solid var(--rule-d)}
-.num dt{line-height:0}
-.n{display:inline-block;font-size:clamp(5rem,24vw,11.5rem);font-weight:860;line-height:.84;letter-spacing:-.045em;white-space:nowrap;margin-left:-.04em}
-.num dd{max-width:21em;margin-top:clamp(12px,2.8vw,20px);font-size:var(--t-lead);line-height:1.36;color:var(--fog)}
-
-/* ---------- formats ---------- */
-.fmts>div{padding:clamp(22px,5vw,34px) 0;border-top:1.5px solid var(--ink)}
-.fmts dt{font-size:clamp(2rem,9vw,3.75rem);font-weight:840;line-height:.98;letter-spacing:-.03em}
-.fmts dd{max-width:28em;margin-top:10px;color:var(--ink-2)}
-.start{margin-top:clamp(56px,13vw,120px);max-width:36em}
-.start p{margin-top:14px;font-size:var(--t-lead);line-height:1.45;color:var(--ink-2)}
-
-/* big buttons */
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,5vw,40px)}
-.bb{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:0 30px;border:1.5px solid transparent;border-radius:999px;font-size:1.1875rem;font-weight:700;line-height:1.1;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
-.bb:active{transform:scale(.98)}
-.bb-ink{background:var(--ink);color:var(--paper)}
-.bb-ink:hover{background:#26382F}
-.bb-paper{background:var(--paper);color:var(--ink)}
-.bb-paper:hover{background:#E6ECE7}
-.bb-line-l{border-color:rgba(20,32,25,.45);color:var(--ink)}
-.bb-line-l:hover{border-color:var(--ink)}
-.bb-line-d{border-color:rgba(251,250,246,.45);color:var(--paper)}
-.bb-line-d:hover{border-color:var(--paper)}
-
-/* ---------- project windows (kept from the previous version) ---------- */
+/* ---------- project windows (unchanged idea) ---------- */
 .wins{display:grid;gap:16px}
-.win{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(24px,3.2vw,40px);border-radius:clamp(24px,2.6vw,34px);overflow:hidden}
+.win{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(24px,3.2vw,40px);border-radius:var(--r);overflow:hidden}
 .win :focus-visible{outline-color:currentColor}
-.win h3{font-size:clamp(2rem,1.5rem + 2vw,3rem);font-weight:840;line-height:1;letter-spacing:-.028em;text-wrap:balance}
+.win h3{font-size:clamp(1.875rem,1.5rem + 1.7vw,2.75rem);font-weight:720;line-height:1.02;letter-spacing:-.022em;text-wrap:balance}
 .win p{max-width:31em;text-wrap:pretty}
 .win .btn{margin-top:auto}
 .win-kicker{font-size:1rem;line-height:1.25}
 .win-club{background:#FBFAF6;color:#1B2420}
 .win-club .win-kicker{display:flex;align-items:center;gap:10px;font-weight:700}
-.win-club .win-kicker::before{content:"";width:10px;height:10px;border-radius:50%;background:#CF6F43}
+.win-club .win-kicker::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#CF6F43}
 .win-club p{color:#3A4540}
 .win-club .ring{position:absolute;right:clamp(18px,2.6vw,34px);top:clamp(18px,2.6vw,34px);width:clamp(64px,7vw,96px);height:auto}
 .win-club h3,.win-club .win-kicker{padding-right:84px}
@@ -146,7 +136,7 @@ h1 .ln{display:block;white-space:nowrap}
 .win-rynok p{color:#333F52}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:25em}
 .tile{padding:14px 16px 15px;border-radius:18px}
-.tile b{display:block;font-stretch:87.5%;font-size:clamp(2rem,1.6rem + 1.2vw,2.75rem);font-weight:860;line-height:1;letter-spacing:-.03em}
+.tile b{display:block;font-stretch:87.5%;font-size:clamp(1.875rem,1.6rem + 1.2vw,2.5rem);font-weight:740;line-height:1;letter-spacing:-.025em}
 .tile span{display:block;margin-top:6px;font-size:.9375rem;line-height:1.2}
 .nw{white-space:nowrap}
 .tile-mark{background:#FFE14D;color:#0D1626}
@@ -189,76 +179,93 @@ h1 .ln{display:block;white-space:nowrap}
 .js .quiz-nojs{display:none}
 
 /* ---------- about ---------- */
-.path{font-size:clamp(2.125rem,9.6vw,5.5rem);font-weight:860;line-height:1;letter-spacing:-.032em}
-.path li{color:rgba(20,32,25,.16);transition:color .5s ease}
-.path li.on{color:var(--ink)}
-.path li+li{margin-top:.1em}
-.about-txt{display:grid;gap:16px;max-width:33em;margin-top:clamp(40px,9vw,80px)}
-.about-txt p{color:var(--ink-2)}
-.about-txt .hl{font-size:var(--t-lead);line-height:1.4;color:var(--ink);font-weight:560}
-.sy{margin-top:clamp(56px,13vw,120px);padding-top:clamp(22px,5vw,34px);border-top:1.5px solid var(--ink)}
-.sy-word{display:block;font-stretch:87.5%;font-feature-settings:'ss01';font-size:min(var(--fmax),calc(var(--cw) / var(--w) * .985));font-weight:880;line-height:.84;letter-spacing:-.04em;white-space:nowrap;margin-left:-.04em}
-.sy-word span{display:inline-block}
-.sy-txt{max-width:28em;margin-top:clamp(16px,3.6vw,26px);font-size:var(--t-lead);line-height:1.42;color:var(--ink-2)}
-.tlink{display:inline-block;margin-top:clamp(28px,6vw,44px);font-size:1.125rem;font-weight:700}
+.about{display:grid;gap:clamp(32px,8vw,56px)}
+.about-txt{display:grid;gap:16px;max-width:33em}
+.about-txt p{color:var(--fog)}
+.about-txt .hl{font-size:clamp(1.5rem,6.2vw,2.125rem);font-weight:400;line-height:1.22;letter-spacing:-.016em;color:var(--paper)}
+.glow{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(104vw,440px);padding:26px 22px 26px;border-radius:var(--r);overflow:hidden;background:var(--deep);isolation:isolate}
+.glow::before{content:"";position:absolute;z-index:-2;left:50%;top:36%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,225,77,.3),rgba(255,190,90,.1) 48%,transparent 72%)}
+.glow-w{position:absolute;left:0;right:0;top:36%;transform:translateY(-50%);text-align:center;font-size:min(25vw,7.5rem);font-weight:740;line-height:1;letter-spacing:-.03em;color:#FFF7D9}
+.glow-w::before{content:attr(data-t);content:attr(data-t) / "";position:absolute;inset:0;z-index:-1;color:var(--sun);filter:blur(.13em);opacity:.85}
+.glow-t{position:relative;max-width:22em;font-size:1.0625rem;line-height:1.4;color:#D9E0DA}
+
+/* big buttons */
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,5vw,36px)}
+.bb{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:0 28px;border-radius:999px;font-size:1.125rem;font-weight:700;line-height:1.1;text-decoration:none;transition:background-color .2s,box-shadow .2s,transform .2s}
+.bb:active{transform:scale(.98)}
+.bb-clay{background:var(--clay);color:var(--ink)}
+.bb-clay:hover{background:var(--clay-hi)}
+.bb-line{box-shadow:inset 0 0 0 1.5px rgba(251,250,246,.4)}
+.bb-line:hover{box-shadow:inset 0 0 0 1.5px var(--paper)}
 
 /* ---------- contact + footer ---------- */
-.contact .lead{max-width:24em;font-size:var(--t-lead);color:var(--fog)}
-.foot{border-top:1px solid var(--rule-d);padding:28px 0 8px;font-size:.9375rem;line-height:1.45;color:#A7B5AD}
+.big{font-size:min(12vw,8rem);font-weight:380;line-height:1;letter-spacing:-.035em;white-space:nowrap;margin-bottom:clamp(14px,3.4vw,24px)}
+.big .chip{font-weight:740}
+.foot{margin-top:clamp(56px,13vw,112px);padding:26px 0 0;box-shadow:inset 0 1px 0 rgba(251,250,246,.16);font-size:.9375rem;line-height:1.45;color:#A9B7AF}
 .foot .wrap{display:grid;gap:8px}
 .foot a{color:var(--paper)}
 
 /* ---------- sticky action bar ---------- */
-.bar{position:fixed;z-index:30;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:24px;background:rgba(20,32,25,.86);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 0 0 1px rgba(251,250,246,.14),0 18px 40px -16px rgba(0,0,0,.55)}
-.bar a{display:flex;align-items:center;justify-content:center;min-height:var(--bar);border-radius:17px;text-decoration:none;transition:background-color .2s,transform .2s}
+.bar{position:fixed;z-index:30;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(11,19,16,.84);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 0 0 1px rgba(251,250,246,.14),0 16px 36px -14px rgba(0,0,0,.65);transition:transform .4s cubic-bezier(.3,.7,.2,1),opacity .3s,visibility 0s}
+.bar a{display:flex;align-items:center;justify-content:center;height:var(--bar);border-radius:999px;text-decoration:none;transition:background-color .2s,transform .2s}
 .bar a:active{transform:scale(.97)}
-.bar-main{flex:1;gap:10px;background:var(--paper);color:var(--ink);font-size:1.1875rem;font-weight:720;letter-spacing:-.005em}
-.bar-main:hover{background:#E6ECE7}
-.bar-li{flex:none;width:var(--bar);color:var(--paper);background:rgba(251,250,246,.08)}
-.bar-li:hover{background:rgba(251,250,246,.16)}
-.bar :focus-visible{outline-offset:2px}
+.bar-main{flex:1;gap:8px;padding:0 22px 0 14px;background:var(--clay);color:var(--ink);font-size:1.125rem;font-weight:700;white-space:nowrap}
+.bar-main:hover{background:var(--clay-hi)}
+.bar-li{flex:none;width:var(--bar);background:rgba(251,250,246,.12);color:var(--paper)}
+.bar-li:hover{background:rgba(251,250,246,.2)}
+.bar :focus-visible{outline-offset:2px;border-radius:999px}
+.bar.off{transform:translateY(150%);opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.3,.7,.2,1),opacity .3s,visibility 0s .4s}
 
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion:no-preference){
-  .w>span{transform:translateY(106%);animation:rise 1s cubic-bezier(.2,.75,.12,1) forwards;animation-delay:calc(140ms + var(--i) * 60ms)}
-  .hero-ph img{animation:face 1.6s cubic-bezier(.2,.7,.2,1) both}
-  .bar{animation:bar .7s cubic-bezier(.2,.75,.2,1) .9s both}
-  .sy-word span{background:linear-gradient(100deg,var(--ink) 0 38%,#7F9A8C 47%,#C9D6CE 50%,#7F9A8C 53%,var(--ink) 62% 100%) 0 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out 1s infinite}
+  h1 .l{opacity:0;animation:up .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(60ms + var(--i) * 110ms)}
+  .chip-in{animation:stick .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+  .stk span{animation:stick .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:1s}
+  .stk span:nth-child(2){animation-delay:1.14s}
+  .bar{animation:bar .7s cubic-bezier(.2,.75,.2,1) .7s both}
+  .js-motion .thread .msg,.js-motion .thread .composer,.js-motion .thread .also{opacity:0;transform:translateY(16px) scale(.94)}
+  .js-motion .thread.in .msg,.js-motion .thread.in .composer,.js-motion .thread.in .also{opacity:1;transform:none;transition:opacity .4s,transform .55s cubic-bezier(.3,1.4,.5,1);transition-delay:calc(var(--i) * 170ms)}
+  .glow::before{animation:halo 5.5s ease-in-out infinite}
+  .glow-w::before{animation:lamp 5.5s ease-in-out infinite}
 }
-@keyframes rise{to{transform:none}}
-@keyframes face{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
-@keyframes bar{from{transform:translateY(130%)}to{transform:none}}
-@keyframes shine{0%{background-position:100% 0}55%,100%{background-position:0 0}}
-
-@media (max-width:719px){.cta .bb{flex:1 1 100%}}
+@keyframes up{from{opacity:0;transform:translateY(.32em)}to{opacity:1;transform:none}}
+@keyframes stick{from{opacity:0;transform:scale(.55) rotate(calc(var(--rot) - 14deg))}to{opacity:1;transform:rotate(var(--rot))}}
+@keyframes bar{from{transform:translateY(150%)}to{transform:none}}
+@keyframes halo{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(.9)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes lamp{0%,100%{opacity:.5}50%{opacity:1}}
 
 /* ---------- wider screens ---------- */
+@media (max-width:719px){.cta .bb{flex:1 1 100%}}
 @media (min-width:720px){
-  .bar{left:50%;right:auto;width:min(480px,calc(100vw - 24px));transform:translateX(-50%)}
-  @media (prefers-reduced-motion:no-preference){.bar{animation-name:bar-c}}
-  .tiles{grid-template-columns:repeat(2,minmax(0,13em))}
+  .bar{left:50%;right:auto;width:max-content;margin-left:-165px;min-width:330px}
+  .hero-in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:center}
+  h1{font-size:clamp(2.75rem,5.1vw,4.9rem)}
+  .id{margin-top:0}
+  .fact dt{font-size:5.4rem}
+  .f-wide dt{font-size:7.5rem}
+  .fmt{width:300px}
 }
-@keyframes bar-c{from{transform:translate(-50%,130%)}to{transform:translateX(-50%)}}
 @media (min-width:1000px){
-  .hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:end}
-  .hero-ph{position:absolute;right:0;top:0;bottom:0;width:46%;height:auto}
-  .hero-ph img{object-position:50% 24%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,#000 62%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,#000 62%,transparent 100%);mask-composite:intersect}
-  .hero-txt{grid-column:1;margin:0;padding-top:120px;padding-bottom:max(120px,16svh);--hcw:calc(100vw * .56 - 2 * var(--gut))}
-  .hero-txt .hero-lead{max-width:30em}
-  .routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,4vw,64px)}
-  .routes li:nth-last-child(2) .route{border-bottom:1px solid var(--rule-d)}
-  .stmt{max-width:21em}
-  .tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,5vw,96px)}
-  .tasks li{font-size:clamp(1.375rem,1.9vw,1.875rem)}
-  .nums-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,5vw,96px)}
-  .n{font-size:clamp(5rem,10.5vw,11.5rem)}
-  .fmts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,5vw,96px)}
+  .hero{padding-top:28px}
+  h1{margin-top:clamp(28px,3.4vw,48px)}
+  .id{margin-top:0;aspect-ratio:4/5;max-height:calc(100svh - 140px);justify-self:end;width:100%}
+  .hero-in{min-height:calc(100svh - 120px)}
+  .bento{grid-template-columns:1.45fr 1fr 1fr 1.45fr;gap:12px}
+  .fact,.f-wide{grid-column:auto;min-height:300px;padding:26px 26px 28px}
+  .fact dt,.f-wide dt{font-size:min(4rem,5.1vw)}
+  .fact dd,.f-wide dd{font-size:1.0625rem}
+  .cons-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,6vw,96px);align-items:start}
+  .thread{max-width:520px}
+  .deck{margin:18px 0 0;padding:0;overflow:visible}
+  .deck dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:auto}
+  .fmt{width:auto;max-width:none;min-height:232px}
+  .fmt dt{font-size:1.875rem}
   .wins{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
   .win-biz{grid-column:1/-1}
   .biz-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
-  .about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,5vw,96px);align-items:start}
-  .about-txt{margin-top:.4em}
-  .path{font-size:clamp(2.5rem,4.7vw,4.75rem)}
+  .about{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(48px,6vw,96px);align-items:stretch}
+  .glow{min-height:420px}
+  .glow-w{font-size:min(10vw,8rem)}
   .foot .wrap{grid-template-columns:auto auto 1fr;column-gap:28px}
   .foot .wrap>:last-child{text-align:right}
 }
@@ -271,101 +278,69 @@ h1 .ln{display:block;white-space:nowrap}
 
 <main id="zmist">
 <section class="hero" aria-labelledby="h1">
-  <p class="who">Нікіта Конєв</p>
-  <figure class="hero-ph">
-    <picture><source srcset="/host.webp" type="image/webp"><img src="/host.jpg" alt="Нікіта Конєв" width="768" height="1024" decoding="async" fetchpriority="high"></picture>
-  </figure>
-  <div class="wrap hero-txt">
-    <h1 id="h1" data-fit="h1" style="--w:7.5973">
-      <span class="ln"><span class="w"><span style="--i:0">Працюю</span></span> <span class="w"><span style="--i:1">з тими,</span></span></span>
-      <span class="ln"><span class="w"><span style="--i:2">хто</span></span> <span class="w"><span style="--i:3">відповідає</span></span></span>
-      <span class="ln"><span class="w"><span style="--i:4">за людей</span></span> <span class="w"><span style="--i:5">і гроші</span></span></span>
-    </h1>
-    <p class="hero-lead">Екс-CEO Neoversity, 14 років в EdTech. Консультую власників і CEO: стратегія, економіка бізнесу, продажі. Веду закриту групу для керівників «Поза роллю».</p>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="who">Нікіта Конєв</p>
+      <h1 id="h1"><span class="l" style="--i:0">Працюю з&nbsp;тими,</span> <span class="l" style="--i:1">хто відповідає</span> <span class="l" style="--i:2"><span class="nb">за&nbsp;<span class="chip chip-clay chip-in" style="--d:.62s">людей</span></span> <span class="nb">і&nbsp;<span class="chip chip-sun chip-in" style="--d:.78s">гроші</span></span></span></h1>
+      <p class="lead">Консультую власників і CEO: стратегія, економіка бізнесу, продажі. Веду закриту групу для керівників «Поза роллю».</p>
+    </div>
+    <figure class="id">
+      <picture><source srcset="/host.webp" type="image/webp"><img src="/host.jpg" alt="Нікіта Конєв" width="768" height="1024" decoding="async" fetchpriority="high"></picture>
+      <figcaption class="stk"><span>Екс-CEO Neoversity</span><span>14 років в EdTech</span></figcaption>
+    </figure>
   </div>
 </section>
 
-<nav class="routes-s" aria-labelledby="h-routes">
+<section class="sec" aria-labelledby="h-facts">
   <div class="wrap">
-    <h2 id="h-routes" data-fit="routes" style="--w:9.2870"><span>З чим ви прийшли?</span></h2>
-    <ul class="routes">
-      <li><a class="route" href="#konsalting" data-ev="route_consulting">
-        <span class="r-txt"><span class="r-int">Хочу, щоб бізнес ріс швидше</span> <span class="r-dest">Консалтинг для власників і CEO</span></span>
-        <span class="r-go"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 6v20M8 18l8 8 8-8"/></svg></span>
-      </a></li>
-      <li><a class="route" href="/" data-ev="route_club">
-        <span class="r-txt"><span class="r-int">Хочу говорити з рівними</span> <span class="r-dest">Закрита група «Поза роллю»</span></span>
-        <span class="r-go"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 23 23 9M11 9h12v12"/></svg></span>
-      </a></li>
-      <li><a class="route" href="/rynok/" data-ev="route_rynok">
-        <span class="r-txt"><span class="r-int">Шукаю керівну роль</span> <span class="r-dest">1 700+ керівних вакансій</span></span>
-        <span class="r-go"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 23 23 9M11 9h12v12"/></svg></span>
-      </a></li>
-      <li><a class="route" href="/business/" data-ev="route_quiz">
-        <span class="r-txt"><span class="r-int">Хочу перевірити себе</span> <span class="r-dest">Квіз і словник мови бізнесу</span></span>
-        <span class="r-go"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 23 23 9M11 9h12v12"/></svg></span>
-      </a></li>
-    </ul>
+    <h2 id="h-facts">Мій досвід у цифрах</h2>
+    <dl class="bento">
+      <div class="fact f-paper f-wide"><dt><span data-count="85" data-pre="$" data-suf="&nbsp;млн">$85&nbsp;млн</span></dt><dd>річна виручка EdTech-компанії, де я керував комерцією</dd></div>
+      <div class="fact f-clay"><dt><span data-count="1500">1&nbsp;500</span></dt><dd>людей було в найбільшій команді, якою я керував</dd></div>
+      <div class="fact f-sun"><dt>×4</dt><dd>у стільки разів зросла за рік виручка онлайн-університету Neoversity</dd></div>
+      <div class="fact f-line f-wide"><dt>~$4&nbsp;млн</dt><dd>виручки за добу дав найуспішніший запуск</dd></div>
+    </dl>
   </div>
-</nav>
+</section>
 
-<section class="paper scr" id="konsalting" aria-labelledby="h-cons">
+<section class="sec" id="konsalting" aria-labelledby="h-cons">
   <div class="wrap">
-    <h2 class="chap" id="h-cons" data-fit="cons" style="--w:5.3100;--fmax:176px"><span>Консалтинг</span></h2>
+    <h2 id="h-cons">Консалтинг для власників і керівників</h2>
+    <p class="stmt" data-reveal><span class="rw">Працюю</span> <span class="rw">з власниками,</span> <span class="rw">CEO</span> <span class="rw">і комерційними</span> <span class="rw">директорами.</span> <span class="rw">Допомагаю</span> <span class="rw">вирішити,</span> <span class="rw">що робити</span> <span class="rw">зі&nbsp;<span class="c c1">стратегією</span>,</span> <span class="rw"><span class="c c2">економікою бізнесу</span></span> <span class="rw">та&nbsp;<span class="c c3">продажами</span>.</span></p>
+    <p class="note">Найкраще знаю онлайн-освіту: в EdTech я 14 років.</p>
+
     <div class="cons-grid">
       <div>
-        <p class="stmt" data-reveal><span class="rw">Працюю</span> <span class="rw">з власниками,</span> <span class="rw">CEO</span> <span class="rw">і комерційними</span> <span class="rw">директорами.</span> <span class="rw">Допомагаю</span> <span class="rw">вирішити,</span> <span class="rw">що робити</span> <span class="rw">зі стратегією,</span> <span class="rw">економікою</span> <span class="rw">бізнесу</span> <span class="rw">та продажами.</span></p>
-        <p class="note">Найкраще знаю онлайн-освіту.</p>
-      </div>
-      <div class="tasks-h">
         <h3 class="sub">З чим варто писати</h3>
-        <ul class="tasks">
-        <li>Продажі не ростуть або кожен новий клієнт обходиться дорожче за попереднього.</li>
-        <li>Комерційний блок треба зібрати чи перебудувати.</li>
-        <li>Потрібна стратегія на рік, яку команда справді виконає.</li>
-        <li>Цифр багато, але не видно, де бізнес заробляє, а де втрачає.</li>
-        </ul>
+        <div class="thread" data-thread>
+        <p class="msg msg-you" style="--i:0">Продажі не ростуть або кожен новий клієнт обходиться дорожче за попереднього.</p>
+        <p class="msg msg-you" style="--i:1">Комерційний блок треба зібрати чи перебудувати.</p>
+        <p class="msg msg-you" style="--i:2">Потрібна стратегія на рік, яку команда справді виконає.</p>
+        <p class="msg msg-you" style="--i:3">Цифр багато, але не видно, де бізнес заробляє, а де втрачає.</p>
+        <p class="msg msg-nk" style="--i:4"><b>Нікіта Конєв</b>Напишіть мені в Telegram або LinkedIn і коротко опишіть задачу. Домовимося про розмову.</p>
+        <p class="msg msg-nk" style="--i:5">Після неї я скажу, чи можу допомогти та в якому форматі. Вартість залежить від формату й обсягу роботи, тому називаю її після розмови.</p>
+          <a class="composer" href="https://t.me/konevkonev" rel="noopener" data-ev="cons_telegram" style="--i:6">Написати в Telegram<i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></i></a>
+          <a class="also" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="cons_linkedin" style="--i:7">або в LinkedIn</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="sub">У яких форматах працюю</h3>
+        <div class="deck" role="region" aria-label="Формати роботи" tabindex="0">
+          <dl>
+          <div class="fmt"><dt>Аудит бізнесу</dt><dd>Розбираю продажі, економіку й управління. Показую, що гальмує зростання та з чого почати.</dd></div>
+          <div class="fmt"><dt>Консультації</dt><dd>Беремо одну задачу й доводимо її до рішення.</dd></div>
+          <div class="fmt"><dt>Едвайзер</dt><dd>Регулярно зустрічаюся з власником або CEO: разом дивимося на цифри й рішення.</dd></div>
+          <div class="fmt"><dt>Стратегічні сесії</dt><dd>Проводжу стратегічні сесії та ретроспективи для команд.</dd></div>
+          </dl>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="scr nums" aria-labelledby="h-nums">
+<section class="sec" id="proiekty" aria-labelledby="h-proj">
   <div class="wrap">
-    <h2 class="chap" id="h-nums" data-fit="nums" style="--w:3.0970;--fmax:176px"><span>Досвід</span></h2>
-    <p class="nums-lead">Більшу частину кар’єри я працював на керівних посадах.</p>
-    <dl class="nums-list">
-      <div class="num"><dt><span class="n" data-morph>$85 млн</span></dt><dd>річна виручка EdTech-компанії, де я керував комерцією</dd></div>
-      <div class="num"><dt><span class="n" data-morph>1 500</span></dt><dd>людей було в найбільшій команді, якою я керував</dd></div>
-      <div class="num"><dt><span class="n" data-morph>~$4 млн</span></dt><dd>виручки за добу дав мій найуспішніший запуск</dd></div>
-      <div class="num"><dt><span class="n" data-morph>×4</span></dt><dd>у стільки разів зросла за рік виручка онлайн-університету Neoversity</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="paper scr" id="formaty" aria-labelledby="h-fmt">
-  <div class="wrap">
-    <h2 class="chap" id="h-fmt" data-fit="fmt" style="--w:4.1667;--fmax:176px"><span>Формати</span></h2>
-    <dl class="fmts">
-        <div><dt>Аудит бізнесу</dt><dd>Розбираю продажі, економіку й управління. Показую, що гальмує зростання та з чого почати.</dd></div>
-        <div><dt>Консультації</dt><dd>Беремо одну задачу й доводимо її до рішення.</dd></div>
-        <div><dt>Едвайзер</dt><dd>Регулярно зустрічаюся з власником або CEO: разом дивимося на цифри й рішення.</dd></div>
-        <div><dt>Стратегічні сесії</dt><dd>Проводжу стратегічні сесії та ретроспективи для команд.</dd></div>
-    </dl>
-    <div class="start">
-      <h3 class="sub">Як почати</h3>
-      <p>Напишіть мені в Telegram або LinkedIn і коротко опишіть задачу. Домовимося про розмову, а після неї я скажу, чи можу допомогти та в якому форматі. Вартість залежить від формату й обсягу роботи, тому називаю її після розмови.</p>
-      <div class="cta">
-        <a class="bb bb-ink" href="https://t.me/konevkonev" rel="noopener" data-ev="cons_telegram"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Написати в Telegram</a>
-        <a class="bb bb-line-l" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="cons_linkedin">Написати в LinkedIn</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="scr" id="proiekty" aria-labelledby="h-proj">
-  <div class="wrap">
-    <h2 class="chap" id="h-proj" data-fit="proj" style="--w:3.8950;--fmax:176px"><span>Проєкти</span></h2>
+    <h2 id="h-proj">Проєкти</h2>
     <div class="wins">
 
       <article class="win win-club">
@@ -421,37 +396,33 @@ h1 .ln{display:block;white-space:nowrap}
   </div>
 </section>
 
-<section class="paper scr" id="pro-mene" aria-labelledby="h-about">
-  <div class="wrap">
-    <h2 class="chap" id="h-about" data-fit="about" style="--w:4.3741;--fmax:176px"><span>Про мене</span></h2>
-    <div class="about-grid">
-      <ol class="path" data-path aria-hidden="true">
-        <li>Продажі</li>
-        <li>Комерційний директор</li>
-        <li>CEO</li>
-        <li class="on">Працюю на себе</li>
-      </ol>
+<section class="sec" id="pro-mene" aria-labelledby="h-about">
+  <div class="wrap about">
+    <div>
+      <h2 id="h-about">Про мене</h2>
       <div class="about-txt">
         <p class="hl">14 років я йшов одним шляхом: продажі, комерційний директор, CEO. Здавалося, що інакше не буває.</p>
         <p>Останні два роки працював у Neoversity: прийшов комерційним директором, пішов із посади CEO. Пішов у вересні 2026-го, сам і в нікуди.</p>
         <p>Відтоді працюю на себе: консультую бізнес, веду закриту групу для керівників і збираю відкриті дані про ринок керівних вакансій.</p>
       </div>
+      <div class="cta">
+        <a class="bb bb-line" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="about_linkedin"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>Уся кар’єра в LinkedIn</a>
+      </div>
     </div>
-    <div class="sy">
-      <p class="sy-word" data-fit="sy" style="--w:2.8134;--fmax:220px"><span>Сяйво</span></p>
-      <p class="sy-txt">Так назвали українську національну мовну модель. Назву запропонував я, а в «Дії» за неї віддали 22,6 тисячі голосів.</p>
+    <div class="glow">
+      <p class="glow-w" data-t="Сяйво">Сяйво</p>
+      <p class="glow-t">Так назвали українську національну мовну модель. Назву запропонував я, а в «Дії» за неї віддали 22,6 тисячі голосів.</p>
     </div>
-    <a class="tlink" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="about_linkedin">Уся кар’єра в LinkedIn</a>
   </div>
 </section>
 
-<section class="scr contact" id="kontakt" aria-labelledby="h-contact">
+<section class="sec contact" id="kontakt" aria-labelledby="h-contact">
   <div class="wrap">
-    <h2 class="chap" id="h-contact" data-fit="contact" style="--w:6.6300;--fmax:176px"><span>Напишіть мені</span></h2>
+    <h2 class="big" id="h-contact">Напишіть <span class="chip chip-clay">мені</span></h2>
     <p class="lead">Розкажіть коротко, хто ви і яка у вас задача. Відповідаю сам.</p>
     <div class="cta">
-      <a class="bb bb-paper" href="https://t.me/konevkonev" rel="noopener" data-ev="contact_telegram"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Написати в Telegram</a>
-      <a class="bb bb-line-d" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="contact_linkedin">Написати в LinkedIn</a>
+      <a class="bb bb-clay" href="https://t.me/konevkonev" rel="noopener" data-ev="contact_telegram"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Написати в Telegram</a>
+      <a class="bb bb-line" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="contact_linkedin"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>Написати в LinkedIn</a>
     </div>
   </div>
 </section>
@@ -467,7 +438,7 @@ h1 .ln{display:block;white-space:nowrap}
 
 <div class="bar">
   <a class="bar-main" href="https://t.me/konevkonev" rel="noopener" data-ev="bar_telegram"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Написати в Telegram</span></a>
-  <a class="bar-li" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" aria-label="LinkedIn Нікіти Конєва" data-ev="bar_linkedin"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
+  <a class="bar-li" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" aria-label="LinkedIn Нікіти Конєва" data-ev="bar_linkedin"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
 </div>
 
 <script>
@@ -490,46 +461,47 @@ h1 .ln{display:block;white-space:nowrap}
     ev(ok?'quiz_teaser_right':'quiz_teaser_wrong');
   });
 
-  /* scroll-linked type: statement lights up word by word, numbers gain weight, the career path moves */
-  if(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  d.documentElement.classList.add('js-motion');
-  var items=[],clamp=function(v){return v<0?0:v>1?1:v};
-  [].forEach.call(d.querySelectorAll('[data-reveal]'),function(el){
-    var ws=el.querySelectorAll('.rw'),n=-1;
-    items.push({el:el,fn:function(r,vh){
-      var p=clamp((vh*.86-r.top)/(vh*.42+r.height*.75)),k=Math.round(p*ws.length);
+  var IO='IntersectionObserver' in w;
+
+  /* the bar steps aside when the contact buttons are on screen */
+  var bar=d.querySelector('.bar'),end=d.querySelector('#kontakt .cta');
+  if(IO&&bar&&end)new IntersectionObserver(function(en){bar.classList.toggle('off',en[0].isIntersecting)},{rootMargin:'0px 0px -90px 0px'}).observe(end);
+
+  var motion=d.documentElement.classList.contains('js-motion');
+  var th=d.querySelector('[data-thread]');
+  if(!motion||!IO){if(th)th.classList.add('in');return}
+
+  /* messages arrive one by one */
+  if(th)new IntersectionObserver(function(en,o){if(en[0].isIntersecting){th.classList.add('in');o.disconnect()}},{threshold:.18}).observe(th);
+
+  /* numbers count up once */
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+  [].forEach.call(d.querySelectorAll('[data-count]'),function(el){
+    var to=+el.getAttribute('data-count'),pre=el.getAttribute('data-pre')||'',suf=el.getAttribute('data-suf')||'';
+    new IntersectionObserver(function(en,o){
+      if(!en[0].isIntersecting)return;o.disconnect();
+      var t0=null,dur=1100;
+      function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,4);el.textContent=pre+fmt(Math.round(to*e))+suf;if(p<1)w.requestAnimationFrame(step)}
+      w.requestAnimationFrame(step);
+    },{threshold:.6}).observe(el);
+  });
+
+  /* the consulting statement lights up word by word while you scroll */
+  var st=d.querySelector('[data-reveal]');
+  if(st){
+    var ws=st.querySelectorAll('.rw'),n=-1,tick=false;
+    var run=function(){
+      tick=false;
+      var r=st.getBoundingClientRect(),vh=w.innerHeight;
+      if(r.bottom<-vh||r.top>vh*2)return;
+      var p=(vh*.9-r.top)/(vh*.4+r.height*.8);p=p<0?0:p>1?1:p;
+      var k=Math.round(p*ws.length);
       if(k===n)return;n=k;
       for(var i=0;i<ws.length;i++)ws[i].classList.toggle('on',i<k);
-    }});
-  });
-  [].forEach.call(d.querySelectorAll('[data-morph]'),function(el){
-    var last=-1;
-    items.push({el:el,fn:function(r,vh){
-      var p=clamp((vh*.84-r.top)/(vh*.44)),e=1-Math.pow(1-p,2),wt=Math.round(140+720*e);
-      if(wt===last)return;last=wt;el.style.fontWeight=wt;
-    }});
-  });
-  [].forEach.call(d.querySelectorAll('[data-path]'),function(el){
-    var li=el.querySelectorAll('li'),n=-1;
-    items.push({el:el,fn:function(r,vh){
-      var p=clamp((vh*.8-r.top)/(r.height+vh*.25)),k=Math.min(li.length-1,Math.floor(p*li.length*1.02));
-      if(k===n)return;n=k;
-      for(var i=0;i<li.length;i++)li[i].classList.toggle('on',i===k);
-    }});
-  });
-  var tick=false;
-  function run(){
-    tick=false;var vh=w.innerHeight;
-    for(var i=0;i<items.length;i++){
-      var r=items[i].el.getBoundingClientRect();
-      if(r.bottom<-vh*.5||r.top>vh*1.5)continue;
-      items[i].fn(r,vh);
-    }
+    };
+    var req=function(){if(!tick){tick=true;w.requestAnimationFrame(run)}};
+    w.addEventListener('scroll',req,{passive:true});w.addEventListener('resize',req);run();
   }
-  function req(){if(!tick){tick=true;w.requestAnimationFrame(run)}}
-  w.addEventListener('scroll',req,{passive:true});
-  w.addEventListener('resize',req);
-  run();
 })();
 </script>
 </body>
