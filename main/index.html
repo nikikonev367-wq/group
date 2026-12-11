@@ -52,19 +52,28 @@ img,svg{display:block}
 .skip:focus{top:12px}
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
 .sec{padding:clamp(52px,12vw,112px) 0 0}
-h1,h2,h3,.stmt,.fact dt,.fmt dt,.hl,.glow-w,.big{font-stretch:87.5%}
+h1,h2,h3,.stmt,.fact dt,.hl,.glow-w,.big{font-stretch:87.5%}
 h2{font-size:clamp(2.125rem,9vw,3.5rem);font-weight:700;line-height:1.02;letter-spacing:-.022em;text-wrap:balance;margin-bottom:clamp(20px,4.6vw,36px)}
 .sub{font-size:clamp(1.375rem,5.6vw,1.75rem);font-weight:700;line-height:1.1;letter-spacing:-.012em}
 
+/* ---------- tape ---------- */
+.tape{overflow:hidden;padding-top:env(safe-area-inset-top);background:var(--sun);color:var(--navy);font-stretch:87.5%;font-size:1.125rem;font-weight:700;line-height:1.2}
+.tape-s{padding:12px var(--gut) 13px}
+.tape-run{display:none;width:max-content;white-space:nowrap}
+.tape-g{display:flex;align-items:center;padding:13px 0 14px}
+.tape-g span{padding:0 .75em}
+.tape-g .x{padding:0;color:#B83A22;font-size:1.3em;font-weight:800;line-height:.8}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
 /* ---------- hero ---------- */
-.hero{padding-top:calc(18px + env(safe-area-inset-top))}
-.who{font-size:1.125rem;font-weight:700;letter-spacing:-.005em}
-h1{margin-top:clamp(20px,5.6vw,40px);font-size:min(11.4vw,5rem);font-weight:380;line-height:1.1;letter-spacing:-.028em}
+.hero{padding-top:clamp(24px,6.4vw,44px)}
+h1{font-size:min(11.4vw,5rem);font-weight:380;line-height:1.1;letter-spacing:-.028em}
 h1 .l{display:block}
 .nb{display:inline-block;white-space:nowrap}
 .chip{display:inline-block;padding:.02em .28em .1em;border-radius:.4em;font-weight:740;line-height:1.04;letter-spacing:-.02em;transform:rotate(var(--rot))}
 .chip-clay{--rot:-3deg;background:var(--clay);color:var(--ink)}
 .chip-sun{--rot:2.5deg;background:var(--sun);color:var(--navy)}
+.lead b{font-weight:700;color:var(--paper)}
 .lead{max-width:27em;margin-top:clamp(14px,3.8vw,28px);font-size:clamp(1.125rem,1.06rem + .4vw,1.375rem);line-height:1.44;color:var(--fog)}
 .id{position:relative;margin-top:clamp(20px,5.4vw,40px);border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:4/5;box-shadow:0 0 0 1px rgba(251,250,246,.1)}
 .id img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;transform:scale(1.16);transform-origin:50% 52%}
@@ -106,13 +115,13 @@ h1 .l{display:block}
 .composer{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;margin-top:10px;padding:7px 7px 7px 24px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(251,250,246,.34);font-size:1.125rem;font-weight:700;text-decoration:none;transition:background-color .2s}
 .composer:hover{background:var(--raise)}
 .composer i{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--clay);color:var(--ink)}
-.also{align-self:flex-start;margin-top:8px;padding:6px 0;font-weight:700}
-.deck{margin:18px calc(var(--gut) * -1) 0;padding:0 var(--gut) 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.deck::-webkit-scrollbar{display:none}
-.deck dl{display:flex;gap:10px;width:max-content}
-.fmt{display:flex;flex-direction:column;justify-content:space-between;gap:28px;width:76vw;max-width:340px;min-height:212px;padding:22px 22px 24px;border-radius:var(--r);background:var(--raise);scroll-snap-align:start}
-.fmt dt{font-size:clamp(1.875rem,8vw,2.25rem);font-weight:700;line-height:1;letter-spacing:-.022em}
-.fmt dd{color:var(--fog);line-height:1.4}
+.also{align-self:stretch}
+.jobs{display:grid;gap:10px;margin-top:18px}
+.job{padding:22px 22px 24px;border-radius:var(--r);background:var(--raise)}
+.job-q{font-stretch:87.5%;font-size:clamp(1.5rem,6.6vw,1.875rem);font-weight:700;line-height:1.08;letter-spacing:-.018em;text-wrap:balance}
+.job-f{display:inline-block;margin-top:16px;padding:6px 15px 7px;border-radius:999px;font-size:1.0625rem;font-weight:700;line-height:1.15;color:var(--ink)}
+.j-sun{background:var(--sun);color:var(--navy)}.j-paper{background:var(--paper)}.j-clay{background:var(--clay)}
+.job-d{margin-top:10px;line-height:1.4;color:var(--fog)}
 
 /* ---------- project windows (unchanged idea) ---------- */
 .wins{display:grid;gap:16px}
@@ -183,11 +192,11 @@ h1 .l{display:block}
 .about-txt{display:grid;gap:16px;max-width:33em}
 .about-txt p{color:var(--fog)}
 .about-txt .hl{font-size:clamp(1.5rem,6.2vw,2.125rem);font-weight:400;line-height:1.22;letter-spacing:-.016em;color:var(--paper)}
-.glow{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(104vw,440px);padding:26px 22px 26px;border-radius:var(--r);overflow:hidden;background:var(--deep);isolation:isolate}
-.glow::before{content:"";position:absolute;z-index:-2;left:50%;top:36%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,225,77,.3),rgba(255,190,90,.1) 48%,transparent 72%)}
-.glow-w{position:absolute;left:0;right:0;top:36%;transform:translateY(-50%);text-align:center;font-size:min(25vw,7.5rem);font-weight:740;line-height:1;letter-spacing:-.03em;color:#FFF7D9}
+.glow{position:relative;padding:22px 22px 24px;border-radius:var(--r);overflow:hidden;background:var(--deep);isolation:isolate}
+.glow::before{content:"";position:absolute;z-index:-2;left:34%;top:30%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,225,77,.26),rgba(255,190,90,.09) 48%,transparent 72%)}
+.glow-w{position:relative;display:inline-block;font-size:min(16.5vw,4.5rem);font-weight:740;line-height:1.05;letter-spacing:-.03em;color:#FFF7D9}
 .glow-w::before{content:attr(data-t);content:attr(data-t) / "";position:absolute;inset:0;z-index:-1;color:var(--sun);filter:blur(.13em);opacity:.85}
-.glow-t{position:relative;max-width:22em;font-size:1.0625rem;line-height:1.4;color:#D9E0DA}
+.glow-t{position:relative;max-width:24em;margin-top:10px;font-size:1.0625rem;line-height:1.4;color:#D9E0DA}
 
 /* big buttons */
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,5vw,36px)}
@@ -223,15 +232,19 @@ h1 .l{display:block}
   .stk span{animation:stick .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:1s}
   .stk span:nth-child(2){animation-delay:1.14s}
   .bar{animation:bar .7s cubic-bezier(.2,.75,.2,1) .7s both}
+  .tape-s{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .tape-run{display:flex;animation:tape 44s linear infinite}
+  .tape:hover .tape-run{animation-play-state:paused}
   .js-motion .thread .msg,.js-motion .thread .composer,.js-motion .thread .also{opacity:0;transform:translateY(16px) scale(.94)}
   .js-motion .thread.in .msg,.js-motion .thread.in .composer,.js-motion .thread.in .also{opacity:1;transform:none;transition:opacity .4s,transform .55s cubic-bezier(.3,1.4,.5,1);transition-delay:calc(var(--i) * 170ms)}
   .glow::before{animation:halo 5.5s ease-in-out infinite}
   .glow-w::before{animation:lamp 5.5s ease-in-out infinite}
 }
+@keyframes tape{to{transform:translateX(-50%)}}
 @keyframes up{from{opacity:0;transform:translateY(.32em)}to{opacity:1;transform:none}}
 @keyframes stick{from{opacity:0;transform:scale(.55) rotate(calc(var(--rot) - 14deg))}to{opacity:1;transform:rotate(var(--rot))}}
 @keyframes bar{from{transform:translateY(150%)}to{transform:none}}
-@keyframes halo{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(.9)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes halo{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.9)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
 @keyframes lamp{0%,100%{opacity:.5}50%{opacity:1}}
 
 /* ---------- wider screens ---------- */
@@ -243,29 +256,23 @@ h1 .l{display:block}
   .id{margin-top:0}
   .fact dt{font-size:5.4rem}
   .f-wide dt{font-size:7.5rem}
-  .fmt{width:300px}
 }
 @media (min-width:1000px){
-  .hero{padding-top:28px}
-  h1{margin-top:clamp(28px,3.4vw,48px)}
-  .id{margin-top:0;aspect-ratio:4/5;max-height:calc(100svh - 140px);justify-self:end;width:100%}
-  .hero-in{min-height:calc(100svh - 120px)}
+  .id{margin-top:0;aspect-ratio:4/5;max-height:calc(100svh - 190px);justify-self:end;width:100%}
+  .hero-in{min-height:calc(100svh - 170px)}
   .bento{grid-template-columns:1.45fr 1fr 1fr 1.45fr;gap:12px}
   .fact,.f-wide{grid-column:auto;min-height:300px;padding:26px 26px 28px}
   .fact dt,.f-wide dt{font-size:min(4rem,5.1vw)}
   .fact dd,.f-wide dd{font-size:1.0625rem}
   .cons-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,6vw,96px);align-items:start}
   .thread{max-width:520px}
-  .deck{margin:18px 0 0;padding:0;overflow:visible}
-  .deck dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:auto}
-  .fmt{width:auto;max-width:none;min-height:232px}
-  .fmt dt{font-size:1.875rem}
+  .jobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .job-q{font-size:1.625rem}
   .wins{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
   .win-biz{grid-column:1/-1}
   .biz-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
-  .about{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(48px,6vw,96px);align-items:stretch}
-  .glow{min-height:420px}
-  .glow-w{font-size:min(10vw,8rem)}
+  .about{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(48px,6vw,96px);align-items:end}
+  .glow{padding:28px 28px 30px}
   .foot .wrap{grid-template-columns:auto auto 1fr;column-gap:28px}
   .foot .wrap>:last-child{text-align:right}
 }
@@ -276,13 +283,17 @@ h1 .l{display:block}
 <body>
 <a class="skip" href="#zmist">Перейти до змісту</a>
 
+<div class="tape">
+  <p class="tape-s">Можливо, ця сторінка принесе вашому бізнесу ікси. А можливо, просто добру розмову.</p>
+  <div class="tape-run" aria-hidden="true"><div class="tape-g"><span>Можливо, ця сторінка принесе вашому бізнесу ікси</span><span class="x">×</span><span>А можливо, просто добру розмову</span><span class="x">×</span><span>Можливо, ця сторінка принесе вашому бізнесу ікси</span><span class="x">×</span><span>А можливо, просто добру розмову</span><span class="x">×</span><span>Можливо, ця сторінка принесе вашому бізнесу ікси</span><span class="x">×</span><span>А можливо, просто добру розмову</span><span class="x">×</span></div><div class="tape-g"><span>Можливо, ця сторінка принесе вашому бізнесу ікси</span><span class="x">×</span><span>А можливо, просто добру розмову</span><span class="x">×</span><span>Можливо, ця сторінка принесе вашому бізнесу ікси</span><span class="x">×</span><span>А можливо, просто добру розмову</span><span class="x">×</span><span>Можливо, ця сторінка принесе вашому бізнесу ікси</span><span class="x">×</span><span>А можливо, просто добру розмову</span><span class="x">×</span></div></div>
+</div>
+
 <main id="zmist">
 <section class="hero" aria-labelledby="h1">
   <div class="wrap hero-in">
     <div class="hero-txt">
-      <p class="who">Нікіта Конєв</p>
       <h1 id="h1"><span class="l" style="--i:0">Працюю з&nbsp;тими,</span> <span class="l" style="--i:1">хто відповідає</span> <span class="l" style="--i:2"><span class="nb">за&nbsp;<span class="chip chip-clay chip-in" style="--d:.62s">людей</span></span> <span class="nb">і&nbsp;<span class="chip chip-sun chip-in" style="--d:.78s">гроші</span></span></span></h1>
-      <p class="lead">Консультую власників і CEO: стратегія, економіка бізнесу, продажі. Веду закриту групу для керівників «Поза роллю».</p>
+      <p class="lead"><b>Я&nbsp;Нікіта Конєв.</b> Консультую власників і CEO: стратегія, економіка бізнесу, продажі. Веду закриту групу для керівників «Поза роллю».</p>
     </div>
     <figure class="id">
       <picture><source srcset="/host.webp" type="image/webp"><img src="/host.jpg" alt="Нікіта Конєв" width="768" height="1024" decoding="async" fetchpriority="high"></picture>
@@ -320,19 +331,17 @@ h1 .l{display:block}
         <p class="msg msg-nk" style="--i:4"><b>Нікіта Конєв</b>Напишіть мені в Telegram або LinkedIn і коротко опишіть задачу. Домовимося про розмову.</p>
         <p class="msg msg-nk" style="--i:5">Після неї я скажу, чи можу допомогти та в якому форматі. Вартість залежить від формату й обсягу роботи, тому називаю її після розмови.</p>
           <a class="composer" href="https://t.me/konevkonev" rel="noopener" data-ev="cons_telegram" style="--i:6">Написати в Telegram<i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></i></a>
-          <a class="also" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="cons_linkedin" style="--i:7">або в LinkedIn</a>
+          <a class="bb bb-line also" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="cons_linkedin" style="--i:7"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>Написати в LinkedIn</a>
         </div>
       </div>
       <div>
-        <h3 class="sub">У яких форматах працюю</h3>
-        <div class="deck" role="region" aria-label="Формати роботи" tabindex="0">
-          <dl>
-          <div class="fmt"><dt>Аудит бізнесу</dt><dd>Розбираю продажі, економіку й управління. Показую, що гальмує зростання та з чого почати.</dd></div>
-          <div class="fmt"><dt>Консультації</dt><dd>Беремо одну задачу й доводимо її до рішення.</dd></div>
-          <div class="fmt"><dt>Едвайзер</dt><dd>Регулярно зустрічаюся з власником або CEO: разом дивимося на цифри й рішення.</dd></div>
-          <div class="fmt"><dt>Стратегічні сесії</dt><dd>Проводжу стратегічні сесії та ретроспективи для команд.</dd></div>
-          </dl>
-        </div>
+        <h3 class="sub">Формат залежить від вашої задачі</h3>
+        <ul class="jobs">
+          <li class="job"><p class="job-q">Не розумію, чому бізнес не росте</p><p class="job-f j-sun">Аудит бізнесу</p><p class="job-d">Розбираю продажі, економіку й управління. Показую, що гальмує зростання та з чого почати.</p></li>
+          <li class="job"><p class="job-q">Треба ухвалити складне рішення</p><p class="job-f j-paper">Консультації</p><p class="job-d">Беремо одну задачу й доводимо її до рішення.</p></li>
+          <li class="job"><p class="job-q">Хочу звіряти рішення з кимось досвідченим</p><p class="job-f j-clay">Едвайзер</p><p class="job-d">Регулярно зустрічаюся з власником або CEO: разом дивимося на цифри й рішення.</p></li>
+          <li class="job"><p class="job-q">Треба, щоб команда домовилася про план</p><p class="job-f j-sun">Стратегічні сесії</p><p class="job-d">Проводжу стратегічні сесії та ретроспективи для команд.</p></li>
+        </ul>
       </div>
     </div>
   </div>
