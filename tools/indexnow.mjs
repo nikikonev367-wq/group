@@ -33,11 +33,19 @@ if (files) {
 }
 if (!urls.length) { console.log('Змінених сторінок із sitemap немає, надсилати нічого.'); process.exit(0); }
 
-const res = await fetch('https://api.indexnow.org/indexnow', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json; charset=utf-8' },
-  body: JSON.stringify({ host: HOST, key, keyLocation: `${SITE}/${keyFile}`, urlList: urls }),
-});
-console.log(`IndexNow: надіслано адрес ${urls.length}, відповідь ${res.status} ${res.statusText}`);
-// 200 і 202 означають, що список прийнято. Помилка тут не повинна ламати публікацію сайту.
-if (![200, 202].includes(res.status)) console.log(await res.text());
+const body = JSON.stringify({ host: HOST, key, keyLocation: `${SITE}/${keyFile}`, urlList: urls });
+const post = url => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body });
+// 200 і 202 означають, що список прийнято. 403 одразу після появи ключа означає, що файл-ключ ще не перевірено:
+// чекаємо й пробуємо знову, потім напряму в Bing. Помилка тут не повинна ламати публікацію сайту.
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let ok = false;
+for (const [endpoint, tries] of [['https://api.indexnow.org/indexnow', 3], ['https://www.bing.com/indexnow', 2]]) {
+  for (let i = 1; i <= tries && !ok; i++) {
+    const res = await post(endpoint);
+    ok = [200, 202].includes(res.status);
+    console.log(`IndexNow ${new URL(endpoint).host}: адрес ${urls.length}, спроба ${i}, відповідь ${res.status} ${res.statusText}`);
+    if (!ok) { console.log((await res.text()).slice(0, 300)); if (i < tries) await sleep(Number(process.env.INDEXNOW_WAIT_MS ?? 90000)); }
+  }
+  if (ok) break;
+}
+if (!ok) console.log('Список не прийнято. Наступний пуш спробує знову; вручну: Actions → IndexNow → Run workflow.');
