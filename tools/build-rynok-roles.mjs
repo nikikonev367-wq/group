@@ -87,7 +87,7 @@ function page(role, list) {
   const graph = [
     { '@type': 'CollectionPage', '@id': url, url, name: role.h1, description: desc, inLanguage: 'uk', dateModified: snapISO, isPartOf: { '@id': SITE + BASE }, author: { '@id': SITE + '/#nikita' }, breadcrumb: { '@id': url + '#crumbs' } },
     { '@type': 'BreadcrumbList', '@id': url + '#crumbs', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ринок керівних вакансій', item: SITE + BASE }, { '@type': 'ListItem', position: 2, name: role.h1 }] },
-    { '@type': 'Person', '@id': SITE + '/#nikita', name: 'Нікіта Конєв', url: SITE + '/', sameAs: ['https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/'] },
+    { '@type': 'Person', '@id': SITE + '/#nikita', name: 'Нікіта Конєв', url: SITE + '/main/', sameAs: ['https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/'] },
   ];
   const byLayer = [0, 1, 2].map(l => list.filter(r => r.layer === l).sort((a, b) => (a.cur ? 0 : 1) - (b.cur ? 0 : 1)));
   let promoI = 0;

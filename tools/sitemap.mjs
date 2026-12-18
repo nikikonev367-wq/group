@@ -10,7 +10,10 @@ export function writeSitemap(root) {
   const readJson = p => (fs.existsSync(path.join(root, p)) ? JSON.parse(fs.readFileSync(path.join(root, p), 'utf8')) : null);
   const dict = readJson('tools/dictionary-manifest.json');
   const rynok = readJson('tools/rynok-manifest.json');
-  const urls = [['/', null], ['/rynok/', rynok ? rynok.snapshot : null]];
+  // Дата сторінки консалтингу береться з її розмітки (dateModified), щоб не вести окремий маніфест.
+  const mainPath = path.join(root, 'main/index.html');
+  const mainDate = fs.existsSync(mainPath) ? (fs.readFileSync(mainPath, 'utf8').match(/"dateModified": "(\d{4}-\d{2}-\d{2})"/) || [])[1] : null;
+  const urls = [['/', null], ['/main/', mainDate || null], ['/rynok/', rynok ? rynok.snapshot : null]];
   if (rynok) for (const slug of Object.keys(rynok.roles)) urls.push([`/rynok/${slug}/`, rynok.snapshot]);
   if (dict) {
     // Спершу сторінка квізу й покажчик, далі статті в порядку маніфесту.

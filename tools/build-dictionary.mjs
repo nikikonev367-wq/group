@@ -56,7 +56,7 @@ const ORDER = TOPICS.flatMap(tp => tp.t);
 const QUIZ_LEN = PER * ZK.length;
 
 const webSite = { '@type': 'WebSite', '@id': SITE + BASE + '#site', name: BRAND, url: SITE + BASE, inLanguage: 'uk' };
-const person = { '@type': 'Person', '@id': SITE + '/#nikita', name: AUTHOR.name, sameAs: [AUTHOR.url] };
+const person = { '@type': 'Person', '@id': SITE + '/#nikita', name: AUTHOR.name, url: SITE + '/main/', sameAs: [AUTHOR.url] };
 const termSet = { '@type': 'DefinedTermSet', '@id': SITE + DICT + '#set', name: `${BRAND}: словник для керівників`, url: SITE + DICT, inLanguage: 'uk' };
 
 
@@ -65,6 +65,9 @@ const n = TERMS.length;
 const spaDesc = `Квіз для керівників на 6 хвилин і словник бізнес-термінів: ${n} ${pl(n, ['стаття', 'статті', 'статей'])} про метрики, поняття й посади з прикладами на цифрах і типовими помилками.`;
 spa = spa.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(spaDesc)}">`);
 if (!spa.includes(`href="${DICT}"`)) spa = spa.replace('<a href="https://www.linkedin.com/in/', `<a href="${DICT}">усі статті словника</a> · <a href="https://www.linkedin.com/in/`);
+// Посилання на сторінку консалтингу стоїть першим у переліку автора.
+if (!spa.includes('href="/main/"')) spa = spa.replace('Зібрав Нікіта Конєв: <a ', 'Зібрав Нікіта Конєв: <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a> · <a ');
+if (!spa.includes('href="/main/"')) throw new Error('Не вдалося додати посилання на /main/ у футер business/index.html');
 const spaLd = `<!--seo--><script type="application/ld+json">${ld({ '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebPage', '@id': SITE + BASE, url: SITE + BASE, name: `${BRAND}: квіз і словник для керівників`, description: spaDesc, inLanguage: 'uk', isPartOf: { '@id': webSite['@id'] }, author: { '@id': person['@id'] }, hasPart: { '@id': termSet['@id'] } },
   webSite, termSet, person] })}</script><!--/seo-->`;
