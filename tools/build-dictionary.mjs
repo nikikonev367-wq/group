@@ -19,6 +19,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { writeSitemap } from './sitemap.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://koniev.com.ua';
@@ -28,8 +29,6 @@ const TODAY = process.argv[2] || new Date().toISOString().slice(0, 10);
 const AUTHOR = { name: 'Нікіта Конєв', url: 'https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/' };
 const BRAND = 'Мова бізнесу';
 const RESERVED = new Set(['dictionary', 'index', 'favicon', 'og', 'quiz']);
-// Сторінки сайту поза словником, які йдуть у sitemap без дати.
-const OTHER_PAGES = ['/', '/rynok/'];
 
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const write = (p, s) => { const f = path.join(ROOT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
@@ -280,11 +279,6 @@ write('business/index.html', spa);
 
 
 /* ── карта сайту ── */
-const urls = [...OTHER_PAGES.map(p => [p, null]), [BASE, pages[BASE]], [DICT, pages[DICT]], ...ORDER.map(id => [href(id), pages[href(id)]])];
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([p, d]) => `<url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}
-</urlset>
-`);
 write(manifestPath, JSON.stringify(manifest, null, 1) + '\n');
-console.log(`статей ${n}, тем ${TOPICS.length}, із запитанням ${ORDER.filter(id => qFor(id)).length}; адрес у sitemap ${urls.length}; змінено сьогодні ${Object.values(pages).filter(d => d === TODAY).length}`);
+const urlCount = writeSitemap(ROOT);
+console.log(`статей ${n}, тем ${TOPICS.length}, із запитанням ${ORDER.filter(id => qFor(id)).length}; адрес у sitemap ${urlCount}; змінено сьогодні ${Object.values(pages).filter(d => d === TODAY).length}`);

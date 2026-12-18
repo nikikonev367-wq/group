@@ -2,7 +2,7 @@
 // Повідомляє пошукові системи з підтримкою IndexNow (Bing, Yandex, Seznam, Naver, Yep) про змінені сторінки.
 // Google цей протокол не підтримує: для нього працюють sitemap.xml і Search Console.
 //
-// Запускає GitHub Actions після кожного пушу в main (.github/workflows/indexnow.yml).
+// Запускає GitHub Actions після кожного пушу в main (.github/workflows/site.yml).
 // Вручну: node tools/indexnow.mjs <попередній коміт> <новий коміт> [all]
 // Надсилаються лише адреси, які є в sitemap.xml: службові сторінки туди не потрапляють.
 

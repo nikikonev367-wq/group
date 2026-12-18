@@ -1,0 +1,29 @@
+// Спільна збірка sitemap.xml: її викликають build-dictionary.mjs і build-rynok-roles.mjs.
+// Дані беруться з двох маніфестів, тому кожен скрипт може перезібрати карту сам, не знаючи про інший.
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+const SITE = 'https://koniev.com.ua';
+
+export function writeSitemap(root) {
+  const readJson = p => (fs.existsSync(path.join(root, p)) ? JSON.parse(fs.readFileSync(path.join(root, p), 'utf8')) : null);
+  const dict = readJson('tools/dictionary-manifest.json');
+  const rynok = readJson('tools/rynok-manifest.json');
+  const urls = [['/', null], ['/rynok/', rynok ? rynok.snapshot : null]];
+  if (rynok) for (const slug of Object.keys(rynok.roles)) urls.push([`/rynok/${slug}/`, rynok.snapshot]);
+  if (dict) {
+    // Спершу сторінка квізу й покажчик, далі статті в порядку маніфесту.
+    const pages = Object.entries(dict.pages);
+    const head = ['/business/', '/business/dictionary/'];
+    for (const p of head) { const e = dict.pages[p]; if (e) urls.push([p, e.lastmod]); }
+    for (const [p, e] of pages) if (!head.includes(p)) urls.push([p, e.lastmod]);
+  }
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([p, d]) => `<url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}
+</urlset>
+`;
+  fs.writeFileSync(path.join(root, 'sitemap.xml'), xml);
+  return urls.length;
+}

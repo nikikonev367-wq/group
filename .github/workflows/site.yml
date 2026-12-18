@@ -1,0 +1,54 @@
+name: Site
+
+# Після кожного оновлення сайту:
+# 1) перезбирає сторінки вакансій за ролями (/rynok/<роль>/) зі свіжого rynok/listings.json і sitemap.xml;
+# 2) повідомляє Bing та інші пошукові системи з підтримкою IndexNow про змінені сторінки.
+# Google протокол IndexNow не підтримує: для нього працюють sitemap.xml і Search Console.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'rynok/listings.json'
+      - 'sitemap.xml'
+      - 'tools/build-rynok-roles.mjs'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Надіслати в IndexNow всі адреси із sitemap, а не лише змінені
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - name: Перезібрати сторінки вакансій за ролями
+        run: node tools/build-rynok-roles.mjs
+      - name: Закомітити зміни, якщо вони є
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Вакансії за ролями: зріз $(node -p "require('./tools/rynok-manifest.json').snapshot")"
+            git pull --rebase
+            git push
+          else
+            echo "Сторінки ролей уже відповідають даним."
+          fi
+      - name: Зачекати, поки GitHub Pages викладе зміни
+        run: sleep 150
+      - name: Повідомити пошукові системи (IndexNow)
+        run: node tools/indexnow.mjs "${{ github.event.before }}" "$(git rev-parse HEAD)" "${{ inputs.all }}"
