@@ -117,6 +117,7 @@ textarea.tin{min-height:130px;resize:vertical;font:400 14px/1.5 ui-monospace,Men
 .tbars li.ok>i{background:var(--okbg)}
 .tbars li>span{position:relative;display:block}
 .tbars b{font-weight:600}
+.author{margin-top:34px;padding:18px 20px 20px;border-radius:24px;background:var(--card)}.author p{margin:6px 0 0}.author .small{display:block}
 /*theme*/
 @font-face{font-family:'Fixel';src:url(/main/fixel.woff2) format('woff2');font-weight:100 900;font-stretch:87.5% 100%;font-style:normal;font-display:swap}
 :root{color-scheme:dark;--paper:#17231E;--card:#22332B;--ink:#FBFAF6;--ink2:#B9C5BE;--line:#3B4E45;--acc:#E38D63;--green:#FFE14D;--okbg:#1F5C4A;--nobg:#5C2B1F;--serif:"Fixel","Segoe UI",system-ui,sans-serif;--body:"Fixel","Segoe UI",system-ui,sans-serif}
@@ -129,7 +130,7 @@ h1,.brand{font-weight:740}
 .opt.ok,.tbars li.ok,.topt input:checked+span{border-color:#7BD3A8}
 .topt input:checked+span{box-shadow:inset 0 0 0 1px #7BD3A8}
 .btn{color:#0D1626;font-weight:700}
-.btn.ghost{color:var(--ink);border-color:rgba(251,250,246,.4)}
+.btn.ghost,.club .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(251,250,246,.4)}
 .btn.acc{background:#CF6F43;border-color:#CF6F43;color:#17231E}
 footer b{color:var(--ink)}
 ::selection{background:#FFE14D;color:#0D1626}

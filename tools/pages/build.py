@@ -171,6 +171,7 @@ def shell(p):
       <a class="bb bb-clay" href="{tg_href}" rel="noopener" data-ev="page_telegram">{TG}Написати в Telegram</a>
       <a class="bb bb-line" href="{LI_URL}" rel="noopener" data-ev="page_linkedin">{LI}Написати в LinkedIn</a>
     </div>
+    <p class="follow">Ще не час писати? Нові розбори публікую в&nbsp;LinkedIn: <a href="{LI_URL}" rel="noopener" data-ev="page_follow">стежити</a>.</p>
   </div>
 </section>
 </main>

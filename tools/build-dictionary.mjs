@@ -68,6 +68,13 @@ if (!spa.includes(`href="${DICT}"`)) spa = spa.replace('<a href="https://www.lin
 // Посилання на сторінку консалтингу стоїть першим у переліку автора.
 if (!spa.includes('href="/main/"')) spa = spa.replace('Зібрав Нікіта Конєв: <a ', 'Зібрав Нікіта Конєв: <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a> · <a ');
 if (!spa.includes('href="/main/"')) throw new Error('Не вдалося додати посилання на /main/ у футер business/index.html');
+// Результат квізу: спершу діагностика й аудит, далі група; набір у групу до 25 грудня.
+spa = spa.replace('Date.now()<Date.parse("2026-12-18T22:00:00Z")?" Набір у першу групу до 18 грудня.":""', 'Date.now()<Date.parse("2026-12-25T22:00:00Z")?" Набір у першу групу до 25 грудня.":""');
+if (!spa.includes('data-ev="diag_click_result"')) {
+  const mark = '<section class="club" id="club">';
+  if (!spa.includes(mark)) throw new Error('У business/index.html не знайдено блок групи на екрані результату');
+  spa = spa.replace(mark, '<section class="club"><span class="kicker">Якщо за поняттями стоїть задача</span><h3>Порахуйте свої цифри</h3><p>Квіз перевіряє поняття. Що відбувається з вашими заявками, покупками й витратами, покаже діагностика: п’ять хвилин, без реєстрації. Якщо цифри не сходяться, розберу їх в аудиті.</p><div class="row"><a class="btn acc" href="/diagnostyka/" data-ev="diag_click_result">Діагностика бізнесу</a><a class="btn ghost" href="/audyt-biznesu/" data-ev="audit_click_result">Як проходить аудит</a></div></section>\\n  ' + mark);
+}
 // У футері спершу аудит і консалтинг, решта проєктів другим рядком.
 if (!spa.includes('href="/audyt-biznesu/"')) spa = spa.replace('Зібрав Нікіта Конєв: <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a> · ', '<b>Нікіта Конєв:</b> <a href="/audyt-biznesu/" data-ev="audit_click_footer">аудит бізнесу</a> і <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a>.<br>Ще від автора: ');
 if (!spa.includes('href="/audyt-biznesu/"')) throw new Error('Не вдалося оновити футер business/index.html');
@@ -103,7 +110,7 @@ h1,.brand{font-weight:740}
 .opt.ok,.tbars li.ok,.topt input:checked+span{border-color:#7BD3A8}
 .topt input:checked+span{box-shadow:inset 0 0 0 1px #7BD3A8}
 .btn{color:${tok('navy')};font-weight:700}
-.btn.ghost{color:var(--ink);border-color:rgba(251,250,246,.4)}
+.btn.ghost,.club .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(251,250,246,.4)}
 .btn.acc{background:${tok('clay')};border-color:${tok('clay')};color:${tok('ground')}}
 footer b{color:var(--ink)}
 ::selection{background:${tok('sun')};color:${tok('navy')}}
@@ -228,6 +235,7 @@ ${top}
   ${t.s ? `<div><dt>Джерело</dt><dd class="small">${t.s[1] ? `<a href="${esc(t.s[1])}" target="_blank" rel="noopener">${esc(t.s[0])}</a>` : esc(t.s[0])}</dd></div>` : ''}</dl>
 </article>${quiz}
 ${sib.length ? `<section class="sib"><h2>Поруч у темі «${esc(tp.n)}»</h2>${sib.map(s => `<a class="hit" href="${href(s.id)}"><b>${esc(s.n)}</b><span>${esc(firstSentence(s))}</span></a>`).join('')}</section>` : ''}
+<aside class="author"><span class="small">Автор словника</span><p><b>Нікіта Конєв.</b> Екс-CEO Neoversity, 14 років в EdTech. Консультую власників і CEO: <a href="/audyt-biznesu/" data-ev="term_author_audit">аудит бізнесу</a> та <a href="/main/" data-ev="term_author_main">інші формати</a>. Свої цифри можна порахувати в <a href="/diagnostyka/" data-ev="term_author_diag">діагностиці бізнесу</a>.</p></aside>
 <div class="pn">${prev ? `<a href="${href(prev.id)}">← ${esc(prev.n)}</a>` : '<span></span>'}${next ? `<a href="${href(next.id)}" style="text-align:right">${esc(next.n)} →</a>` : '<span></span>'}</div>
 <div class="row"><a class="btn acc" href="${BASE}" data-ev="term_cta_quiz">Пройти квіз · 6 хвилин</a><a class="btn ghost" href="${DICT}">До покажчика словника</a></div>
 </div></main>
@@ -458,7 +466,7 @@ const teamJs = `/* командний квіз: зібрано tools/build-dicti
     $("tcodes").value=names.map(function(n,i){return T.tag+"-"+pat[i].slice(0,N)+"-"+n}).join("\\n");run();ev("team_demo")});
 })();
 `;
-fs.appendFileSync(path.join(ROOT, 'business/dictionary.css'), teamCss + themeCss + '\n');
+fs.appendFileSync(path.join(ROOT, 'business/dictionary.css'), teamCss + '.author{margin-top:34px;padding:18px 20px 20px;border-radius:24px;background:var(--card)}.author p{margin:6px 0 0}.author .small{display:block}\n' + themeCss + '\n');
 write('business/komanda.js', teamJs);
 emit('business/komanda/index.html', TEAM, teamPage);
 

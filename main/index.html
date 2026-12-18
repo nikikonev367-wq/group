@@ -277,12 +277,12 @@ h1 .l{display:block}
 }
 
 /* ---------- top navigation ---------- */
-.top{padding-top:4px}
+.top{padding-top:10px}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .top-name,.top-cta{display:none}
-.top-nav{display:flex;flex:1;justify-content:space-between;gap:8px;font-stretch:87.5%;font-size:clamp(.8125rem,3.85vw,1.0625rem);font-weight:650}
-.top-nav a{padding:14px 0 12px;color:var(--fog);text-decoration:none;white-space:nowrap;transition:color .2s}
-.top-nav a:hover{color:var(--paper)}
+.top-nav{display:grid;flex:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-stretch:87.5%;font-size:.9375rem;font-weight:650}
+.top-nav a{display:flex;flex:1 1 auto;align-items:center;justify-content:center;min-height:42px;padding:0 10px;border-radius:999px;background:var(--raise);color:var(--paper);text-decoration:none;white-space:nowrap;transition:background-color .2s}
+.top-nav a:hover{background:#2F463C}
 [id]{scroll-margin-top:14px}
 
 /* ---------- hero additions ---------- */
@@ -387,10 +387,13 @@ button.bb[hidden]{display:none}
 .quiz-terms a{display:inline;margin:0;font-weight:600}
 .about-side{display:grid;gap:10px;min-width:0}
 .career{display:grid;gap:10px}
-.career li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:18px 22px 20px;border-radius:var(--r);background:var(--raise)}
+.career li{padding:18px 22px 20px;border-radius:var(--r);background:var(--raise)}
 .car-c{font-stretch:87.5%;font-size:clamp(1.5rem,6vw,1.75rem);font-weight:740;line-height:1.1;letter-spacing:-.016em}
-.car-y{font-size:.9375rem;font-weight:700;color:var(--clay-hi);white-space:nowrap}
-.car-r{grid-column:1/-1;line-height:1.36;color:var(--fog)}
+.car-r{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.car-r span{padding:6px 12px 7px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(251,250,246,.3);font-size:.9375rem;font-weight:600;line-height:1.2}
+.job-k{margin-bottom:8px;font-size:.9375rem;font-weight:700;color:var(--sun)}
+.follow{margin-top:18px;color:var(--fog)}
+.follow a{color:var(--paper);font-weight:700}
 @media (min-width:1000px){
   .cons-grid{grid-template-columns:minmax(0,1fr);gap:clamp(56px,6vw,88px)}
   .thread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,6vw,96px);align-items:start;max-width:none}
@@ -407,13 +410,14 @@ button.bb[hidden]{display:none}
   .contact.two .lead{grid-column:1}
   .contact.two .draft{grid-column:2;grid-row:1 / span 3;max-width:none;margin-top:0}
   .contact.two .cta{grid-column:2;grid-row:4}
+  .contact.two .follow{grid-column:2;grid-row:5}
 }
 @media (max-width:719px){.hero-cta .bb-clay{display:none}}
 @media (min-width:720px){
   .top{padding-top:16px}
   .top-name{display:block;font-stretch:87.5%;font-size:1.3125rem;font-weight:740;letter-spacing:-.012em;text-decoration:none;white-space:nowrap}
-  .top-nav{flex:none;gap:clamp(18px,3.2vw,44px);font-size:1.0625rem}
-  .top-nav a{padding:12px 0}
+  .top-nav{display:flex;flex:none;gap:8px;font-size:1rem}
+  .top-nav a{flex:none;min-height:44px;padding:0 18px}
   .top-cta{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(251,250,246,.4);font-weight:700;text-decoration:none;white-space:nowrap;transition:box-shadow .2s}
   .top-cta:hover{box-shadow:inset 0 0 0 1.5px var(--paper)}
 }
@@ -570,7 +574,7 @@ button.bb[hidden]{display:none}
       <div id="formaty">
         <h3 class="sub">Формат залежить від вашої задачі</h3>
         <ul class="jobs">
-          <li class="job"><div class="job-a"><p class="job-q">Не розумію, чому бізнес не росте</p><p class="job-f j-sun">Аудит бізнесу</p></div><div class="job-b"><p class="job-d">Звіряю фінансовий звіт, рекламні витрати й продажі в CRM, розмовляю з вами та керівниками напрямів. Показую, що гальмує зростання, і даю план на 90 днів.</p><a class="job-more" href="/audyt-biznesu/" data-ev="job_audit">Як проходить аудит</a><a class="job-more" href="/audyt-viddilu-prodazhiv/" data-ev="job_sales_audit">Аудит відділу продажів</a></div></li>
+          <li class="job"><div class="job-a"><p class="job-k">З цього варто почати</p><p class="job-q">Не розумію, чому бізнес не росте</p><p class="job-f j-sun">Аудит бізнесу</p></div><div class="job-b"><p class="job-d">Звіряю фінансовий звіт, рекламні витрати й продажі в CRM, розмовляю з вами та керівниками напрямів. Показую, що гальмує зростання, і даю план на 90 днів.</p><a class="job-more" href="/audyt-biznesu/" data-ev="job_audit">Як проходить аудит</a><a class="job-more" href="/audyt-viddilu-prodazhiv/" data-ev="job_sales_audit">Аудит відділу продажів</a></div></li>
           <li class="job"><div class="job-a"><p class="job-q">Треба ухвалити складне рішення</p><p class="job-f j-paper">Консультації</p></div><div class="job-b"><p class="job-d">Беремо одну задачу й доводимо її до рішення.</p></div></li>
           <li class="job"><div class="job-a"><p class="job-q">Хочу звіряти рішення з кимось досвідченим</p><p class="job-f j-clay">Едвайзер</p></div><div class="job-b"><p class="job-d">Регулярно зустрічаюся з власником або CEO: разом дивимося на цифри й рішення.</p></div></li>
           <li class="job"><div class="job-a"><p class="job-q">Треба, щоб команда домовилася про план</p><p class="job-f j-sun">Стратегічні сесії</p></div><div class="job-b"><p class="job-d">Проводжу стратегічні сесії та ретроспективи для команд.</p><a class="job-more" href="/stratehichna-sesiia/" data-ev="job_session">Як проходить сесія</a></div></li>
@@ -696,9 +700,9 @@ button.bb[hidden]{display:none}
     </div>
     <div class="about-side">
       <ol class="career" aria-label="Де я працював">
-        <li><b class="car-c">Neoversity</b><span class="car-y">2024–2026</span><span class="car-r">Комерційний директор, згодом CEO</span></li>
-        <li><b class="car-c">Like Центр</b><span class="car-y">2022–2024</span><span class="car-r">Комерційний директор</span></li>
-        <li><b class="car-c">Skyeng</b><span class="car-y">2014–2022</span><span class="car-r">Від керівника першої лінії продажів до директора з&nbsp;продажів B2C</span></li>
+        <li><b class="car-c">Neoversity</b><span class="car-r"><span>Комерційний директор</span><span>CEO</span></span></li>
+        <li><b class="car-c">Like Центр</b><span class="car-r"><span>Комерційний директор</span></span></li>
+        <li><b class="car-c">Skyeng</b><span class="car-r"><span>Керівник першої лінії продажів</span><span>Заступник директора з&nbsp;продажів</span><span>Директор з&nbsp;продажів B2C</span></span></li>
       </ol>
       <div class="glow">
       <p class="glow-w" data-t="Сяйво">Сяйво</p>
@@ -734,6 +738,7 @@ button.bb[hidden]{display:none}
       <a class="bb bb-line" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="contact_linkedin"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>Написати в LinkedIn</a>
       <button class="bb bb-line" type="button" data-draft-copy data-ev="draft_copy" hidden>Скопіювати текст</button>
     </div>
+    <p class="follow">Ще не час писати? Нові розбори публікую в&nbsp;LinkedIn: <a href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="contact_follow">стежити</a>.</p>
   </div>
 </section>
 </main>
