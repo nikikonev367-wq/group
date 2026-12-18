@@ -68,6 +68,9 @@ if (!spa.includes(`href="${DICT}"`)) spa = spa.replace('<a href="https://www.lin
 // Посилання на сторінку консалтингу стоїть першим у переліку автора.
 if (!spa.includes('href="/main/"')) spa = spa.replace('Зібрав Нікіта Конєв: <a ', 'Зібрав Нікіта Конєв: <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a> · <a ');
 if (!spa.includes('href="/main/"')) throw new Error('Не вдалося додати посилання на /main/ у футер business/index.html');
+// У футері спершу аудит і консалтинг, решта проєктів другим рядком.
+if (!spa.includes('href="/audyt-biznesu/"')) spa = spa.replace('Зібрав Нікіта Конєв: <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a> · ', '<b>Нікіта Конєв:</b> <a href="/audyt-biznesu/" data-ev="audit_click_footer">аудит бізнесу</a> і <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a>.<br>Ще від автора: ');
+if (!spa.includes('href="/audyt-biznesu/"')) throw new Error('Не вдалося оновити футер business/index.html');
 if (!spa.includes(`href="${BASE}komanda/"`)) spa = spa.replace(`<a href="${DICT}">усі статті словника</a>`, `<a href="${DICT}">усі статті словника</a> · <a href="${BASE}komanda/">командний квіз</a>`);
 const spaLd = `<!--seo--><script type="application/ld+json">${ld({ '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebPage', '@id': SITE + BASE, url: SITE + BASE, name: `${BRAND}: квіз і словник для керівників`, description: spaDesc, inLanguage: 'uk', isPartOf: { '@id': webSite['@id'] }, author: { '@id': person['@id'] }, hasPart: { '@id': termSet['@id'] } },
@@ -83,11 +86,36 @@ if (leadTxt && noteTxt) {
   if (!spa.includes('/*seo*/')) spa = spa.replace('</style>', '/*seo*/.js .nojs{display:none}main{min-height:100vh}/*/seo*/\n</style>');
   if (!spa.includes('<!--js-->')) spa = spa.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<!--js--><script>document.documentElement.className="js"</script>');
 }
-if (!spa.includes('fonts.gstatic.com')) spa = spa.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="preconnect" href="https://fonts.googleapis.com">');
+/* ── спільний вигляд із головною: шрифт і кольори беруться з main/index.html ── */
+const mainCss = (read('main/index.html').match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1];
+const fontFace = (mainCss.match(/@font-face\{[^}]*\}/) || [''])[0];
+const tok = name => { const m = mainCss.match(new RegExp('--' + name + ':(#[0-9A-Fa-f]{3,8})')); if (!m) throw new Error('На головній немає кольору --' + name); return m[1]; };
+if (!fontFace) throw new Error('На головній не знайдено @font-face');
+const themeCss = `/*theme*/
+${fontFace}
+:root{color-scheme:dark;--paper:${tok('ground')};--card:${tok('raise')};--ink:${tok('paper')};--ink2:${tok('fog')};--line:#3B4E45;--acc:${tok('clay-hi')};--green:${tok('sun')};--okbg:#1F5C4A;--nobg:#5C2B1F;--serif:"Fixel","Segoe UI",system-ui,sans-serif;--body:"Fixel","Segoe UI",system-ui,sans-serif}
+body{line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header.top{background:rgba(23,35,30,.94)}
+h1,h2,h3,.q,.brand,.th,.tq legend{font-stretch:87.5%;letter-spacing:-.018em}
+h1,.brand{font-weight:740}
+.card{border:0;border-radius:24px}
+.opt,.topt span,.tin,.tbars li,.tcode{border-radius:16px}
+.opt.ok,.tbars li.ok,.topt input:checked+span{border-color:#7BD3A8}
+.topt input:checked+span{box-shadow:inset 0 0 0 1px #7BD3A8}
+.btn{color:${tok('navy')};font-weight:700}
+.btn.ghost{color:var(--ink);border-color:rgba(251,250,246,.4)}
+.btn.acc{background:${tok('clay')};border-color:${tok('clay')};color:${tok('ground')}}
+footer b{color:var(--ink)}
+::selection{background:${tok('sun')};color:${tok('navy')}}
+/*/theme*/`;
+const fontPreload = '<link rel="preload" href="/main/fixel.woff2" as="font" type="font/woff2" crossorigin>';
+spa = spa.replace(/<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin>\s*/g, '').replace(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">\s*/g, '').replace(/<link href="https:\/\/fonts\.googleapis\.com[^>]+>\s*/g, '');
+if (!spa.includes(fontPreload)) spa = spa.replace('<style>', fontPreload + '\n<meta name="theme-color" content="' + tok('ground') + '">\n<style>');
+spa = spa.replace(/\/\*theme\*\/[\s\S]*?\/\*\/theme\*\/\n?/, '').replace('</style>', themeCss + '\n</style>');
 
 const clarity = (spa.match(/<script>\(function\(c,l,a,r,i,t,y\)[\s\S]*?<\/script>/) || [''])[0];
-const fonts = (spa.match(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">\s*<link href="https:\/\/fonts\.googleapis\.com[^>]+>/) || [''])[0];
-const css = (spa.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1];
+const fonts = fontPreload + '\n<meta name="theme-color" content="' + tok('ground') + '">';
+const css = (spa.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].replace(/\/\*theme\*\/[\s\S]*?\/\*\/theme\*\/\n?/, '');
 const footerInner = (spa.match(/<footer><div class="wrap">([\s\S]*?)<\/div><\/footer>/) || [, ''])[1];
 if (!css || !footerInner) throw new Error('Не знайдено стилі або футер у business/index.html');
 
@@ -152,7 +180,6 @@ const head = ({ title, desc, url, ogTitle, ogDesc, graph }) => `<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${ld({ '@context': 'https://schema.org', '@graph': graph })}</script>
 ${clarity}
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${fonts}
 <link rel="stylesheet" href="${BASE}dictionary.css">
 </head>`;
@@ -431,7 +458,7 @@ const teamJs = `/* командний квіз: зібрано tools/build-dicti
     $("tcodes").value=names.map(function(n,i){return T.tag+"-"+pat[i].slice(0,N)+"-"+n}).join("\\n");run();ev("team_demo")});
 })();
 `;
-fs.appendFileSync(path.join(ROOT, 'business/dictionary.css'), teamCss);
+fs.appendFileSync(path.join(ROOT, 'business/dictionary.css'), teamCss + themeCss + '\n');
 write('business/komanda.js', teamJs);
 emit('business/komanda/index.html', TEAM, teamPage);
 

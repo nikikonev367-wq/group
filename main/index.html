@@ -380,6 +380,34 @@ html:not(.js) .draft{display:none}
 .draft-n{margin-top:10px;font-size:.9375rem;line-height:1.4;color:#A9B7AF}
 button.bb{border:0;background:none;color:var(--paper);font-family:inherit;cursor:pointer}
 button.bb[hidden]{display:none}
+.th-you,.th-nk{display:flex;flex-direction:column;gap:10px}
+.quiz-opts{grid-template-columns:minmax(0,1fr)}
+.quiz-opts button{min-height:54px;padding:11px 18px;border-radius:18px;font-weight:600;line-height:1.3;text-align:left}
+.quiz-terms{display:inline-block;margin-top:8px;font-size:.9375rem;color:#5B635C}
+.quiz-terms a{display:inline;margin:0;font-weight:600}
+.about-side{display:grid;gap:10px;min-width:0}
+.career{display:grid;gap:10px}
+.career li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:18px 22px 20px;border-radius:var(--r);background:var(--raise)}
+.car-c{font-stretch:87.5%;font-size:clamp(1.5rem,6vw,1.75rem);font-weight:740;line-height:1.1;letter-spacing:-.016em}
+.car-y{font-size:.9375rem;font-weight:700;color:var(--clay-hi);white-space:nowrap}
+.car-r{grid-column:1/-1;line-height:1.36;color:var(--fog)}
+@media (min-width:1000px){
+  .cons-grid{grid-template-columns:minmax(0,1fr);gap:clamp(56px,6vw,88px)}
+  .thread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,6vw,96px);align-items:start;max-width:none}
+  .th-you .msg{max-width:92%}
+  .th-nk .msg{max-width:100%}
+  .jobs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .job{padding:28px 28px 30px}
+  .job:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,5vw,72px);align-items:center;padding:36px 40px 38px}
+  .job:first-child .job-q{font-size:2.25rem}
+  .job:first-child .job-d{margin-top:0;font-size:1.1875rem;line-height:1.44}
+  .about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .contact.two .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:clamp(48px,6vw,96px);align-items:start}
+  .contact.two .big{grid-column:1;font-size:min(6vw,4.75rem)}
+  .contact.two .lead{grid-column:1}
+  .contact.two .draft{grid-column:2;grid-row:1 / span 3;max-width:none;margin-top:0}
+  .contact.two .cta{grid-column:2;grid-row:4}
+}
 @media (max-width:719px){.hero-cta .bb-clay{display:none}}
 @media (min-width:720px){
   .top{padding-top:16px}
@@ -406,7 +434,7 @@ button.bb[hidden]{display:none}
 }
 </style>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zlxqmkfcxn");</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://koniev.com.ua/main/#page", "url": "https://koniev.com.ua/main/", "name": "Консалтинг для власників бізнесу і CEO · Нікіта Конєв", "description": "Аудит бізнесу, консультації, едвайзер і стратегічні сесії для власників, CEO та комерційних директорів. Нікіта Конєв: екс-CEO Neoversity, 14 років в EdTech.", "inLanguage": "uk", "dateModified": "2026-12-18", "isPartOf": {"@id": "https://koniev.com.ua/#site"}, "about": {"@id": "https://koniev.com.ua/main/#consulting"}, "mainEntity": {"@id": "https://koniev.com.ua/#nikita"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://koniev.com.ua/main/og.jpg"}}, {"@type": "WebSite", "@id": "https://koniev.com.ua/#site", "url": "https://koniev.com.ua/", "name": "Нікіта Конєв", "inLanguage": "uk", "publisher": {"@id": "https://koniev.com.ua/#nikita"}}, {"@type": "Person", "@id": "https://koniev.com.ua/#nikita", "name": "Нікіта Конєв", "alternateName": "Nikita Koniev", "url": "https://koniev.com.ua/main/", "image": "https://koniev.com.ua/host.jpg", "jobTitle": "Бізнес-консультант, екс-CEO Neoversity", "description": "Екс-CEO Neoversity, 14 років в EdTech. Консультую власників, CEO і комерційних директорів: стратегія, економіка бізнесу, продажі. Веду закриту групу для керівників «Поза роллю».", "knowsAbout": ["Стратегія бізнесу", "Економіка бізнесу", "Продажі", "Комерційне управління", "EdTech"], "knowsLanguage": ["uk", "en"], "sameAs": ["https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/", "https://t.me/konevkonev"]}, {"@type": "Service", "@id": "https://koniev.com.ua/main/#consulting", "name": "Консалтинг для власників і CEO", "serviceType": "Бізнес-консалтинг", "url": "https://koniev.com.ua/main/#konsalting", "description": "Допомагаю власникам, CEO і комерційним директорам ухвалювати рішення про стратегію, економіку бізнесу та продажі.", "provider": {"@id": "https://koniev.com.ua/#nikita"}, "areaServed": {"@type": "Country", "name": "Україна"}, "audience": {"@type": "BusinessAudience", "audienceType": "Власники бізнесу, CEO, комерційні директори"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Формати роботи", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Аудит бізнесу", "description": "Звіряю фінансовий звіт, рекламні витрати й продажі в CRM, розмовляю з вами та керівниками напрямів. Показую, що гальмує зростання, і даю план на 90 днів.", "url": "https://koniev.com.ua/audyt-biznesu/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Консультації", "description": "Беремо одну задачу й доводимо її до рішення."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Едвайзер", "description": "Регулярно зустрічаюся з власником або CEO: разом дивимося на цифри й рішення."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Стратегічні сесії", "description": "Проводжу стратегічні сесії та ретроспективи для команд.", "url": "https://koniev.com.ua/stratehichna-sesiia/"}}]}}, {"@type": "FAQPage", "@id": "https://koniev.com.ua/main/#faq", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Кому я буду корисний?", "acceptedAnswer": {"@type": "Answer", "text": "Власникам, CEO й комерційним директорам. Найкраще знаю онлайн-освіту, але беруся й за інші галузі. Найбільше користі там, де є потік заявок, відділ продажів і дані про оплати."}}, {"@type": "Question", "name": "Що підготувати?", "acceptedAnswer": {"@type": "Answer", "text": "Для першої розмови досить описати ситуацію. Для аудиту знадобляться знеособлені дані з CRM, звіт про доходи й витрати, бюджет маркетингу та план продажів за той самий період."}}, {"@type": "Question", "name": "Скільки це коштує?", "acceptedAnswer": {"@type": "Answer", "text": "Вартість залежить від формату й обсягу роботи. Назву її після першої розмови, коли зрозумію задачу."}}, {"@type": "Question", "name": "А якщо потрібна лише одна зустріч?", "acceptedAnswer": {"@type": "Answer", "text": "Опишіть рішення, яке треба ухвалити. Домовимося про одну консультацію."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://koniev.com.ua/main/#page", "url": "https://koniev.com.ua/main/", "name": "Консалтинг для власників бізнесу і CEO · Нікіта Конєв", "description": "Аудит бізнесу, консультації, едвайзер і стратегічні сесії для власників, CEO та комерційних директорів. Нікіта Конєв: екс-CEO Neoversity, 14 років в EdTech.", "inLanguage": "uk", "dateModified": "2026-12-18", "isPartOf": {"@id": "https://koniev.com.ua/#site"}, "about": {"@id": "https://koniev.com.ua/main/#consulting"}, "mainEntity": {"@id": "https://koniev.com.ua/#nikita"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://koniev.com.ua/main/og.jpg"}}, {"@type": "WebSite", "@id": "https://koniev.com.ua/#site", "url": "https://koniev.com.ua/", "name": "Нікіта Конєв", "inLanguage": "uk", "publisher": {"@id": "https://koniev.com.ua/#nikita"}}, {"@type": "Person", "@id": "https://koniev.com.ua/#nikita", "name": "Нікіта Конєв", "alternateName": "Nikita Koniev", "url": "https://koniev.com.ua/main/", "image": "https://koniev.com.ua/host.jpg", "jobTitle": "Бізнес-консультант, екс-CEO Neoversity", "description": "Екс-CEO Neoversity, 14 років в EdTech. Консультую власників, CEO і комерційних директорів: стратегія, економіка бізнесу, продажі. Веду закриту групу для керівників «Поза роллю».", "knowsAbout": ["Стратегія бізнесу", "Економіка бізнесу", "Продажі", "Комерційне управління", "EdTech"], "knowsLanguage": ["uk", "en"], "sameAs": ["https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/", "https://t.me/konevkonev"], "alumniOf": [{"@type": "Organization", "name": "Neoversity"}, {"@type": "Organization", "name": "Like Центр"}, {"@type": "Organization", "name": "Skyeng"}]}, {"@type": "Service", "@id": "https://koniev.com.ua/main/#consulting", "name": "Консалтинг для власників і CEO", "serviceType": "Бізнес-консалтинг", "url": "https://koniev.com.ua/main/#konsalting", "description": "Допомагаю власникам, CEO і комерційним директорам ухвалювати рішення про стратегію, економіку бізнесу та продажі.", "provider": {"@id": "https://koniev.com.ua/#nikita"}, "areaServed": {"@type": "Country", "name": "Україна"}, "audience": {"@type": "BusinessAudience", "audienceType": "Власники бізнесу, CEO, комерційні директори"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Формати роботи", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Аудит бізнесу", "description": "Звіряю фінансовий звіт, рекламні витрати й продажі в CRM, розмовляю з вами та керівниками напрямів. Показую, що гальмує зростання, і даю план на 90 днів.", "url": "https://koniev.com.ua/audyt-biznesu/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Консультації", "description": "Беремо одну задачу й доводимо її до рішення."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Едвайзер", "description": "Регулярно зустрічаюся з власником або CEO: разом дивимося на цифри й рішення."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Стратегічні сесії", "description": "Проводжу стратегічні сесії та ретроспективи для команд.", "url": "https://koniev.com.ua/stratehichna-sesiia/"}}]}}, {"@type": "FAQPage", "@id": "https://koniev.com.ua/main/#faq", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Кому я буду корисний?", "acceptedAnswer": {"@type": "Answer", "text": "Власникам, CEO й комерційним директорам. Найкраще знаю онлайн-освіту, але беруся й за інші галузі. Найбільше користі там, де є потік заявок, відділ продажів і дані про оплати."}}, {"@type": "Question", "name": "Що підготувати?", "acceptedAnswer": {"@type": "Answer", "text": "Для першої розмови досить описати ситуацію. Для аудиту знадобляться знеособлені дані з CRM, звіт про доходи й витрати, бюджет маркетингу та план продажів за той самий період."}}, {"@type": "Question", "name": "Скільки це коштує?", "acceptedAnswer": {"@type": "Answer", "text": "Вартість залежить від формату й обсягу роботи. Назву її після першої розмови, коли зрозумію задачу."}}, {"@type": "Question", "name": "А якщо потрібна лише одна зустріч?", "acceptedAnswer": {"@type": "Answer", "text": "Опишіть рішення, яке треба ухвалити. Домовимося про одну консультацію."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#zmist">Перейти до змісту</a>
@@ -525,23 +553,27 @@ button.bb[hidden]{display:none}
       <div>
         <h3 class="sub">З чим варто писати</h3>
         <div class="thread" data-thread>
+<div class="th-you">
         <p class="msg msg-you" style="--i:0">Продажі не ростуть або кожен новий клієнт обходиться дорожче за попереднього.</p>
         <p class="msg msg-you" style="--i:1">Комерційний блок треба зібрати чи перебудувати.</p>
         <p class="msg msg-you" style="--i:2">Потрібна стратегія на рік, яку команда справді виконає.</p>
         <p class="msg msg-you" style="--i:3">Цифр багато, але не видно, де бізнес заробляє, а де втрачає.</p>
+</div>
+<div class="th-nk">
         <p class="msg msg-nk" style="--i:4"><b>Нікіта Конєв</b>Напишіть мені в Telegram або LinkedIn і коротко опишіть задачу. Домовимося про розмову.</p>
         <p class="msg msg-nk" style="--i:5">Після неї я скажу, чи можу допомогти та в якому форматі. Вартість залежить від формату й обсягу роботи, тому називаю її після розмови.</p>
           <a class="composer" href="https://t.me/konevkonev" rel="noopener" data-ev="cons_telegram" style="--i:6">Написати в Telegram<i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></i></a>
           <a class="bb bb-line also" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="cons_linkedin" style="--i:7"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>Написати в LinkedIn</a>
+</div>
         </div>
       </div>
       <div id="formaty">
         <h3 class="sub">Формат залежить від вашої задачі</h3>
         <ul class="jobs">
-          <li class="job"><p class="job-q">Не розумію, чому бізнес не росте</p><p class="job-f j-sun">Аудит бізнесу</p><p class="job-d">Звіряю фінансовий звіт, рекламні витрати й продажі в CRM, розмовляю з вами та керівниками напрямів. Показую, що гальмує зростання, і даю план на 90 днів.</p><a class="job-more" href="/audyt-biznesu/" data-ev="job_audit">Як проходить аудит</a><a class="job-more" href="/audyt-viddilu-prodazhiv/" data-ev="job_sales_audit">Аудит відділу продажів</a></li>
-          <li class="job"><p class="job-q">Треба ухвалити складне рішення</p><p class="job-f j-paper">Консультації</p><p class="job-d">Беремо одну задачу й доводимо її до рішення.</p></li>
-          <li class="job"><p class="job-q">Хочу звіряти рішення з кимось досвідченим</p><p class="job-f j-clay">Едвайзер</p><p class="job-d">Регулярно зустрічаюся з власником або CEO: разом дивимося на цифри й рішення.</p></li>
-          <li class="job"><p class="job-q">Треба, щоб команда домовилася про план</p><p class="job-f j-sun">Стратегічні сесії</p><p class="job-d">Проводжу стратегічні сесії та ретроспективи для команд.</p><a class="job-more" href="/stratehichna-sesiia/" data-ev="job_session">Як проходить сесія</a></li>
+          <li class="job"><div class="job-a"><p class="job-q">Не розумію, чому бізнес не росте</p><p class="job-f j-sun">Аудит бізнесу</p></div><div class="job-b"><p class="job-d">Звіряю фінансовий звіт, рекламні витрати й продажі в CRM, розмовляю з вами та керівниками напрямів. Показую, що гальмує зростання, і даю план на 90 днів.</p><a class="job-more" href="/audyt-biznesu/" data-ev="job_audit">Як проходить аудит</a><a class="job-more" href="/audyt-viddilu-prodazhiv/" data-ev="job_sales_audit">Аудит відділу продажів</a></div></li>
+          <li class="job"><div class="job-a"><p class="job-q">Треба ухвалити складне рішення</p><p class="job-f j-paper">Консультації</p></div><div class="job-b"><p class="job-d">Беремо одну задачу й доводимо її до рішення.</p></div></li>
+          <li class="job"><div class="job-a"><p class="job-q">Хочу звіряти рішення з кимось досвідченим</p><p class="job-f j-clay">Едвайзер</p></div><div class="job-b"><p class="job-d">Регулярно зустрічаюся з власником або CEO: разом дивимося на цифри й рішення.</p></div></li>
+          <li class="job"><div class="job-a"><p class="job-q">Треба, щоб команда домовилася про план</p><p class="job-f j-sun">Стратегічні сесії</p></div><div class="job-b"><p class="job-d">Проводжу стратегічні сесії та ретроспективи для команд.</p><a class="job-more" href="/stratehichna-sesiia/" data-ev="job_session">Як проходить сесія</a></div></li>
         </ul>
       </div>
     </div>
@@ -555,7 +587,7 @@ button.bb[hidden]{display:none}
     <div class="cases">
       <article class="case"><p class="case-k">Neoversity · комерційний директор, згодом CEO</p><h3>Перебудував продажі онлайн-університету</h3><p>Змінив склад команди й перебудував продаж від першого контакту до вступу. <b>За рік виручка зросла в чотири рази.</b></p></article>
       <article class="case"><p class="case-k">EdTech-компанія з виручкою $85 млн на рік · комерційний директор</p><h3>Звів маркетинг і продажі в одне дерево метрик</h3><p>До дерева метрик прив’язав бюджети й бонуси обох команд. <b>За рік вартість залучення клієнта знизилася більш ніж на 40%,</b> а частка апсейлів і преміум-продуктів зросла вдвічі.</p></article>
-      <article class="case"><p class="case-k">EdTech-компанія · керівник першої лінії продажів</p><h3>Виростив відділ продажів із нуля до 500 людей</h3><p>За шість років перша лінія продажів <b>виросла приблизно до 500 людей</b> і стабільно виконувала план. Стандарти найму й навчання згодом перейняли інші відділи продажів компанії.</p></article>
+      <article class="case"><p class="case-k">EdTech-компанія · директор з продажів</p><h3>Керував продажами з&nbsp;командою 1&nbsp;500 людей</h3><p><b>Три роки поспіль подвоював виручку.</b> За цей час оптимізував витрати й&nbsp;утричі скоротив плинність людей.</p></article>
     </div>
   </div>
 </section>
@@ -611,18 +643,19 @@ button.bb[hidden]{display:none}
             <h3>15 запитань із роботи керівника і словник до них</h3>
             <p>Квіз на 6 хвилин: гроші, продажі, люди, стратегія, операції. Це не оцінка вас як керівника. Квіз показує, які поняття варто прояснити, а словник із понад 230 статей пояснює їх на прикладах.</p>
             <div class="btns">
-              <a class="btn btn-red" href="/business/" data-ev="win_quiz">Пройти квіз<i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></i></a>
+              <a class="btn btn-clay" href="/business/" data-ev="win_quiz">Пройти квіз<i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></i></a>
               <a class="btn btn-paper" href="/business/dictionary/" data-ev="win_dict">Відкрити словник</a>
             </div>
           </div>
           <div class="quiz" data-quiz>
             <p class="quiz-k">Одне запитання з квізу</p>
-            <p class="quiz-q" id="qq">Постійні витрати 600 тис. грн на місяць. З кожного замовлення після змінних витрат лишається 300 грн. Скільки замовлень на місяць потрібно, щоб вийти в нуль?</p>
-            <div class="quiz-opts" role="group" aria-labelledby="qq"><button type="button" data-a="0">1 800</button><button type="button" data-a="1">2 000</button><button type="button" data-a="0">3 000</button><button type="button" data-a="0">6 000</button></div>
+            <p class="quiz-q" id="qq">Підтримці поставили KPI: закривати звернення за 10 хвилин. Показник виконано, а повторних звернень стало на третину більше. Що сталося?</p>
+            <div class="quiz-opts" role="group" aria-labelledby="qq"><button type="button" data-a="0">Клієнти стали вимогливішими й частіше перепитують</button><button type="button" data-a="1">Показник став ціллю: звернення закривають, не розв'язавши</button><button type="button" data-a="0">Підтримці бракує людей, тому якість просідає</button><button type="button" data-a="0">Норма надто м'яка: 10 хвилин треба зменшити до 7</button></div>
             <a class="quiz-nojs" href="/business/">Відповісти у квізі</a>
             <div class="quiz-out" role="status" aria-live="polite" hidden>
               <b></b>
-              <span>600 000 поділити на 300 дорівнює 2 000. Кожне замовлення понад це число дає 300 грн прибутку, кожне недопродане стільки ж збитку.</span><br>
+              <span>Це закон Ґудгарта: щойно міра стає ціллю, вона перестає щось міряти. Звернення закривають, не розв'язавши. Швидкість ставлять у пару з якістю, наприклад із часткою питань, розв'язаних з першого разу.</span><br>
+              <span class="quiz-terms">У словнику: <a href="/business/zakon-gudharta/" data-ev="quiz_teaser_term">Закон Ґудгарта</a> <a href="/business/kpi/" data-ev="quiz_teaser_term">KPI</a></span><br>
               <a href="/business/" data-ev="quiz_teaser_more">Пройти весь квіз</a>
             </div>
           </div>
@@ -661,14 +694,21 @@ button.bb[hidden]{display:none}
         <a class="bb bb-line" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="about_linkedin"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>Уся кар’єра в LinkedIn</a>
       </div>
     </div>
-    <div class="glow">
+    <div class="about-side">
+      <ol class="career" aria-label="Де я працював">
+        <li><b class="car-c">Neoversity</b><span class="car-y">2024–2026</span><span class="car-r">Комерційний директор, згодом CEO</span></li>
+        <li><b class="car-c">Like Центр</b><span class="car-y">2022–2024</span><span class="car-r">Комерційний директор</span></li>
+        <li><b class="car-c">Skyeng</b><span class="car-y">2014–2022</span><span class="car-r">Від керівника першої лінії продажів до директора з&nbsp;продажів B2C</span></li>
+      </ol>
+      <div class="glow">
       <p class="glow-w" data-t="Сяйво">Сяйво</p>
       <p class="glow-t">Так назвали українську національну мовну модель. Назву запропонував я, а в «Дії» за неї віддали 22,6 тисячі голосів.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec contact" id="kontakt" aria-labelledby="h-contact">
+<section class="sec contact two" id="kontakt" aria-labelledby="h-contact">
   <div class="wrap">
     <h2 class="big" id="h-contact"><span class="l">Що ви зараз</span> <span class="l"><span class="chip chip-clay">вирішуєте?</span></span></h2>
     <p class="lead">Напишіть у&nbsp;Telegram або LinkedIn: хто ви і&nbsp;яке рішення зараз перед вами. Відповідаю сам. Після першої розмови скажу, чи можу допомогти, у&nbsp;якому форматі та скільки це коштуватиме.</p>
@@ -737,7 +777,7 @@ button.bb[hidden]{display:none}
     var ok=b.getAttribute('data-a')==='1',btns=q.querySelectorAll('button[data-a]'),out=q.querySelector('.quiz-out');
     for(var i=0;i<btns.length;i++){btns[i].disabled=true;if(btns[i].getAttribute('data-a')==='1')btns[i].classList.add('is-ok')}
     if(!ok)b.classList.add('is-no');
-    out.querySelector('b').textContent=ok?'Так, 2 000.':'Правильна відповідь: 2 000.';
+    out.querySelector('b').textContent=ok?'Так.':'Правильна відповідь позначена зеленим.';
     out.hidden=false;
     ev(ok?'quiz_teaser_right':'quiz_teaser_wrong');
   });

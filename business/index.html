@@ -19,9 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zlxqmkfcxn");</script>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="preload" href="/main/fixel.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#17231E">
 <style>
 :root{color-scheme:light;--paper:#f4efe6;--card:#fffdf8;--ink:#1d2621;--ink2:#5b635c;--line:#dcd4c4;--acc:#b83a22;--green:#1f5c4a;--okbg:#e2f0e8;--nobg:#f8e4de;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--body:"Onest","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -103,6 +102,23 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
 @media (max-width:560px){.btn{flex:1 1 100%}main{padding:28px 0 52px}.q{font-size:20px}.st,dl>div{grid-template-columns:1fr}.zones small{display:none}.res .r{flex-wrap:wrap}.res .s{flex:1 0 100%}dd{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /*seo*/.js .nojs{display:none}main{min-height:100vh}/*/seo*/
+/*theme*/
+@font-face{font-family:'Fixel';src:url(/main/fixel.woff2) format('woff2');font-weight:100 900;font-stretch:87.5% 100%;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--paper:#17231E;--card:#22332B;--ink:#FBFAF6;--ink2:#B9C5BE;--line:#3B4E45;--acc:#E38D63;--green:#FFE14D;--okbg:#1F5C4A;--nobg:#5C2B1F;--serif:"Fixel","Segoe UI",system-ui,sans-serif;--body:"Fixel","Segoe UI",system-ui,sans-serif}
+body{line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header.top{background:rgba(23,35,30,.94)}
+h1,h2,h3,.q,.brand,.th,.tq legend{font-stretch:87.5%;letter-spacing:-.018em}
+h1,.brand{font-weight:740}
+.card{border:0;border-radius:24px}
+.opt,.topt span,.tin,.tbars li,.tcode{border-radius:16px}
+.opt.ok,.tbars li.ok,.topt input:checked+span{border-color:#7BD3A8}
+.topt input:checked+span{box-shadow:inset 0 0 0 1px #7BD3A8}
+.btn{color:#0D1626;font-weight:700}
+.btn.ghost{color:var(--ink);border-color:rgba(251,250,246,.4)}
+.btn.acc{background:#CF6F43;border-color:#CF6F43;color:#17231E}
+footer b{color:var(--ink)}
+::selection{background:#FFE14D;color:#0D1626}
+/*/theme*/
 </style>
 <!--seo--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://koniev.com.ua/business/","url":"https://koniev.com.ua/business/","name":"Мова бізнесу: квіз і словник для керівників","description":"Квіз для керівників на 6 хвилин і словник бізнес-термінів: 234 статті про метрики, поняття й посади з прикладами на цифрах і типовими помилками.","inLanguage":"uk","isPartOf":{"@id":"https://koniev.com.ua/business/#site"},"author":{"@id":"https://koniev.com.ua/#nikita"},"hasPart":{"@id":"https://koniev.com.ua/business/dictionary/#set"}},{"@type":"WebSite","@id":"https://koniev.com.ua/business/#site","name":"Мова бізнесу","url":"https://koniev.com.ua/business/","inLanguage":"uk"},{"@type":"DefinedTermSet","@id":"https://koniev.com.ua/business/dictionary/#set","name":"Мова бізнесу: словник для керівників","url":"https://koniev.com.ua/business/dictionary/","inLanguage":"uk"},{"@type":"Person","@id":"https://koniev.com.ua/#nikita","name":"Нікіта Конєв","url":"https://koniev.com.ua/main/","sameAs":["https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/"]}]}</script><!--/seo-->
 </head>
@@ -113,7 +129,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:14px;color
   <button class="tab" id="tabDict" type="button">Словник</button>
 </div></header>
 <main><div class="wrap" id="app"><!--static--><div class="nojs"><h1>15 запитань із роботи керівника <em>і словник до них</em></h1><p class="lead">Короткі запитання про поняття й метрики впереміш із ситуаціями: гроші, продажі, люди, цілі, операції. Після кожної відповіді пояснення, наприкінці результат за зонами і статті словника під ваші прогалини.</p><div class="note">Це не оцінка вас як керівника. Можна не знати слова «юніт-економіка» і добре керувати людьми й грошима. Квіз показує, які поняття варто прояснити, а словник пояснює їх на прикладах.</div><p><a href="/business/dictionary/">Словник: 234 статті</a></p><ul class="zones"><li><span class="num">1</span><a href="/business/dictionary/#z-m"><b>Гроші й економіка</b></a></li><li><span class="num">2</span><a href="/business/dictionary/#z-s"><b>Продажі й маркетинг</b></a></li><li><span class="num">3</span><a href="/business/dictionary/#z-p"><b>Люди й структура</b></a></li><li><span class="num">4</span><a href="/business/dictionary/#z-g"><b>Стратегія й управління</b></a></li><li><span class="num">5</span><a href="/business/dictionary/#z-o"><b>Продукт і операції</b></a></li></ul></div><!--/static--></div></main>
-<footer><div class="wrap">Зібрав Нікіта Конєв: <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a> · <a href="https://koniev.com.ua/?utm_source=kviz&utm_medium=footer" target="_blank" rel="noopener" data-ev="club_click_footer">закрита група для керівників «Поза роллю»</a> · <a href="https://koniev.com.ua/rynok/" target="_blank" rel="noopener">ринок керівних вакансій</a> · <a href="/business/dictionary/">усі статті словника</a> · <a href="/business/komanda/">командний квіз</a> · <a href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" target="_blank" rel="noopener">LinkedIn</a>. Приклади на цифрах умовні. Кейси й орієнтири мають джерела. Сторінка збирає знеособлену статистику відвідувань через Microsoft Clarity.</div></footer>
+<footer><div class="wrap"><b>Нікіта Конєв:</b> <a href="/audyt-biznesu/" data-ev="audit_click_footer">аудит бізнесу</a> і <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a>.<br>Ще від автора: <a href="https://koniev.com.ua/?utm_source=kviz&utm_medium=footer" target="_blank" rel="noopener" data-ev="club_click_footer">закрита група для керівників «Поза роллю»</a> · <a href="https://koniev.com.ua/rynok/" target="_blank" rel="noopener">ринок керівних вакансій</a> · <a href="/business/dictionary/">усі статті словника</a> · <a href="/business/komanda/">командний квіз</a> · <a href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" target="_blank" rel="noopener">LinkedIn</a>. Приклади на цифрах умовні. Кейси й орієнтири мають джерела. Сторінка збирає знеособлену статистику відвідувань через Microsoft Clarity.</div></footer>
 <script>
 const ZONES={m:"Гроші й економіка",s:"Продажі й маркетинг",p:"Люди й структура",g:"Стратегія й управління",o:"Продукт і операції"};
 const ZHINT={m:"прибуток, гроші, беззбитковість",s:"воронка, залучення, відтік",p:"команди, плинність, відповідальність",g:"цілі, показники, рішення",o:"вузькі місця, тести, сервіс"};
