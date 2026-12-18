@@ -705,947 +705,951 @@
  },
  "pages": {
   "/business/dictionary/": {
-   "hash": "31018fd33f12",
+   "hash": "bcb84d2046bd",
    "lastmod": "2026-12-18"
   },
   "/business/prybutok-i-rukh-hroshei/": {
-   "hash": "dc7dfd0fc750",
+   "hash": "7bbc9507360c",
    "lastmod": "2026-12-18"
   },
   "/business/sobivartist/": {
-   "hash": "59c40b822acb",
+   "hash": "3688486ef3ca",
    "lastmod": "2026-12-18"
   },
   "/business/valova-marzha/": {
-   "hash": "28224d2b3a03",
+   "hash": "477606334610",
    "lastmod": "2026-12-18"
   },
   "/business/operatsiina-marzha/": {
-   "hash": "1fae08f33ef2",
+   "hash": "3e78cca33108",
    "lastmod": "2026-12-18"
   },
   "/business/ebitda/": {
-   "hash": "d127269e96a8",
+   "hash": "678824be7add",
    "lastmod": "2026-12-18"
   },
   "/business/amortyzatsiia/": {
-   "hash": "4ae4414963c2",
+   "hash": "be3c0a177c4e",
    "lastmod": "2026-12-18"
   },
   "/business/chystyi-prybutok/": {
-   "hash": "8e26198d2864",
+   "hash": "098b94e28059",
    "lastmod": "2026-12-18"
   },
   "/business/balans/": {
-   "hash": "e192c7d4b073",
+   "hash": "dba995503079",
    "lastmod": "2026-12-18"
   },
   "/business/metod-narakhuvannia/": {
-   "hash": "75fa3cfa365d",
+   "hash": "cabc66c54ecb",
    "lastmod": "2026-12-18"
   },
   "/business/yunit-ekonomika/": {
-   "hash": "64da166b9923",
+   "hash": "365b1a8fd02c",
    "lastmod": "2026-12-18"
   },
   "/business/marzhynalnyi-prybutok/": {
-   "hash": "3697e4dcbf32",
+   "hash": "d9980d97985a",
    "lastmod": "2026-12-18"
   },
   "/business/postiini-y-zminni-vytraty/": {
-   "hash": "764ef75e04af",
+   "hash": "eb016367db3d",
    "lastmod": "2026-12-18"
   },
   "/business/tochka-bezzbytkovosti/": {
-   "hash": "997cd0463243",
+   "hash": "df009e5ac301",
    "lastmod": "2026-12-18"
   },
   "/business/kasovyi-rozryv/": {
-   "hash": "edeb4bd01fa4",
+   "hash": "33628d842aa5",
    "lastmod": "2026-12-18"
   },
   "/business/oborotnyi-kapital/": {
-   "hash": "3e46d04464fc",
+   "hash": "4f2256a3b051",
    "lastmod": "2026-12-18"
   },
   "/business/finansovyi-tsykl/": {
-   "hash": "7a0cc506bfa7",
+   "hash": "a7da5b5ba262",
    "lastmod": "2026-12-18"
   },
   "/business/debitorska-zaborhovanist/": {
-   "hash": "9d4bf62601d9",
+   "hash": "a05df420f729",
    "lastmod": "2026-12-18"
   },
   "/business/oborotnist-zapasiv/": {
-   "hash": "4932337dde11",
+   "hash": "eb7586ae508f",
    "lastmod": "2026-12-18"
   },
   "/business/rezervnyi-fond/": {
-   "hash": "283dc450df81",
+   "hash": "8f1181410705",
    "lastmod": "2026-12-18"
   },
   "/business/platizhnyi-kalendar/": {
-   "hash": "86b1b2213ee5",
+   "hash": "5e971e6eae58",
    "lastmod": "2026-12-18"
   },
   "/business/kredytorska-zaborhovanist/": {
-   "hash": "97d583f94bbb",
+   "hash": "c3292345eb10",
    "lastmod": "2026-12-18"
   },
   "/business/shvydka-likvidnist/": {
-   "hash": "162bbfff01d6",
+   "hash": "615ca464cef8",
    "lastmod": "2026-12-18"
   },
   "/business/viddacha-na-zapasy/": {
-   "hash": "c67bc986cc1c",
+   "hash": "cf6e55f99366",
    "lastmod": "2026-12-18"
   },
   "/business/roi-i-romi/": {
-   "hash": "b8eef75d422b",
+   "hash": "8c809de906d0",
    "lastmod": "2026-12-18"
   },
   "/business/strok-okupnosti/": {
-   "hash": "503eecc246a0",
+   "hash": "8648281f5507",
    "lastmod": "2026-12-18"
   },
   "/business/dyskontuvannia-i-npv/": {
-   "hash": "acd7734dbce5",
+   "hash": "2836d57fcaf3",
    "lastmod": "2026-12-18"
   },
   "/business/burn-rate-i-runway/": {
-   "hash": "6f9ba5d349ae",
+   "hash": "181f843054b1",
    "lastmod": "2026-12-18"
   },
   "/business/capex-i-opex/": {
-   "hash": "d3df3857c947",
+   "hash": "0925a2a32cb2",
    "lastmod": "2026-12-18"
   },
   "/business/pravylo-40/": {
-   "hash": "80501403d4b4",
+   "hash": "cd71d18a087c",
    "lastmod": "2026-12-18"
   },
   "/business/multyplikator/": {
-   "hash": "0b7fac6f75f8",
+   "hash": "f6a9428fdb00",
    "lastmod": "2026-12-18"
   },
   "/business/normalizovanyi-prybutok/": {
-   "hash": "4364532b031b",
+   "hash": "63f2d4bb3c74",
    "lastmod": "2026-12-18"
   },
   "/business/vartist-kapitalu/": {
-   "hash": "00e6769ebfd6",
+   "hash": "874a370ab4a1",
    "lastmod": "2026-12-18"
   },
   "/business/biudzhet-i-plan-fakt/": {
-   "hash": "3317c11bc62c",
+   "hash": "9376f9a2eb3b",
    "lastmod": "2026-12-18"
   },
   "/business/finansova-model/": {
-   "hash": "16d882a9a0c3",
+   "hash": "c1a49e0b5d7b",
    "lastmod": "2026-12-18"
   },
   "/business/cac/": {
-   "hash": "f192e39216f9",
+   "hash": "008d7ead1aa2",
    "lastmod": "2026-12-18"
   },
   "/business/cpl/": {
-   "hash": "c3763364b006",
+   "hash": "596642ac6543",
    "lastmod": "2026-12-18"
   },
   "/business/portret-idealnoho-kliienta/": {
-   "hash": "0b4c9a528b2a",
+   "hash": "4f7ad8171773",
    "lastmod": "2026-12-18"
   },
   "/business/kvalifikatsiia-lida/": {
-   "hash": "a2844c6fba00",
+   "hash": "88c9ee35d273",
    "lastmod": "2026-12-18"
   },
   "/business/cpm-ctr-cpc/": {
-   "hash": "338aa5788b74",
+   "hash": "f5b933452e2f",
    "lastmod": "2026-12-18"
   },
   "/business/cpa/": {
-   "hash": "e6ff0bf9113c",
+   "hash": "65fe2977ddfb",
    "lastmod": "2026-12-18"
   },
   "/business/marketynh-kliuchovykh-kliientiv/": {
-   "hash": "12da17c1cb11",
+   "hash": "01b51fe4fd6f",
    "lastmod": "2026-12-18"
   },
   "/business/voronka-prodazhiv/": {
-   "hash": "642ca8dd9aa5",
+   "hash": "d1096c6b1078",
    "lastmod": "2026-12-18"
   },
   "/business/konversiia/": {
-   "hash": "6faac6825ce0",
+   "hash": "02e3dcb011b5",
    "lastmod": "2026-12-18"
   },
   "/business/chastka-vyhranykh-uhod/": {
-   "hash": "5bba42593559",
+   "hash": "986a383aeb13",
    "lastmod": "2026-12-18"
   },
   "/business/pokryttia-planu-uhodamy-v-roboti/": {
-   "hash": "32edb3d7c326",
+   "hash": "f2fbc545ebc5",
    "lastmod": "2026-12-18"
   },
   "/business/tsykl-uhody/": {
-   "hash": "8486bc9ecf12",
+   "hash": "015e35591a23",
    "lastmod": "2026-12-18"
   },
   "/business/plan-prodazhiv-i-kvota/": {
-   "hash": "a1dd97bf8900",
+   "hash": "00e9e59e1489",
    "lastmod": "2026-12-18"
   },
   "/business/zvazhena-voronka/": {
-   "hash": "01274a44f7ef",
+   "hash": "e035cecb0f1d",
    "lastmod": "2026-12-18"
   },
   "/business/shvydkist-vidpovidi-na-lid/": {
-   "hash": "acf45983d95f",
+   "hash": "3504627e9605",
    "lastmod": "2026-12-18"
   },
   "/business/tochnist-prohnozu-prodazhiv/": {
-   "hash": "b22fb2f016a6",
+   "hash": "1fa74fe27751",
    "lastmod": "2026-12-18"
   },
   "/business/knyha-prodazhiv/": {
-   "hash": "5c147f4a3829",
+   "hash": "f47deeea8d07",
    "lastmod": "2026-12-18"
   },
   "/business/naskrizna-analityka/": {
-   "hash": "2e7729b194e3",
+   "hash": "d55ae7b675ea",
    "lastmod": "2026-12-18"
   },
   "/business/atrybutsiia/": {
-   "hash": "765bc5f8b89a",
+   "hash": "f56859d4fa9e",
    "lastmod": "2026-12-18"
   },
   "/business/shliakh-kliienta/": {
-   "hash": "bb6b86879e6b",
+   "hash": "eeacfe093b7a",
    "lastmod": "2026-12-18"
   },
   "/business/tsilovyi-lid/": {
-   "hash": "7772432d54ef",
+   "hash": "762e7a3c9f1d",
    "lastmod": "2026-12-18"
   },
   "/business/cpo-vartist-zamovlennia/": {
-   "hash": "b0de3a1c5dad",
+   "hash": "60fcf88d7b38",
    "lastmod": "2026-12-18"
   },
   "/business/yedyne-dzherelo-danykh/": {
-   "hash": "833a614115b2",
+   "hash": "2024f62b95ac",
    "lastmod": "2026-12-18"
   },
   "/business/platforma-kliientskykh-danykh/": {
-   "hash": "dc263e7472f8",
+   "hash": "fc0669759e60",
    "lastmod": "2026-12-18"
   },
   "/business/vidtik/": {
-   "hash": "3f4ef206cee0",
+   "hash": "2b50de09122d",
    "lastmod": "2026-12-18"
   },
   "/business/utrymannia-y-kohorty/": {
-   "hash": "6f81d3fe20da",
+   "hash": "848a234d3ada",
    "lastmod": "2026-12-18"
   },
   "/business/ltv/": {
-   "hash": "e7bc21742a6a",
+   "hash": "491a2c3d1db2",
    "lastmod": "2026-12-18"
   },
   "/business/ltv-cac-i-strok-okupnosti/": {
-   "hash": "8795bc6fd0fb",
+   "hash": "3e57baad882d",
    "lastmod": "2026-12-18"
   },
   "/business/arpu/": {
-   "hash": "fa4e19710a7f",
+   "hash": "03a6a8f36677",
    "lastmod": "2026-12-18"
   },
   "/business/mrr-i-arr/": {
-   "hash": "794198667541",
+   "hash": "e81bc6021552",
    "lastmod": "2026-12-18"
   },
   "/business/utrymannia-vyruchky/": {
-   "hash": "47a107f61662",
+   "hash": "57cba9ef7f07",
    "lastmod": "2026-12-18"
   },
   "/business/rfm-sehmentatsiia/": {
-   "hash": "7a96cd141c7a",
+   "hash": "bd075d363c7b",
    "lastmod": "2026-12-18"
   },
   "/business/otsinka-zdorovia-kliienta/": {
-   "hash": "9b4086c1b7ce",
+   "hash": "6b818430e5be",
    "lastmod": "2026-12-18"
   },
   "/business/vidiemnyi-vidtik/": {
-   "hash": "f6ecb85cbdf2",
+   "hash": "ad6aaa4da4c9",
    "lastmod": "2026-12-18"
   },
   "/business/arppu/": {
-   "hash": "1b1899f3b280",
+   "hash": "92e53f9e8ccf",
    "lastmod": "2026-12-18"
   },
   "/business/chastota-pokupok/": {
-   "hash": "a128b9c6796b",
+   "hash": "c7ed6618550f",
    "lastmod": "2026-12-18"
   },
   "/business/customer-success/": {
-   "hash": "41fe23f60d39",
+   "hash": "3103f46f9606",
    "lastmod": "2026-12-18"
   },
   "/business/serednii-chek/": {
-   "hash": "a03b07221804",
+   "hash": "29bbfb22af60",
    "lastmod": "2026-12-18"
   },
   "/business/doprodazh-i-kros-prodazh/": {
-   "hash": "e68e8a127837",
+   "hash": "c0b2d4f8200f",
    "lastmod": "2026-12-18"
   },
   "/business/tsinoutvorennia/": {
-   "hash": "7dee83f00289",
+   "hash": "183a7686eaee",
    "lastmod": "2026-12-18"
   },
   "/business/elastychnist-popytu/": {
-   "hash": "6a7c4823fe5e",
+   "hash": "61684e600c4f",
    "lastmod": "2026-12-18"
   },
   "/business/znyzhka-i-marzha/": {
-   "hash": "a8ef9ce19ea3",
+   "hash": "eea91485f309",
    "lastmod": "2026-12-18"
   },
   "/business/natsinka-i-marzha/": {
-   "hash": "08d0265fc807",
+   "hash": "74e1d001645b",
    "lastmod": "2026-12-18"
   },
   "/business/bazovyi-i-dodatkovyi-obsiah/": {
-   "hash": "de4da97533ac",
+   "hash": "1fbb88bf2bce",
    "lastmod": "2026-12-18"
   },
   "/business/kanibalizatsiia/": {
-   "hash": "406007845bce",
+   "hash": "eb901a6aa6e5",
    "lastmod": "2026-12-18"
   },
   "/business/pozytsionuvannia/": {
-   "hash": "a21e563da755",
+   "hash": "bd72dc149d05",
    "lastmod": "2026-12-18"
   },
   "/business/chastka-rynku/": {
-   "hash": "4e495ebf6d40",
+   "hash": "3f0218b3f295",
    "lastmod": "2026-12-18"
   },
   "/business/sezonnist/": {
-   "hash": "e99636d099e3",
+   "hash": "6743b97bb179",
    "lastmod": "2026-12-18"
   },
   "/business/chastka-poshuku/": {
-   "hash": "fd3b34a00ee6",
+   "hash": "fc6049ef42e0",
    "lastmod": "2026-12-18"
   },
   "/business/grp/": {
-   "hash": "8516f366bea3",
+   "hash": "cdaa8645f8a1",
    "lastmod": "2026-12-18"
   },
   "/business/c-level/": {
-   "hash": "10498517ea59",
+   "hash": "95f56c8ea97b",
    "lastmod": "2026-12-18"
   },
   "/business/ceo/": {
-   "hash": "25eb398f8c0f",
+   "hash": "0fed79bd02f7",
    "lastmod": "2026-12-18"
   },
   "/business/coo/": {
-   "hash": "6fd5d9fc860f",
+   "hash": "ab4887c55844",
    "lastmod": "2026-12-18"
   },
   "/business/cfo/": {
-   "hash": "e8b03693575a",
+   "hash": "462db17542c6",
    "lastmod": "2026-12-18"
   },
   "/business/cmo/": {
-   "hash": "c2943a3620a0",
+   "hash": "90d721e78e36",
    "lastmod": "2026-12-18"
   },
   "/business/cco/": {
-   "hash": "db423995dc8a",
+   "hash": "2928d6aa6974",
    "lastmod": "2026-12-18"
   },
   "/business/cro/": {
-   "hash": "41d8435a58a6",
+   "hash": "72b0647cf964",
    "lastmod": "2026-12-18"
   },
   "/business/cto/": {
-   "hash": "2ed70ae1c57a",
+   "hash": "171dccba230b",
    "lastmod": "2026-12-18"
   },
   "/business/cio/": {
-   "hash": "61a727425da4",
+   "hash": "b5b3eb2de44c",
    "lastmod": "2026-12-18"
   },
   "/business/cpo/": {
-   "hash": "4909a04836c9",
+   "hash": "9765c74a758c",
    "lastmod": "2026-12-18"
   },
   "/business/chro/": {
-   "hash": "28338e4b7685",
+   "hash": "5b103a0bdf58",
    "lastmod": "2026-12-18"
   },
   "/business/cdo/": {
-   "hash": "18d375086195",
+   "hash": "8a93deb79c3e",
    "lastmod": "2026-12-18"
   },
   "/business/ciso/": {
-   "hash": "d93b6cc01e9c",
+   "hash": "50805757e6d8",
    "lastmod": "2026-12-18"
   },
   "/business/cso/": {
-   "hash": "5b4bd41a8270",
+   "hash": "0850cac8e2ca",
    "lastmod": "2026-12-18"
   },
   "/business/clo/": {
-   "hash": "f4d3e590b53f",
+   "hash": "e02b9cba6576",
    "lastmod": "2026-12-18"
   },
   "/business/dyrektor-za-statutom/": {
-   "hash": "85ea09aca70b",
+   "hash": "ef6a0ab8badd",
    "lastmod": "2026-12-18"
   },
   "/business/managing-director/": {
-   "hash": "b91f5420f140",
+   "hash": "642f63d15cee",
    "lastmod": "2026-12-18"
   },
   "/business/general-manager/": {
-   "hash": "f53316d39e25",
+   "hash": "7d6267d941f2",
    "lastmod": "2026-12-18"
   },
   "/business/vp-svp-evp/": {
-   "hash": "322e5dfbb7f0",
+   "hash": "0195ae52e073",
    "lastmod": "2026-12-18"
   },
   "/business/dyrektor-funktsii/": {
-   "hash": "740605885b9f",
+   "hash": "12b4383ffe9c",
    "lastmod": "2026-12-18"
   },
   "/business/head-of/": {
-   "hash": "3e104db36b1c",
+   "hash": "8bf5c112159e",
    "lastmod": "2026-12-18"
   },
   "/business/timlid/": {
-   "hash": "5fb2bf3aa61f",
+   "hash": "d2f2b2a0cd01",
    "lastmod": "2026-12-18"
   },
   "/business/c-1-c-2/": {
-   "hash": "d635c8be745a",
+   "hash": "7acc999f07ce",
    "lastmod": "2026-12-18"
   },
   "/business/interim-i-fractional/": {
-   "hash": "a8ace608b306",
+   "hash": "e0ab0804494b",
    "lastmod": "2026-12-18"
   },
   "/business/vykonavchyi-dyrektor/": {
-   "hash": "d6b182bcb751",
+   "hash": "5682226ee5af",
    "lastmod": "2026-12-18"
   },
   "/business/zasnovnyk-vlasnyk-ceo/": {
-   "hash": "84989857952b",
+   "hash": "93e82889daa0",
    "lastmod": "2026-12-18"
   },
   "/business/rada-dyrektoriv/": {
-   "hash": "fa14b6c26e77",
+   "hash": "82c35f0117fc",
    "lastmod": "2026-12-18"
   },
   "/business/holova-rady/": {
-   "hash": "97c68fd1f723",
+   "hash": "4176b73fc652",
    "lastmod": "2026-12-18"
   },
   "/business/nezalezhnyi-dyrektor/": {
-   "hash": "730de1aa41e5",
+   "hash": "03f9bcb656a4",
    "lastmod": "2026-12-18"
   },
   "/business/radnyk-i-konsultatyvna-rada/": {
-   "hash": "9ef82b5faee3",
+   "hash": "7d84e150be50",
    "lastmod": "2026-12-18"
   },
   "/business/vykhid-vlasnyka-z-operatsiinoho-keruvannia/": {
-   "hash": "d8fd7ae9f174",
+   "hash": "11736795d23f",
    "lastmod": "2026-12-18"
   },
   "/business/norma-kerovanosti/": {
-   "hash": "ce915840bf38",
+   "hash": "907f094c3723",
    "lastmod": "2026-12-18"
   },
   "/business/matrytsia-vidpovidalnosti/": {
-   "hash": "9103e77cd9b4",
+   "hash": "783084280d78",
    "lastmod": "2026-12-18"
   },
   "/business/funktsionalna-y-dyviziina-struktura/": {
-   "hash": "afd35ac1bf3f",
+   "hash": "8821318a9716",
    "lastmod": "2026-12-18"
   },
   "/business/profil-posady/": {
-   "hash": "bde52fdabb0b",
+   "hash": "6d31e24e8d94",
    "lastmod": "2026-12-18"
   },
   "/business/hreidy/": {
-   "hash": "abc7c6aea839",
+   "hash": "6cb4818de1d4",
    "lastmod": "2026-12-18"
   },
   "/business/strok-zakryttia-vakansii/": {
-   "hash": "0ae835e1dd38",
+   "hash": "924001b36132",
    "lastmod": "2026-12-18"
   },
   "/business/vyprobuvalnyi-strok/": {
-   "hash": "22679d462fae",
+   "hash": "13d65c76cbad",
    "lastmod": "2026-12-18"
   },
   "/business/onbordynh/": {
-   "hash": "b62228f5b8c1",
+   "hash": "573608ae5396",
    "lastmod": "2026-12-18"
   },
   "/business/vykhid-na-produktyvnist/": {
-   "hash": "8bca0dc4c608",
+   "hash": "199278fe0d8a",
    "lastmod": "2026-12-18"
   },
   "/business/plynnist-i-vartist-zaminy/": {
-   "hash": "ef05157268d2",
+   "hash": "8b74865cf017",
    "lastmod": "2026-12-18"
   },
   "/business/vykhidne-interviu/": {
-   "hash": "66a7b7d07845",
+   "hash": "dd7d1f20da86",
    "lastmod": "2026-12-18"
   },
   "/business/vartist-naimu/": {
-   "hash": "d10e32dc0cf8",
+   "hash": "e80788e01c26",
    "lastmod": "2026-12-18"
   },
   "/business/yakist-naimu/": {
-   "hash": "ad37d825b0ae",
+   "hash": "bc008940c8b6",
    "lastmod": "2026-12-18"
   },
   "/business/chastka-pryiniatykh-oferiv/": {
-   "hash": "9b0ef21666c8",
+   "hash": "2014db2f2342",
    "lastmod": "2026-12-18"
   },
   "/business/rannia-plynnist/": {
-   "hash": "a84f3acb52a0",
+   "hash": "ff527dd8aa86",
    "lastmod": "2026-12-18"
   },
   "/business/zustrich-odyn-na-odyn/": {
-   "hash": "0c8552409020",
+   "hash": "d1f528082078",
    "lastmod": "2026-12-18"
   },
   "/business/zvorotnyi-zviazok-sytuatsiia-diia-naslidok/": {
-   "hash": "3ef20c171177",
+   "hash": "66355ce83ed0",
    "lastmod": "2026-12-18"
   },
   "/business/delehuvannia/": {
-   "hash": "b862b10c346e",
+   "hash": "44af52263942",
    "lastmod": "2026-12-18"
   },
   "/business/otsinka-rezultativ/": {
-   "hash": "7a0f7416e637",
+   "hash": "e5b1cefb12bf",
    "lastmod": "2026-12-18"
   },
   "/business/sytuatsiine-liderstvo/": {
-   "hash": "5f00f67660c2",
+   "hash": "68d6ddf5a951",
    "lastmod": "2026-12-18"
   },
   "/business/mikromenedzhment/": {
-   "hash": "e84241210cff",
+   "hash": "91886272c14b",
    "lastmod": "2026-12-18"
   },
   "/business/zaluchenist/": {
-   "hash": "5434efa34fc9",
+   "hash": "e6f1d1fafe7f",
    "lastmod": "2026-12-18"
   },
   "/business/enps/": {
-   "hash": "5cf0ab908a3c",
+   "hash": "8885109d8ff4",
    "lastmod": "2026-12-18"
   },
   "/business/psykholohichna-bezpeka/": {
-   "hash": "d42f4abf227b",
+   "hash": "99f33fc131ad",
    "lastmod": "2026-12-18"
   },
   "/business/vyhorannia/": {
-   "hash": "859f517c5b88",
+   "hash": "b21388e87c93",
    "lastmod": "2026-12-18"
   },
   "/business/opir-zminam/": {
-   "hash": "fe02170c543e",
+   "hash": "be9a29ed124f",
    "lastmod": "2026-12-18"
   },
   "/business/fond-oplaty-pratsi/": {
-   "hash": "19e267503106",
+   "hash": "ef1c241a0d60",
    "lastmod": "2026-12-18"
   },
   "/business/bonusna-skhema/": {
-   "hash": "d2ba866d8786",
+   "hash": "bf0b0e043eaf",
    "lastmod": "2026-12-18"
   },
   "/business/kadrovyi-rezerv/": {
-   "hash": "8131b73d75a8",
+   "hash": "afb1d2a326f3",
    "lastmod": "2026-12-18"
   },
   "/business/vyruchka-na-pratsivnyka/": {
-   "hash": "e3102f836ed2",
+   "hash": "69f04eec366d",
    "lastmod": "2026-12-18"
   },
   "/business/ekspertna-y-upravlinska-hilky/": {
-   "hash": "7dc136246b39",
+   "hash": "1be19d8997f3",
    "lastmod": "2026-12-18"
   },
   "/business/misiia-i-viziia/": {
-   "hash": "b317f5ea6584",
+   "hash": "824ca23513db",
    "lastmod": "2026-12-18"
   },
   "/business/stratehiia-i-taktyka/": {
-   "hash": "52c69c206a30",
+   "hash": "0aef99232bc3",
    "lastmod": "2026-12-18"
   },
   "/business/konkurentna-perevaha/": {
-   "hash": "479bc5ce62eb",
+   "hash": "8bb3c193bfa7",
    "lastmod": "2026-12-18"
   },
   "/business/stratehichna-sesiia/": {
-   "hash": "92585428ef31",
+   "hash": "c96c79eaf854",
    "lastmod": "2026-12-18"
   },
   "/business/karta-hipotez/": {
-   "hash": "287671b4e4e1",
+   "hash": "fc45e5fa487b",
    "lastmod": "2026-12-18"
   },
   "/business/okr/": {
-   "hash": "db076cd1595c",
+   "hash": "e9e028b4deb4",
    "lastmod": "2026-12-18"
   },
   "/business/kpi/": {
-   "hash": "647d5ebca8c3",
+   "hash": "5ba670bd4241",
    "lastmod": "2026-12-18"
   },
   "/business/zakon-gudharta/": {
-   "hash": "476e7444af09",
+   "hash": "cc7f1d5a7597",
    "lastmod": "2026-12-18"
   },
   "/business/metryka-poliarnoi-zirky/": {
-   "hash": "33a0efdf1734",
+   "hash": "f621def2e9bc",
    "lastmod": "2026-12-18"
   },
   "/business/smart/": {
-   "hash": "5dcc17922e67",
+   "hash": "dc64704a01ce",
    "lastmod": "2026-12-18"
   },
   "/business/metryky-marnoslavstva/": {
-   "hash": "2eeaa8ec2e96",
+   "hash": "f672764be8f4",
    "lastmod": "2026-12-18"
   },
   "/business/vyperedzhalni-y-zapiznili-pokaznyky/": {
-   "hash": "48cdb0742b02",
+   "hash": "0397d01d9545",
    "lastmod": "2026-12-18"
   },
   "/business/zbalansovana-systema-pokaznykiv/": {
-   "hash": "0aae98ab544e",
+   "hash": "0a2f73d2da86",
    "lastmod": "2026-12-18"
   },
   "/business/nevidvorotni-vytraty/": {
-   "hash": "327cbfe684a1",
+   "hash": "f484a2130b0f",
    "lastmod": "2026-12-18"
   },
   "/business/alternatyvna-vartist/": {
-   "hash": "bb2ad7de706d",
+   "hash": "e0999344cbdb",
    "lastmod": "2026-12-18"
   },
   "/business/pravylo-pareto/": {
-   "hash": "2fbdd630308e",
+   "hash": "a206002c9893",
    "lastmod": "2026-12-18"
   },
   "/business/zvorotni-y-nezvorotni-rishennia/": {
-   "hash": "e72bca0d8f0d",
+   "hash": "06cc94cf73b4",
    "lastmod": "2026-12-18"
   },
   "/business/stsenarne-planuvannia/": {
-   "hash": "4ec855695ab1",
+   "hash": "953ecb02edfe",
    "lastmod": "2026-12-18"
   },
   "/business/reiestr-ryzykiv/": {
-   "hash": "c90a3f59b36f",
+   "hash": "f142b9830490",
    "lastmod": "2026-12-18"
   },
   "/business/uperedzhennia-vyzhyvannia/": {
-   "hash": "8de0a36f373f",
+   "hash": "6bd7f63d21fd",
    "lastmod": "2026-12-18"
   },
   "/business/uperedzhennia-pidtverdzhennia/": {
-   "hash": "9d4b4bca1807",
+   "hash": "794f271986ab",
    "lastmod": "2026-12-18"
   },
   "/business/yakirnyi-efekt/": {
-   "hash": "fe667e812265",
+   "hash": "8a9be3b96827",
    "lastmod": "2026-12-18"
   },
   "/business/pomylka-planuvannia/": {
-   "hash": "8afa6324b3fa",
+   "hash": "196df197ecfc",
    "lastmod": "2026-12-18"
   },
   "/business/efekt-danninha-kriugera/": {
-   "hash": "1c01f7452007",
+   "hash": "c6ae3367efb8",
    "lastmod": "2026-12-18"
   },
   "/business/hrupove-myslennia/": {
-   "hash": "ae87efe1d00a",
+   "hash": "a820a0b2b8cc",
    "lastmod": "2026-12-18"
   },
   "/business/efekt-freiminhu/": {
-   "hash": "59885056d22b",
+   "hash": "3248889213b0",
    "lastmod": "2026-12-18"
   },
   "/business/uperedzhennia-status-kvo/": {
-   "hash": "efbd9d60d87a",
+   "hash": "c8db09315d03",
    "lastmod": "2026-12-18"
   },
   "/business/advokat-dyiavola/": {
-   "hash": "1ee748d6415f",
+   "hash": "65bab9d8ac81",
    "lastmod": "2026-12-18"
   },
   "/business/batna/": {
-   "hash": "40518538a2ac",
+   "hash": "fac3eae6fd81",
    "lastmod": "2026-12-18"
   },
   "/business/zona-mozhlyvoi-uhody/": {
-   "hash": "39b358772230",
+   "hash": "fc0b07be4be7",
    "lastmod": "2026-12-18"
   },
   "/business/rezervna-tsina/": {
-   "hash": "34a40dfc5bdf",
+   "hash": "1397fe26e8f9",
    "lastmod": "2026-12-18"
   },
   "/business/tam-sam-som/": {
-   "hash": "e7ffc59f892a",
+   "hash": "efb120f8294f",
    "lastmod": "2026-12-18"
   },
   "/business/swot/": {
-   "hash": "26bad6fc4153",
+   "hash": "2a78f227df8b",
    "lastmod": "2026-12-18"
   },
   "/business/piat-syl-portera/": {
-   "hash": "a8f8a35d6714",
+   "hash": "63e10a9a39f3",
    "lastmod": "2026-12-18"
   },
   "/business/matrytsia-bcg/": {
-   "hash": "1b160ec0b1fe",
+   "hash": "a9c659d5fa6c",
    "lastmod": "2026-12-18"
   },
   "/business/matrytsia-ansoffa/": {
-   "hash": "5bc5742e3405",
+   "hash": "57e4e767db0e",
    "lastmod": "2026-12-18"
   },
   "/business/pest-analiz/": {
-   "hash": "873b807d099d",
+   "hash": "7fe5abafc38b",
    "lastmod": "2026-12-18"
   },
   "/business/rozshyrenyi-swot/": {
-   "hash": "b4d654dc1efd",
+   "hash": "881c7350e03f",
    "lastmod": "2026-12-18"
   },
   "/business/vuzke-mistse-i-teoriia-obmezhen/": {
-   "hash": "44cc6ce5d566",
+   "hash": "0765617c1f4d",
    "lastmod": "2026-12-18"
   },
   "/business/propuskna-zdatnist/": {
-   "hash": "d97e4b86dedb",
+   "hash": "fad9ca053154",
    "lastmod": "2026-12-18"
   },
   "/business/zavantazhennia/": {
-   "hash": "4fc1c93b76af",
+   "hash": "0a46af4fc129",
    "lastmod": "2026-12-18"
   },
   "/business/lead-time-i-cycle-time/": {
-   "hash": "fe6525210113",
+   "hash": "475e037f4f43",
    "lastmod": "2026-12-18"
   },
   "/business/nezavershena-robota/": {
-   "hash": "76b0a6aa8f70",
+   "hash": "fcd0e7297bfc",
    "lastmod": "2026-12-18"
   },
   "/business/lean-i-vtraty/": {
-   "hash": "6a44c43827e7",
+   "hash": "83270d70633a",
    "lastmod": "2026-12-18"
   },
   "/business/shvydkist-komandy/": {
-   "hash": "7a9536660986",
+   "hash": "4886912837dc",
    "lastmod": "2026-12-18"
   },
   "/business/efektyvnist-potoku/": {
-   "hash": "6cd49f0aa5ca",
+   "hash": "9d7054c404bf",
    "lastmod": "2026-12-18"
   },
   "/business/piat-chomu/": {
-   "hash": "39ed5e357619",
+   "hash": "82bafa21aff9",
    "lastmod": "2026-12-18"
   },
   "/business/standartna-protsedura/": {
-   "hash": "74c0bc1900f3",
+   "hash": "ac753af52724",
    "lastmod": "2026-12-18"
   },
   "/business/chek-lyst/": {
-   "hash": "5cacf4ebe9b6",
+   "hash": "fb2c2a7da5d5",
    "lastmod": "2026-12-18"
   },
   "/business/rozbir-intsydentu-bez-poshuku-vynnykh/": {
-   "hash": "b7c6dd9c8724",
+   "hash": "d3ab033a4520",
    "lastmod": "2026-12-18"
   },
   "/business/chastka-braku/": {
-   "hash": "7c2c8763ed4c",
+   "hash": "3a6ff21d1671",
    "lastmod": "2026-12-18"
   },
   "/business/avtomatyzatsiia-i-yii-okupnist/": {
-   "hash": "d9f8bc8e6d34",
+   "hash": "5a1f975d5a41",
    "lastmod": "2026-12-18"
   },
   "/business/oee/": {
-   "hash": "b73d253762cd",
+   "hash": "45ae3330e932",
    "lastmod": "2026-12-18"
   },
   "/business/mtbf-i-mttr/": {
-   "hash": "40a6a16fbab3",
+   "hash": "35a5070e31c9",
    "lastmod": "2026-12-18"
   },
   "/business/opys-protsesu/": {
-   "hash": "4bf5247af4fd",
+   "hash": "ca84aa36414e",
    "lastmod": "2026-12-18"
   },
   "/business/sla/": {
-   "hash": "58270da283a5",
+   "hash": "2e356300b21f",
    "lastmod": "2026-12-18"
   },
   "/business/serednie-y-pertsentyli/": {
-   "hash": "ef81ad731ae7",
+   "hash": "863e42acc5b0",
    "lastmod": "2026-12-18"
   },
   "/business/nps/": {
-   "hash": "9c46e8272dab",
+   "hash": "1feef5426bed",
    "lastmod": "2026-12-18"
   },
   "/business/csat/": {
-   "hash": "58d1f004da75",
+   "hash": "ffdf11699bc2",
    "lastmod": "2026-12-18"
   },
   "/business/riven-obsluhovuvannia/": {
-   "hash": "d020b9213f99",
+   "hash": "2c2bcef870ee",
    "lastmod": "2026-12-18"
   },
   "/business/serednia-shvydkist-vidpovidi/": {
-   "hash": "e0425e6e4540",
+   "hash": "e19103c5aa65",
    "lastmod": "2026-12-18"
   },
   "/business/chastka-pokynutykh-dzvinkiv/": {
-   "hash": "8843af2e6313",
+   "hash": "d331342843a8",
    "lastmod": "2026-12-18"
   },
   "/business/serednii-chas-obrobky/": {
-   "hash": "74eee4e1e587",
+   "hash": "29d2dafb4346",
    "lastmod": "2026-12-18"
   },
   "/business/robota-pislia-rozmovy/": {
-   "hash": "fc20c1d04571",
+   "hash": "1ffaac690175",
    "lastmod": "2026-12-18"
   },
   "/business/rozviazannia-z-pershoho-zvernennia/": {
-   "hash": "a5fca79474c7",
+   "hash": "a03cd5f6d796",
    "lastmod": "2026-12-18"
   },
   "/business/zainiatist-operatoriv/": {
-   "hash": "06d4f4c6c4d5",
+   "hash": "abea7dee3fc0",
    "lastmod": "2026-12-18"
   },
   "/business/otsinka-zusyl-kliienta/": {
-   "hash": "84d0bbf467a3",
+   "hash": "616152e6de57",
    "lastmod": "2026-12-18"
   },
   "/business/vartist-kontaktu/": {
-   "hash": "49a2a87ff4d4",
+   "hash": "305e33ee414a",
    "lastmod": "2026-12-18"
   },
   "/business/planuvannia-zmin/": {
-   "hash": "d37a2315d7ec",
+   "hash": "99a8a28c4556",
    "lastmod": "2026-12-18"
   },
   "/business/holosove-meniu/": {
-   "hash": "3f33a0d57ac4",
+   "hash": "af1a2a850cdc",
    "lastmod": "2026-12-18"
   },
   "/business/cherha-zvernen/": {
-   "hash": "838e92c0cfbb",
+   "hash": "13537a6ac366",
    "lastmod": "2026-12-18"
   },
   "/business/eskalatsiia/": {
-   "hash": "0b9e0c7d8fd6",
+   "hash": "4d318cd81566",
    "lastmod": "2026-12-18"
   },
   "/business/autsorsynh-protsesiv/": {
-   "hash": "5fd1aaea0175",
+   "hash": "c4dcd6321f6e",
    "lastmod": "2026-12-18"
   },
   "/business/vidpovidnist-produktu-rynku/": {
-   "hash": "1aead7181a29",
+   "hash": "68b5666d094d",
    "lastmod": "2026-12-18"
   },
   "/business/mvp/": {
-   "hash": "2ae8fecc0553",
+   "hash": "cef2b1597646",
    "lastmod": "2026-12-18"
   },
   "/business/jobs-to-be-done/": {
-   "hash": "83dd926f4091",
+   "hash": "6b80a1317d71",
    "lastmod": "2026-12-18"
   },
   "/business/a-b-test-i-statystychna-znachushchist/": {
-   "hash": "dec60df4b6e8",
+   "hash": "a9c54a694260",
    "lastmod": "2026-12-18"
   },
   "/business/rice/": {
-   "hash": "4ef78b1fe74d",
+   "hash": "525f79362182",
    "lastmod": "2026-12-18"
   },
   "/business/dau-i-mau/": {
-   "hash": "aff13212ada8",
+   "hash": "e9ca07a364c5",
    "lastmod": "2026-12-18"
   },
   "/business/dorozhnia-karta/": {
-   "hash": "dd853b3bca52",
+   "hash": "3f13889cdcac",
    "lastmod": "2026-12-18"
   },
   "/business/tekhnichnyi-borh/": {
-   "hash": "fc198aee30be",
+   "hash": "4baefbb1dbb5",
    "lastmod": "2026-12-18"
   },
   "/business/aktyvatsiia/": {
-   "hash": "4feeb8568913",
+   "hash": "baee0eea59d5",
    "lastmod": "2026-12-18"
   },
   "/business/chas-do-tsinnosti/": {
-   "hash": "db090c250f8a",
+   "hash": "25d8682e559b",
    "lastmod": "2026-12-18"
   },
   "/business/viralnyi-koefitsiient/": {
-   "hash": "c2ed1910485f",
+   "hash": "6256a0377905",
    "lastmod": "2026-12-18"
   },
   "/business/rist-cherez-produkt/": {
-   "hash": "d8f9c489e0f0",
+   "hash": "e5aa02e16015",
    "lastmod": "2026-12-18"
   },
   "/business/vykhid-na-rynok/": {
-   "hash": "b2d2b8a4b797",
+   "hash": "8ba936c9bfbd",
    "lastmod": "2026-12-18"
   },
   "/business/aarrr/": {
-   "hash": "30c080c2631a",
+   "hash": "718c703c3dd9",
    "lastmod": "2026-12-18"
   },
   "/business/heart/": {
-   "hash": "fce42e128b36",
+   "hash": "1cdb97c408cd",
    "lastmod": "2026-12-18"
   },
   "/business/": {
-   "hash": "619a73c39fdc",
+   "hash": "070105ddb329",
+   "lastmod": "2026-12-18"
+  },
+  "/business/komanda/": {
+   "hash": "b030d614710f",
    "lastmod": "2026-12-18"
   }
  }

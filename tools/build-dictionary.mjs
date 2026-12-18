@@ -68,6 +68,7 @@ if (!spa.includes(`href="${DICT}"`)) spa = spa.replace('<a href="https://www.lin
 // Посилання на сторінку консалтингу стоїть першим у переліку автора.
 if (!spa.includes('href="/main/"')) spa = spa.replace('Зібрав Нікіта Конєв: <a ', 'Зібрав Нікіта Конєв: <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a> · <a ');
 if (!spa.includes('href="/main/"')) throw new Error('Не вдалося додати посилання на /main/ у футер business/index.html');
+if (!spa.includes(`href="${BASE}komanda/"`)) spa = spa.replace(`<a href="${DICT}">усі статті словника</a>`, `<a href="${DICT}">усі статті словника</a> · <a href="${BASE}komanda/">командний квіз</a>`);
 const spaLd = `<!--seo--><script type="application/ld+json">${ld({ '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebPage', '@id': SITE + BASE, url: SITE + BASE, name: `${BRAND}: квіз і словник для керівників`, description: spaDesc, inLanguage: 'uk', isPartOf: { '@id': webSite['@id'] }, author: { '@id': person['@id'] }, hasPart: { '@id': termSet['@id'] } },
   webSite, termSet, person] })}</script><!--/seo-->`;
@@ -284,6 +285,155 @@ write('business/dictionary.css', css.trim() + '\n' + extraCss);
 write('business/dictionary.js', pageJs);
 emit('business/dictionary/index.html', DICT, indexPage);
 for (const id of ORDER) emit(`business/${slug(id)}/index.html`, href(id), d => termPage(T[id], d));
+
+/* ── командний квіз: ті самі запитання всій команді, звіт про розбіжності ── */
+const TEAM = BASE + 'komanda/';
+if (Object.values(manifest.terms).some(t => t.slug === 'komanda')) throw new Error('Адреса /business/komanda/ зайнята статтею словника');
+// По два запитання з кожної зони: одне про поняття, одне ситуаційне. Набір сталий, поки не змінюються самі запитання.
+const teamQs = ZK.flatMap(z => { const zq = QUIZ.filter(q => q.z === z); const a = zq.find(q => q.d), b = zq.find(q => !q.d); return [a, b].filter(Boolean); }).slice(0, 10);
+const teamTag = 'MB' + sha(teamQs.map(q => q.q).join('|')).slice(0, 3).toUpperCase();
+const teamPage = lastmod => {
+  const url = SITE + TEAM, n = teamQs.length;
+  const title = `Командний квіз: ${n} запитань для команди керівників · ${BRAND}`;
+  const desc = `Дайте керівникам ті самі ${n} запитань про гроші, продажі й людей. Звіт покаже, де відповіді розходяться і де всі помиляються однаково. Без реєстрації.`;
+  const graph = [{ '@type': 'WebPage', '@id': url, url, name: 'Командний квіз', description: desc, inLanguage: 'uk', isPartOf: { '@id': webSite['@id'] }, author: { '@id': person['@id'] }, dateModified: lastmod }, webSite, person];
+  const qs = teamQs.map((q, i) => `<fieldset class="tq"><legend><span class="small">${i + 1} із ${n} · ${esc(ZONES[q.z])}</span>${esc(q.q)}</legend>${shuffled(q.a, 'team' + i).map(([a, k]) => `<label class="topt"><input type="radio" name="q${i}" value="${k}"><span>${esc(a)}</span></label>`).join('')}</fieldset>`).join('\n');
+  const data = { tag: teamTag, url, qs: teamQs.map(q => ({ q: q.q, a: q.a, w: q.w, t: q.t.map(x => [T[x].n, href(x)]) })) };
+  return `${head({ title, desc, url, ogTitle: 'Командний квіз: у команди однакові правила гри?', ogDesc: desc, graph })}
+<body>
+${top.replace(' aria-current="page"', '')}
+<main><div class="wrap">
+<article class="team">
+  <nav class="crumbs" aria-label="Шлях"><a href="${BASE}">${BRAND}</a> / Командний квіз</nav>
+  <h1 class="th">У команди однакові правила гри?</h1>
+  <p class="lead">Дайте керівникам ті самі ${n} запитань про гроші, продажі й людей. Звіт покаже, де відповіді розходяться і де всі помиляються однаково. На зустрічі обговорите саме це.</p>
+  <ol class="how">
+    <li>Надішліть команді посилання на цю сторінку.</li>
+    <li>Кожен відповідає на запитання й отримує код зі своїми відповідями. Це п’ять хвилин.</li>
+    <li>Учасники надсилають коди вам. Ви вставляєте їх у форму внизу сторінки.</li>
+    <li>Звіт показує, які запитання варто обговорити на зустрічі.</li>
+  </ol>
+  <div class="row"><button class="btn" type="button" id="tinvite" data-ev="team_invite">Скопіювати запрошення</button><a class="btn ghost" href="#play">Пройти самому</a><a class="btn ghost" href="#report">Зібрати звіт</a></div>
+  <p class="small" style="margin-top:14px">Без реєстрації. Відповіді нікуди не надсилаються: вони зашиті в код, який учасник передає сам.</p>
+
+  <section id="play">
+    <h2>Запитання</h2>
+    <form id="tplay" novalidate>
+      <label class="small" for="tname">Ваше ім’я, його побачить організатор</label>
+      <input class="tin" id="tname" autocomplete="given-name" maxlength="30" style="max-width:22em;margin-bottom:26px">
+${qs}
+      <button class="btn" type="submit">Отримати код</button>
+      <p class="tmsg" id="tmsg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="card" id="tcodebox" hidden>
+      <span class="kicker">Ваш код</span>
+      <code class="tcode" id="tcode"></code>
+      <div class="row" style="margin-top:0"><button class="btn" type="button" id="tcopy" data-ev="team_copy_code">Скопіювати код</button></div>
+      <p class="small" style="margin:12px 0 0">Надішліть його організаторові. Правильні відповіді побачите у звіті.</p>
+    </div>
+    <noscript><p class="small">Щоб отримати код і зібрати звіт, увімкніть JavaScript.</p></noscript>
+  </section>
+
+  <section id="report">
+    <h2>Звіт організатора</h2>
+    <label class="small" for="tcodes">Вставте коди учасників, кожен з нового рядка</label>
+    <textarea class="tin" id="tcodes" spellcheck="false" placeholder="${teamTag}-0123012301-Олена"></textarea>
+    <div class="row"><button class="btn" type="button" id="treport">Зібрати звіт</button><button class="btn ghost" type="button" id="tdemo">Подивитися приклад</button></div>
+    <p class="tmsg" id="trmsg" role="status" aria-live="polite"></p>
+    <div id="tout" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>Що далі</h2>
+    <p>Розбіжності у звіті показують, де команда рахує по-різному. Домовитися про спільні правила допомагає <a href="/stratehichna-sesiia/">стратегічна сесія</a>. Якщо питання до цифр, а не до термінів, почніть з <a href="/diagnostyka/">діагностики бізнесу</a>.</p>
+    <div class="row"><a class="btn ghost" href="${BASE}" data-ev="team_to_quiz">Особистий квіз: ${QUIZ_LEN} ${pl(QUIZ_LEN, ['запитання', 'запитання', 'запитань'])}</a><a class="btn ghost" href="${DICT}">Словник</a></div>
+  </section>
+</article>
+</div></main>
+${footer}
+<script>window.TEAM=${ld(data)}</script>
+<script src="${BASE}komanda.js" defer></script>
+</body>
+</html>
+`;
+};
+const teamCss = `
+.team .how{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none;counter-reset:h}
+.team .how li{counter-increment:h;position:relative;padding-left:40px}
+.team .how li::before{content:counter(h);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 14px/26px var(--body);text-align:center}
+.team section{margin-top:52px}
+.team section>h2{margin-bottom:20px}
+.tq{min-width:0;margin:0 0 28px;padding:0;border:0}
+.tq legend{padding:0;margin-bottom:12px;font:400 20px/1.4 var(--serif)}
+.tq legend .small{display:block;margin-bottom:6px;font-family:var(--body)}
+.topt{display:block;position:relative;margin-top:8px;cursor:pointer}
+.topt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.topt span{display:block;padding:13px 16px;border:1px solid var(--line);border-radius:6px;background:var(--card);line-height:1.45}
+.topt input:checked+span{border-color:var(--green);background:var(--okbg);box-shadow:inset 0 0 0 1px var(--green)}
+.topt input:focus-visible+span{outline:2px solid var(--green);outline-offset:2px}
+.tin{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:400 16px/1.4 var(--body)}
+textarea.tin{min-height:130px;resize:vertical;font:400 14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.tcode{display:block;margin:0 0 14px;padding:12px 14px;border:1px dashed var(--ink);border-radius:6px;background:var(--paper);font:600 15px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+#tcodebox{margin-top:18px}
+.tmsg{margin:12px 0 0;color:var(--acc);font-weight:600}
+.tmsg:empty{display:none}
+.tr{margin-top:14px}
+.tr .q{margin-bottom:12px}
+.tbars{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.tbars li{position:relative;overflow:hidden;padding:10px 12px;border:1px solid var(--line);border-radius:6px;line-height:1.4}
+.tbars li>i{position:absolute;inset:0 auto 0 0;background:var(--nobg)}
+.tbars li.ok{border-color:var(--green)}
+.tbars li.ok>i{background:var(--okbg)}
+.tbars li>span{position:relative;display:block}
+.tbars b{font-weight:600}
+`;
+const teamJs = `/* командний квіз: зібрано tools/build-dictionary.mjs */
+(function(){
+  var d=document,T=window.TEAM;if(!T)return;var N=T.qs.length;
+  var ev=function(n){try{window.clarity&&window.clarity("event",n)}catch(e){}};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var copy=function(text,btn,label){try{navigator.clipboard.writeText(text).then(function(){btn.textContent="Скопійовано";setTimeout(function(){btn.textContent=label},1800)})}catch(e){}};
+  var $=function(id){return d.getElementById(id)};
+  $("tinvite").addEventListener("click",function(){copy("Пройдіть, будь ласка, "+N+" запитань (це п’ять хвилин) і надішліть мені код, який отримаєте наприкінці: "+T.url+"#play",this,"Скопіювати запрошення")});
+  var form=$("tplay"),box=$("tcodebox"),msg=$("tmsg");
+  form.addEventListener("submit",function(e){e.preventDefault();
+    var a="",miss=0;for(var i=0;i<N;i++){var c=form.querySelector('input[name="q'+i+'"]:checked');if(c)a+=c.value;else{a+="x";miss++}}
+    if(miss===N){msg.textContent="Дайте відповідь хоча б на одне запитання.";box.hidden=true;return}
+    msg.textContent=miss?"Без відповіді лишилося запитань: "+miss+". Код усе одно можна надіслати.":"";
+    var name=($("tname").value||"").replace(/[\\r\\n-]+/g," ").trim().slice(0,30);
+    $("tcode").textContent=T.tag+"-"+a+(name?"-"+name:"");box.hidden=false;box.scrollIntoView({block:"nearest",behavior:"smooth"});ev("team_code");
+  });
+  $("tcopy").addEventListener("click",function(){copy($("tcode").textContent,this,"Скопіювати код")});
+  var re=new RegExp("(MB[0-9A-F]{3})-([0-9x]{"+N+"})(?:-(.*))?$");
+  function parse(text){var rows=[],bad=0,other=0;text.split(/\\n+/).forEach(function(l){l=l.trim();if(!l)return;var m=l.match(re);if(!m){bad++;return}if(m[1]!==T.tag){other++;return}rows.push({a:m[2],name:(m[3]||"").trim()||"Учасник "+(rows.length+1)})});return{rows:rows,bad:bad,other:other}}
+  function report(rows){
+    var items=T.qs.map(function(q,i){var cnt={},who={},n=0;rows.forEach(function(r){var v=r.a.charAt(i);if(v==="x")return;n++;cnt[v]=(cnt[v]||0)+1;(who[v]=who[v]||[]).push(r.name)});
+      var keys=Object.keys(cnt),right=cnt["0"]||0;return{q:q,i:i,cnt:cnt,who:who,n:n,right:right,kind:!n?"none":keys.length===1?(keys[0]==="0"?"ok":"same"):"split"}});
+    var rank={same:0,split:1,ok:2,none:3};
+    items.sort(function(a,b){return rank[a.kind]-rank[b.kind]||(a.n?a.right/a.n:1)-(b.n?b.right/b.n:1)||a.i-b.i});
+    var talk=items.filter(function(x){return x.kind==="same"||x.kind==="split"});
+    var h='<p class="lead" style="margin-top:22px">Учасників: '+rows.length+". "+(talk.length?"Запитань, які варто обговорити: "+talk.length+".":"Усі відповіли однаково й правильно.")+"</p>";
+    items.forEach(function(x){
+      var label=x.kind==="same"?"Усі помилилися однаково":x.kind==="split"?"Відповіді розійшлися: правильно "+x.right+" із "+x.n:x.kind==="ok"?"Усі відповіли правильно":"Ніхто не відповів";
+      h+='<div class="card tr"><span class="kicker">'+label+'</span><p class="q">'+(x.i+1)+". "+esc(x.q.q)+'</p><ul class="tbars">';
+      x.q.a.forEach(function(t,k){var c=x.cnt[k]||0;if(!c&&k!==0)return;h+='<li'+(k===0?' class="ok"':"")+'><i style="width:'+(x.n?Math.round(c/x.n*100):0)+'%"></i><span><b>'+c+"</b> · "+esc(t)+(k===0?" · правильна відповідь":"")+(c?'<span class="small"> '+esc(x.who[k].join(", "))+"</span>":"")+"</span></li>"});
+      h+="</ul>";
+      if(x.kind!=="ok"){h+='<p class="small" style="margin:0">'+esc(x.q.w)+"</p>";if(x.q.t.length)h+='<div class="links" style="margin-top:10px">'+x.q.t.map(function(t){return '<a class="chip" href="'+t[1]+'">'+esc(t[0])+"</a>"}).join(" ")+"</div>"}
+      h+="</div>"});
+    $("tout").innerHTML=h;
+  }
+  function run(){var p=parse($("tcodes").value),m=$("trmsg"),note=[];
+    if(p.bad)note.push("Не вдалося прочитати рядків: "+p.bad+".");if(p.other)note.push("Кодів від іншої версії запитань: "+p.other+".");
+    if(!p.rows.length){m.textContent=(note.join(" ")+" Вставте хоча б один код.").trim();$("tout").innerHTML="";return}
+    m.textContent=note.join(" ");report(p.rows);ev("team_report");$("tout").scrollIntoView({block:"start",behavior:"smooth"})}
+  $("treport").addEventListener("click",run);
+  $("tdemo").addEventListener("click",function(){var names=["Олена","Андрій","Ірина","Максим","Тарас"],pat=["0000000000","0010030000","0210000100","0010020030","0013000000"];
+    $("tcodes").value=names.map(function(n,i){return T.tag+"-"+pat[i].slice(0,N)+"-"+n}).join("\\n");run();ev("team_demo")});
+})();
+`;
+fs.appendFileSync(path.join(ROOT, 'business/dictionary.css'), teamCss);
+write('business/komanda.js', teamJs);
+emit('business/komanda/index.html', TEAM, teamPage);
 
 /* ── сторінка квізу: записати й занести в карту сайту ── */
 const spaHash = sha(spa), oldSpa = manifest.pages[BASE];

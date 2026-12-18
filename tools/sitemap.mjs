@@ -13,7 +13,11 @@ export function writeSitemap(root) {
   // Дата сторінки консалтингу береться з її розмітки (dateModified), щоб не вести окремий маніфест.
   const mainPath = path.join(root, 'main/index.html');
   const mainDate = fs.existsSync(mainPath) ? (fs.readFileSync(mainPath, 'utf8').match(/"dateModified": "(\d{4}-\d{2}-\d{2})"/) || [])[1] : null;
-  const urls = [['/', null], ['/main/', mainDate || null], ['/rynok/', rynok ? rynok.snapshot : null]];
+  const urls = [['/', null], ['/main/', mainDate || null]];
+  // Сторінки форматів, розбори й діагностика: їх збирає tools/pages/build.py.
+  const pages = readJson('tools/pages-manifest.json');
+  if (pages) for (const [p, e] of Object.entries(pages)) urls.push([p, e.lastmod]);
+  urls.push(['/rynok/', rynok ? rynok.snapshot : null]);
   if (rynok) for (const slug of Object.keys(rynok.roles)) urls.push([`/rynok/${slug}/`, rynok.snapshot]);
   if (dict) {
     // Спершу сторінка квізу й покажчик, далі статті в порядку маніфесту.
