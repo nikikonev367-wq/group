@@ -79,7 +79,9 @@ const table = (list, promoRow) => { const t = list.map(tr); if (promoRow && t.le
 function page(role, list) {
   const n = list.length, withPay = list.filter(r => r.cur).length, positions = new Set(list.map(r => r.pos)).size, url = SITE + BASE + role.slug + '/';
   const ogol = pl(n, ['відкрите оголошення', 'відкриті оголошення', 'відкритих оголошень']);
-  const title = `${role.h1} в Україні: ${nf(n)} ${pl(n, ['оголошення', 'оголошення', 'оголошень'])}`;
+  const count = `${nf(n)} ${pl(n, ['оголошення', 'оголошення', 'оголошень'])}`;
+  // Довгі назви ролей лишаються без «в Україні», щоб заголовок не обрізався в пошуку.
+  const title = `${role.h1} в Україні: ${count}`.length <= 65 ? `${role.h1} в Україні: ${count}` : `${role.h1}: ${count}`;
   const payLine = !n ? '' : withPay ? ` Суму названо в ${nf(withPay)} із них.` : ' Суму не названо в жодному.';
   const desc = n ? `${nf(n)} ${ogol} з ${sitesText} станом на ${snapText}.${payLine} Кожну вакансію можна відкрити на сайті, де її знайдено.` : `Станом на ${snapText} таких оголошень у переліку немає. Перелік оновлюється щопонеділка.`;
   const graph = [
