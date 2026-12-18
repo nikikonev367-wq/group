@@ -1,0 +1,33 @@
+name: IndexNow
+
+# Після кожного оновлення сайту повідомляє Bing та інші пошукові системи з підтримкою IndexNow,
+# які сторінки змінилися. Google цей протокол не підтримує.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'rynok/listings.json'
+      - 'sitemap.xml'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Надіслати всі адреси із sitemap, а не лише змінені
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - name: Зачекати, поки GitHub Pages викладе зміни
+        run: sleep 150
+      - name: Надіслати змінені адреси
+        run: node tools/indexnow.mjs "${{ github.event.before }}" "${{ github.sha }}" "${{ inputs.all }}"
