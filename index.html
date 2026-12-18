@@ -6,6 +6,7 @@
 <title>Поза роллю: закрита група для керівників</title>
 <meta name="description" content="Закрита група для CEO, засновників і топменеджерів, де не міряються цифрами. Вісім людей вашого рівня, п’ять зустрічей онлайн: живі управлінські ситуації, складні розмови і те, що не потрапляє у звіти.">
 <link rel="canonical" href="https://koniev.com.ua/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://koniev.com.ua/#site", "url": "https://koniev.com.ua/", "name": "Нікіта Конєв", "alternateName": ["Поза роллю", "koniev.com.ua"], "inLanguage": "uk", "publisher": {"@id": "https://koniev.com.ua/#nikita"}}, {"@type": "WebPage", "@id": "https://koniev.com.ua/#page", "url": "https://koniev.com.ua/", "name": "Поза роллю: закрита група для керівників", "description": "Закрита група для CEO, засновників і топменеджерів, де не міряються цифрами. Вісім людей вашого рівня, п’ять зустрічей онлайн: живі управлінські ситуації, складні розмови і те, що не потрапляє у звіти.", "inLanguage": "uk", "isPartOf": {"@id": "https://koniev.com.ua/#site"}, "about": {"@id": "https://koniev.com.ua/#group"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://koniev.com.ua/og.jpg"}}, {"@type": "Service", "@id": "https://koniev.com.ua/#group", "name": "Поза роллю", "serviceType": "Закрита група для керівників", "description": "Закрита група для CEO, засновників і топменеджерів, де не міряються цифрами. Вісім людей вашого рівня, п’ять зустрічей онлайн: живі управлінські ситуації, складні розмови і те, що не потрапляє у звіти.", "url": "https://koniev.com.ua/", "provider": {"@id": "https://koniev.com.ua/#nikita"}, "areaServed": {"@type": "Country", "name": "Україна"}, "audience": {"@type": "Audience", "audienceType": "CEO, засновники, топменеджери"}}, {"@type": "Person", "@id": "https://koniev.com.ua/#nikita", "name": "Нікіта Конєв", "url": "https://koniev.com.ua/", "sameAs": ["https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/"]}]}</script>
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#FBFAF6">
 <meta name="format-detection" content="telephone=no">
@@ -305,6 +306,9 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 }
 @media (prefers-reduced-motion:reduce){.pz-seat,.pg-up,.pg-ask,.pg-share-b{transition:none!important}}
 @media print{.pg-up,.pg-share-b{display:none!important}}
+
+/* посилання на інші проєкти у футері: на вузькому десктопі не вміщаються в один рядок останнього екрана */
+@media (min-width:1024px) and (max-width:1279px){.ft-links{display:none}}
 </style>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zlxqmkfcxn");</script>
 </head>
@@ -699,6 +703,7 @@ html:has(.pg-flow-on){scroll-snap-type:none}
 </div>
 <footer data-a="up" style="--i: 8; position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: var(--w); margin: 0 auto; padding-top: clamp(12px, 2.2vh, 20px); border-top: 1px solid var(--dark-line); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 40px; font-size: var(--f-small); line-height: 1.45; color: var(--on-dark-2)">
 <p style="margin: 0; flex: 1 1 30em; min-width: 0; max-width: 48em; text-wrap: pretty">Крім групи, я консультую власників, CEO і&nbsp;комерційних директорів. Про це <a href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" style="color: var(--on-dark); text-decoration: underline; text-underline-offset: 4px">пишіть мені в LinkedIn</a>.</p>
+<div class="ft-links" style="white-space: nowrap"><a href="/rynok/" style="color: inherit; text-decoration: underline; text-underline-offset: 4px">Вакансії для керівників</a> · <a href="/business/" style="color: inherit; text-decoration: underline; text-underline-offset: 4px">Словник і квіз</a></div>
 <div style="white-space: nowrap">Нікіта Конєв, 2026 · <a href="oferta.html" style="color: inherit; text-decoration: underline; text-underline-offset: 4px">Публічна оферта</a></div>
 </footer>
 </div>

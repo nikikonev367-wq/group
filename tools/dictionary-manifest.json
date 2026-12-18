@@ -1,0 +1,1652 @@
+{
+ "terms": {
+  "cashgap": {
+   "slug": "kasovyi-rozryv"
+  },
+  "wc": {
+   "slug": "oborotnyi-kapital"
+  },
+  "pnlcf": {
+   "slug": "prybutok-i-rukh-hroshei"
+  },
+  "unit": {
+   "slug": "yunit-ekonomika"
+  },
+  "cm": {
+   "slug": "marzhynalnyi-prybutok"
+  },
+  "bep": {
+   "slug": "tochka-bezzbytkovosti"
+  },
+  "ebitda": {
+   "slug": "ebitda"
+  },
+  "ltvcac": {
+   "slug": "ltv-cac-i-strok-okupnosti"
+  },
+  "funnel": {
+   "slug": "voronka-prodazhiv"
+  },
+  "conv": {
+   "slug": "konversiia"
+  },
+  "churn": {
+   "slug": "vidtik"
+  },
+  "retention": {
+   "slug": "utrymannia-y-kohorty"
+  },
+  "span": {
+   "slug": "norma-kerovanosti"
+  },
+  "turnover": {
+   "slug": "plynnist-i-vartist-zaminy"
+  },
+  "raci": {
+   "slug": "matrytsia-vidpovidalnosti"
+  },
+  "enps": {
+   "slug": "enps"
+  },
+  "oneone": {
+   "slug": "zustrich-odyn-na-odyn"
+  },
+  "goodhart": {
+   "slug": "zakon-gudharta"
+  },
+  "okr": {
+   "slug": "okr"
+  },
+  "kpi": {
+   "slug": "kpi"
+  },
+  "sunk": {
+   "slug": "nevidvorotni-vytraty"
+  },
+  "northstar": {
+   "slug": "metryka-poliarnoi-zirky"
+  },
+  "toc": {
+   "slug": "vuzke-mistse-i-teoriia-obmezhen"
+  },
+  "abtest": {
+   "slug": "a-b-test-i-statystychna-znachushchist"
+  },
+  "sla": {
+   "slug": "sla"
+  },
+  "percentile": {
+   "slug": "serednie-y-pertsentyli"
+  },
+  "nps": {
+   "slug": "nps"
+  },
+  "pmf": {
+   "slug": "vidpovidnist-produktu-rynku"
+  },
+  "gm": {
+   "slug": "valova-marzha"
+  },
+  "fixvar": {
+   "slug": "postiini-y-zminni-vytraty"
+  },
+  "ccc": {
+   "slug": "finansovyi-tsykl"
+  },
+  "roi": {
+   "slug": "roi-i-romi"
+  },
+  "runway": {
+   "slug": "burn-rate-i-runway"
+  },
+  "capex": {
+   "slug": "capex-i-opex"
+  },
+  "pipeline": {
+   "slug": "pokryttia-planu-uhodamy-v-roboti"
+  },
+  "salescycle": {
+   "slug": "tsykl-uhody"
+  },
+  "mrr": {
+   "slug": "mrr-i-arr"
+  },
+  "nrr": {
+   "slug": "utrymannia-vyruchky"
+  },
+  "grades": {
+   "slug": "hreidy"
+  },
+  "timetohire": {
+   "slug": "strok-zakryttia-vakansii"
+  },
+  "rampup": {
+   "slug": "vykhid-na-produktyvnist"
+  },
+  "payroll": {
+   "slug": "fond-oplaty-pratsi"
+  },
+  "feedback": {
+   "slug": "zvorotnyi-zviazok-sytuatsiia-diia-naslidok"
+  },
+  "delegation": {
+   "slug": "delehuvannia"
+  },
+  "smart": {
+   "slug": "smart"
+  },
+  "oppcost": {
+   "slug": "alternatyvna-vartist"
+  },
+  "pareto": {
+   "slug": "pravylo-pareto"
+  },
+  "survivorship": {
+   "slug": "uperedzhennia-vyzhyvannia"
+  },
+  "tam": {
+   "slug": "tam-sam-som"
+  },
+  "swot": {
+   "slug": "swot"
+  },
+  "leadtime": {
+   "slug": "lead-time-i-cycle-time"
+  },
+  "wip": {
+   "slug": "nezavershena-robota"
+  },
+  "csat": {
+   "slug": "csat"
+  },
+  "jtbd": {
+   "slug": "jobs-to-be-done"
+  },
+  "rice": {
+   "slug": "rice"
+  },
+  "netprofit": {
+   "slug": "chystyi-prybutok"
+  },
+  "opmargin": {
+   "slug": "operatsiina-marzha"
+  },
+  "depr": {
+   "slug": "amortyzatsiia"
+  },
+  "cogs": {
+   "slug": "sobivartist"
+  },
+  "ar": {
+   "slug": "debitorska-zaborhovanist"
+  },
+  "invturn": {
+   "slug": "oborotnist-zapasiv"
+  },
+  "reserve": {
+   "slug": "rezervnyi-fond"
+  },
+  "payback": {
+   "slug": "strok-okupnosti"
+  },
+  "npv": {
+   "slug": "dyskontuvannia-i-npv"
+  },
+  "rule40": {
+   "slug": "pravylo-40"
+  },
+  "planfact": {
+   "slug": "biudzhet-i-plan-fakt"
+  },
+  "finmodel": {
+   "slug": "finansova-model"
+  },
+  "icp": {
+   "slug": "portret-idealnoho-kliienta"
+  },
+  "bant": {
+   "slug": "kvalifikatsiia-lida"
+  },
+  "winrate": {
+   "slug": "chastka-vyhranykh-uhod"
+  },
+  "quota": {
+   "slug": "plan-prodazhiv-i-kvota"
+  },
+  "avgcheck": {
+   "slug": "serednii-chek"
+  },
+  "upsell": {
+   "slug": "doprodazh-i-kros-prodazh"
+  },
+  "pricing": {
+   "slug": "tsinoutvorennia"
+  },
+  "elasticity": {
+   "slug": "elastychnist-popytu"
+  },
+  "discount": {
+   "slug": "znyzhka-i-marzha"
+  },
+  "positioning": {
+   "slug": "pozytsionuvannia"
+  },
+  "share": {
+   "slug": "chastka-rynku"
+  },
+  "season": {
+   "slug": "sezonnist"
+  },
+  "orgstr": {
+   "slug": "funktsionalna-y-dyviziina-struktura"
+  },
+  "jobprofile": {
+   "slug": "profil-posady"
+  },
+  "probation": {
+   "slug": "vyprobuvalnyi-strok"
+  },
+  "onboarding": {
+   "slug": "onbordynh"
+  },
+  "exitint": {
+   "slug": "vykhidne-interviu"
+  },
+  "perfreview": {
+   "slug": "otsinka-rezultativ"
+  },
+  "sitlead": {
+   "slug": "sytuatsiine-liderstvo"
+  },
+  "engagement": {
+   "slug": "zaluchenist"
+  },
+  "psysafety": {
+   "slug": "psykholohichna-bezpeka"
+  },
+  "burnout": {
+   "slug": "vyhorannia"
+  },
+  "bonus": {
+   "slug": "bonusna-skhema"
+  },
+  "succession": {
+   "slug": "kadrovyi-rezerv"
+  },
+  "mission": {
+   "slug": "misiia-i-viziia"
+  },
+  "strattact": {
+   "slug": "stratehiia-i-taktyka"
+  },
+  "advantage": {
+   "slug": "konkurentna-perevaha"
+  },
+  "porter": {
+   "slug": "piat-syl-portera"
+  },
+  "bcg": {
+   "slug": "matrytsia-bcg"
+  },
+  "ansoff": {
+   "slug": "matrytsia-ansoffa"
+  },
+  "scenario": {
+   "slug": "stsenarne-planuvannia"
+  },
+  "risk": {
+   "slug": "reiestr-ryzykiv"
+  },
+  "twoway": {
+   "slug": "zvorotni-y-nezvorotni-rishennia"
+  },
+  "confirm": {
+   "slug": "uperedzhennia-pidtverdzhennia"
+  },
+  "anchor": {
+   "slug": "yakirnyi-efekt"
+  },
+  "board": {
+   "slug": "rada-dyrektoriv"
+  },
+  "capacity": {
+   "slug": "propuskna-zdatnist"
+  },
+  "utilization": {
+   "slug": "zavantazhennia"
+  },
+  "lean": {
+   "slug": "lean-i-vtraty"
+  },
+  "fivewhy": {
+   "slug": "piat-chomu"
+  },
+  "sop": {
+   "slug": "standartna-protsedura"
+  },
+  "checklist": {
+   "slug": "chek-lyst"
+  },
+  "postmortem": {
+   "slug": "rozbir-intsydentu-bez-poshuku-vynnykh"
+  },
+  "defect": {
+   "slug": "chastka-braku"
+  },
+  "automation": {
+   "slug": "avtomatyzatsiia-i-yii-okupnist"
+  },
+  "daumau": {
+   "slug": "dau-i-mau"
+  },
+  "roadmap": {
+   "slug": "dorozhnia-karta"
+  },
+  "techdebt": {
+   "slug": "tekhnichnyi-borh"
+  },
+  "clevel": {
+   "slug": "c-level"
+  },
+  "ceo": {
+   "slug": "ceo"
+  },
+  "coo": {
+   "slug": "coo"
+  },
+  "cfo": {
+   "slug": "cfo"
+  },
+  "cmo": {
+   "slug": "cmo"
+  },
+  "cco": {
+   "slug": "cco"
+  },
+  "cro": {
+   "slug": "cro"
+  },
+  "cto": {
+   "slug": "cto"
+  },
+  "cio": {
+   "slug": "cio"
+  },
+  "cpo": {
+   "slug": "cpo"
+  },
+  "chro": {
+   "slug": "chro"
+  },
+  "cdo": {
+   "slug": "cdo"
+  },
+  "ciso": {
+   "slug": "ciso"
+  },
+  "cso": {
+   "slug": "cso"
+  },
+  "clo": {
+   "slug": "clo"
+  },
+  "gendir": {
+   "slug": "dyrektor-za-statutom"
+  },
+  "md": {
+   "slug": "managing-director"
+  },
+  "genmgr": {
+   "slug": "general-manager"
+  },
+  "vp": {
+   "slug": "vp-svp-evp"
+  },
+  "director": {
+   "slug": "dyrektor-funktsii"
+  },
+  "headof": {
+   "slug": "head-of"
+  },
+  "teamlead": {
+   "slug": "timlid"
+  },
+  "cminus": {
+   "slug": "c-1-c-2"
+  },
+  "interim": {
+   "slug": "interim-i-fractional"
+  },
+  "founder": {
+   "slug": "zasnovnyk-vlasnyk-ceo"
+  },
+  "chairman": {
+   "slug": "holova-rady"
+  },
+  "ned": {
+   "slug": "nezalezhnyi-dyrektor"
+  },
+  "advisor": {
+   "slug": "radnyk-i-konsultatyvna-rada"
+  },
+  "servicelevel": {
+   "slug": "riven-obsluhovuvannia"
+  },
+  "asa": {
+   "slug": "serednia-shvydkist-vidpovidi"
+  },
+  "abandon": {
+   "slug": "chastka-pokynutykh-dzvinkiv"
+  },
+  "aht": {
+   "slug": "serednii-chas-obrobky"
+  },
+  "acw": {
+   "slug": "robota-pislia-rozmovy"
+  },
+  "fcr": {
+   "slug": "rozviazannia-z-pershoho-zvernennia"
+  },
+  "occupancy": {
+   "slug": "zainiatist-operatoriv"
+  },
+  "ces": {
+   "slug": "otsinka-zusyl-kliienta"
+  },
+  "costcontact": {
+   "slug": "vartist-kontaktu"
+  },
+  "wfm": {
+   "slug": "planuvannia-zmin"
+  },
+  "ivr": {
+   "slug": "holosove-meniu"
+  },
+  "backlog": {
+   "slug": "cherha-zvernen"
+  },
+  "escalation": {
+   "slug": "eskalatsiia"
+  },
+  "bpo": {
+   "slug": "autsorsynh-protsesiv"
+  },
+  "e2e": {
+   "slug": "naskrizna-analityka"
+  },
+  "attribution": {
+   "slug": "atrybutsiia"
+  },
+  "journey": {
+   "slug": "shliakh-kliienta"
+  },
+  "qlead": {
+   "slug": "tsilovyi-lid"
+  },
+  "ssot": {
+   "slug": "yedyne-dzherelo-danykh"
+  },
+  "cdp": {
+   "slug": "platforma-kliientskykh-danykh"
+  },
+  "rfm": {
+   "slug": "rfm-sehmentatsiia"
+  },
+  "healthscore": {
+   "slug": "otsinka-zdorovia-kliienta"
+  },
+  "negchurn": {
+   "slug": "vidiemnyi-vidtik"
+  },
+  "sos": {
+   "slug": "chastka-poshuku"
+  },
+  "vanity": {
+   "slug": "metryky-marnoslavstva"
+  },
+  "ttv": {
+   "slug": "chas-do-tsinnosti"
+  },
+  "activation": {
+   "slug": "aktyvatsiia"
+  },
+  "kfactor": {
+   "slug": "viralnyi-koefitsiient"
+  },
+  "plg": {
+   "slug": "rist-cherez-produkt"
+  },
+  "ttm": {
+   "slug": "vykhid-na-rynok"
+  },
+  "revperemp": {
+   "slug": "vyruchka-na-pratsivnyka"
+  },
+  "balance": {
+   "slug": "balans"
+  },
+  "accrual": {
+   "slug": "metod-narakhuvannia"
+  },
+  "paycal": {
+   "slug": "platizhnyi-kalendar"
+  },
+  "ap": {
+   "slug": "kredytorska-zaborhovanist"
+  },
+  "quick": {
+   "slug": "shvydka-likvidnist"
+  },
+  "gmroi": {
+   "slug": "viddacha-na-zapasy"
+  },
+  "multiple": {
+   "slug": "multyplikator"
+  },
+  "normprofit": {
+   "slug": "normalizovanyi-prybutok"
+  },
+  "wacc": {
+   "slug": "vartist-kapitalu"
+  },
+  "markup": {
+   "slug": "natsinka-i-marzha"
+  },
+  "adrates": {
+   "slug": "cpm-ctr-cpc"
+  },
+  "abm": {
+   "slug": "marketynh-kliuchovykh-kliientiv"
+  },
+  "wpipeline": {
+   "slug": "zvazhena-voronka"
+  },
+  "leadresp": {
+   "slug": "shvydkist-vidpovidi-na-lid"
+  },
+  "forecast": {
+   "slug": "tochnist-prohnozu-prodazhiv"
+  },
+  "playbook": {
+   "slug": "knyha-prodazhiv"
+  },
+  "arppu": {
+   "slug": "arppu"
+  },
+  "freq": {
+   "slug": "chastota-pokupok"
+  },
+  "csuccess": {
+   "slug": "customer-success"
+  },
+  "incremental": {
+   "slug": "bazovyi-i-dodatkovyi-obsiah"
+  },
+  "cannibal": {
+   "slug": "kanibalizatsiia"
+  },
+  "batna": {
+   "slug": "batna"
+  },
+  "zopa": {
+   "slug": "zona-mozhlyvoi-uhody"
+  },
+  "reserveprice": {
+   "slug": "rezervna-tsina"
+  },
+  "costhire": {
+   "slug": "vartist-naimu"
+  },
+  "qualhire": {
+   "slug": "yakist-naimu"
+  },
+  "offeracc": {
+   "slug": "chastka-pryiniatykh-oferiv"
+  },
+  "earlyturn": {
+   "slug": "rannia-plynnist"
+  },
+  "micromgmt": {
+   "slug": "mikromenedzhment"
+  },
+  "dualladder": {
+   "slug": "ekspertna-y-upravlinska-hilky"
+  },
+  "execdir": {
+   "slug": "vykonavchyi-dyrektor"
+  },
+  "ownerexit": {
+   "slug": "vykhid-vlasnyka-z-operatsiinoho-keruvannia"
+  },
+  "changeres": {
+   "slug": "opir-zminam"
+  },
+  "leadlag": {
+   "slug": "vyperedzhalni-y-zapiznili-pokaznyky"
+  },
+  "bsc": {
+   "slug": "zbalansovana-systema-pokaznykiv"
+  },
+  "pest": {
+   "slug": "pest-analiz"
+  },
+  "tows": {
+   "slug": "rozshyrenyi-swot"
+  },
+  "hypmap": {
+   "slug": "karta-hipotez"
+  },
+  "stratsession": {
+   "slug": "stratehichna-sesiia"
+  },
+  "planfallacy": {
+   "slug": "pomylka-planuvannia"
+  },
+  "dunning": {
+   "slug": "efekt-danninha-kriugera"
+  },
+  "groupthink": {
+   "slug": "hrupove-myslennia"
+  },
+  "framing": {
+   "slug": "efekt-freiminhu"
+  },
+  "statusquo": {
+   "slug": "uperedzhennia-status-kvo"
+  },
+  "devil": {
+   "slug": "advokat-dyiavola"
+  },
+  "aarrr": {
+   "slug": "aarrr"
+  },
+  "heart": {
+   "slug": "heart"
+  },
+  "velocity": {
+   "slug": "shvydkist-komandy"
+  },
+  "floweff": {
+   "slug": "efektyvnist-potoku"
+  },
+  "oee": {
+   "slug": "oee"
+  },
+  "mtbf": {
+   "slug": "mtbf-i-mttr"
+  },
+  "process": {
+   "slug": "opys-protsesu"
+  },
+  "cac": {
+   "slug": "cac"
+  },
+  "ltv": {
+   "slug": "ltv"
+  },
+  "cpl": {
+   "slug": "cpl"
+  },
+  "arpu": {
+   "slug": "arpu"
+  },
+  "mvp": {
+   "slug": "mvp"
+  },
+  "costorder": {
+   "slug": "cpo-vartist-zamovlennia"
+  },
+  "grp": {
+   "slug": "grp"
+  },
+  "cpa": {
+   "slug": "cpa"
+  }
+ },
+ "pages": {
+  "/business/dictionary/": {
+   "hash": "f6faa908a2c5",
+   "lastmod": "2026-12-18"
+  },
+  "/business/prybutok-i-rukh-hroshei/": {
+   "hash": "09675e676540",
+   "lastmod": "2026-12-18"
+  },
+  "/business/sobivartist/": {
+   "hash": "947d8901152b",
+   "lastmod": "2026-12-18"
+  },
+  "/business/valova-marzha/": {
+   "hash": "fce83614c91c",
+   "lastmod": "2026-12-18"
+  },
+  "/business/operatsiina-marzha/": {
+   "hash": "dd5ba8cc7256",
+   "lastmod": "2026-12-18"
+  },
+  "/business/ebitda/": {
+   "hash": "c8fc522defc3",
+   "lastmod": "2026-12-18"
+  },
+  "/business/amortyzatsiia/": {
+   "hash": "76e937f1ebd1",
+   "lastmod": "2026-12-18"
+  },
+  "/business/chystyi-prybutok/": {
+   "hash": "d616237910a1",
+   "lastmod": "2026-12-18"
+  },
+  "/business/balans/": {
+   "hash": "f7105c181650",
+   "lastmod": "2026-12-18"
+  },
+  "/business/metod-narakhuvannia/": {
+   "hash": "42bc18aafdc8",
+   "lastmod": "2026-12-18"
+  },
+  "/business/yunit-ekonomika/": {
+   "hash": "06b4b4ddcb26",
+   "lastmod": "2026-12-18"
+  },
+  "/business/marzhynalnyi-prybutok/": {
+   "hash": "65c3a8303d9d",
+   "lastmod": "2026-12-18"
+  },
+  "/business/postiini-y-zminni-vytraty/": {
+   "hash": "ccf5a3e48737",
+   "lastmod": "2026-12-18"
+  },
+  "/business/tochka-bezzbytkovosti/": {
+   "hash": "e6fa9997a04b",
+   "lastmod": "2026-12-18"
+  },
+  "/business/kasovyi-rozryv/": {
+   "hash": "8ae3db84a047",
+   "lastmod": "2026-12-18"
+  },
+  "/business/oborotnyi-kapital/": {
+   "hash": "2c275544f316",
+   "lastmod": "2026-12-18"
+  },
+  "/business/finansovyi-tsykl/": {
+   "hash": "e2a1de6e65e5",
+   "lastmod": "2026-12-18"
+  },
+  "/business/debitorska-zaborhovanist/": {
+   "hash": "532577db56b6",
+   "lastmod": "2026-12-18"
+  },
+  "/business/oborotnist-zapasiv/": {
+   "hash": "340d6037eba7",
+   "lastmod": "2026-12-18"
+  },
+  "/business/rezervnyi-fond/": {
+   "hash": "a8131402b2be",
+   "lastmod": "2026-12-18"
+  },
+  "/business/platizhnyi-kalendar/": {
+   "hash": "428a4b4a4534",
+   "lastmod": "2026-12-18"
+  },
+  "/business/kredytorska-zaborhovanist/": {
+   "hash": "835dedf9e660",
+   "lastmod": "2026-12-18"
+  },
+  "/business/shvydka-likvidnist/": {
+   "hash": "e97ae1c6f31c",
+   "lastmod": "2026-12-18"
+  },
+  "/business/viddacha-na-zapasy/": {
+   "hash": "6a093234d1fb",
+   "lastmod": "2026-12-18"
+  },
+  "/business/roi-i-romi/": {
+   "hash": "3ecfae1194b2",
+   "lastmod": "2026-12-18"
+  },
+  "/business/strok-okupnosti/": {
+   "hash": "c63333523f6c",
+   "lastmod": "2026-12-18"
+  },
+  "/business/dyskontuvannia-i-npv/": {
+   "hash": "64ce22f6569c",
+   "lastmod": "2026-12-18"
+  },
+  "/business/burn-rate-i-runway/": {
+   "hash": "b35a4b249bb6",
+   "lastmod": "2026-12-18"
+  },
+  "/business/capex-i-opex/": {
+   "hash": "b738ef8289c6",
+   "lastmod": "2026-12-18"
+  },
+  "/business/pravylo-40/": {
+   "hash": "180a86e8c0b5",
+   "lastmod": "2026-12-18"
+  },
+  "/business/multyplikator/": {
+   "hash": "78086b6a3857",
+   "lastmod": "2026-12-18"
+  },
+  "/business/normalizovanyi-prybutok/": {
+   "hash": "a3e15be4c76f",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vartist-kapitalu/": {
+   "hash": "ab53191613c2",
+   "lastmod": "2026-12-18"
+  },
+  "/business/biudzhet-i-plan-fakt/": {
+   "hash": "371edfffbd0d",
+   "lastmod": "2026-12-18"
+  },
+  "/business/finansova-model/": {
+   "hash": "f88ff7b6fcce",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cac/": {
+   "hash": "20aed19d57fd",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cpl/": {
+   "hash": "fe7e13741eb1",
+   "lastmod": "2026-12-18"
+  },
+  "/business/portret-idealnoho-kliienta/": {
+   "hash": "1d4eaf4a70d5",
+   "lastmod": "2026-12-18"
+  },
+  "/business/kvalifikatsiia-lida/": {
+   "hash": "c1cdfe6b2fc2",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cpm-ctr-cpc/": {
+   "hash": "ee78809aeb62",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cpa/": {
+   "hash": "7a1a3bb4eb73",
+   "lastmod": "2026-12-18"
+  },
+  "/business/marketynh-kliuchovykh-kliientiv/": {
+   "hash": "1f66e3f052f7",
+   "lastmod": "2026-12-18"
+  },
+  "/business/voronka-prodazhiv/": {
+   "hash": "b8e2449fd1c4",
+   "lastmod": "2026-12-18"
+  },
+  "/business/konversiia/": {
+   "hash": "fa9db7f85117",
+   "lastmod": "2026-12-18"
+  },
+  "/business/chastka-vyhranykh-uhod/": {
+   "hash": "bc6bbee05b9b",
+   "lastmod": "2026-12-18"
+  },
+  "/business/pokryttia-planu-uhodamy-v-roboti/": {
+   "hash": "553bfcba232a",
+   "lastmod": "2026-12-18"
+  },
+  "/business/tsykl-uhody/": {
+   "hash": "16795e0621c7",
+   "lastmod": "2026-12-18"
+  },
+  "/business/plan-prodazhiv-i-kvota/": {
+   "hash": "a242169ca54b",
+   "lastmod": "2026-12-18"
+  },
+  "/business/zvazhena-voronka/": {
+   "hash": "51e58c86f022",
+   "lastmod": "2026-12-18"
+  },
+  "/business/shvydkist-vidpovidi-na-lid/": {
+   "hash": "9d8b18b4dc2e",
+   "lastmod": "2026-12-18"
+  },
+  "/business/tochnist-prohnozu-prodazhiv/": {
+   "hash": "46343d2ee689",
+   "lastmod": "2026-12-18"
+  },
+  "/business/knyha-prodazhiv/": {
+   "hash": "0486d8fea266",
+   "lastmod": "2026-12-18"
+  },
+  "/business/naskrizna-analityka/": {
+   "hash": "084d81f4d6fd",
+   "lastmod": "2026-12-18"
+  },
+  "/business/atrybutsiia/": {
+   "hash": "0e4d60eeeaed",
+   "lastmod": "2026-12-18"
+  },
+  "/business/shliakh-kliienta/": {
+   "hash": "cf6cb2b1a860",
+   "lastmod": "2026-12-18"
+  },
+  "/business/tsilovyi-lid/": {
+   "hash": "4964297f4678",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cpo-vartist-zamovlennia/": {
+   "hash": "616a7ee2b16b",
+   "lastmod": "2026-12-18"
+  },
+  "/business/yedyne-dzherelo-danykh/": {
+   "hash": "221bc3aab0f9",
+   "lastmod": "2026-12-18"
+  },
+  "/business/platforma-kliientskykh-danykh/": {
+   "hash": "59b93b8b5be5",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vidtik/": {
+   "hash": "3fef4bee79a3",
+   "lastmod": "2026-12-18"
+  },
+  "/business/utrymannia-y-kohorty/": {
+   "hash": "845042f5086e",
+   "lastmod": "2026-12-18"
+  },
+  "/business/ltv/": {
+   "hash": "83a665d8046a",
+   "lastmod": "2026-12-18"
+  },
+  "/business/ltv-cac-i-strok-okupnosti/": {
+   "hash": "86019142c1e8",
+   "lastmod": "2026-12-18"
+  },
+  "/business/arpu/": {
+   "hash": "da4facf06d14",
+   "lastmod": "2026-12-18"
+  },
+  "/business/mrr-i-arr/": {
+   "hash": "843e4049244f",
+   "lastmod": "2026-12-18"
+  },
+  "/business/utrymannia-vyruchky/": {
+   "hash": "0f53aef610cf",
+   "lastmod": "2026-12-18"
+  },
+  "/business/rfm-sehmentatsiia/": {
+   "hash": "442d25ab0c4b",
+   "lastmod": "2026-12-18"
+  },
+  "/business/otsinka-zdorovia-kliienta/": {
+   "hash": "9c394fab5065",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vidiemnyi-vidtik/": {
+   "hash": "7ecadb9dcf5d",
+   "lastmod": "2026-12-18"
+  },
+  "/business/arppu/": {
+   "hash": "67d0bc157bf5",
+   "lastmod": "2026-12-18"
+  },
+  "/business/chastota-pokupok/": {
+   "hash": "5e2f4c7b6d97",
+   "lastmod": "2026-12-18"
+  },
+  "/business/customer-success/": {
+   "hash": "5c6eed354fee",
+   "lastmod": "2026-12-18"
+  },
+  "/business/serednii-chek/": {
+   "hash": "e6e2d3225049",
+   "lastmod": "2026-12-18"
+  },
+  "/business/doprodazh-i-kros-prodazh/": {
+   "hash": "1ed9b1d8f291",
+   "lastmod": "2026-12-18"
+  },
+  "/business/tsinoutvorennia/": {
+   "hash": "8d4dae176069",
+   "lastmod": "2026-12-18"
+  },
+  "/business/elastychnist-popytu/": {
+   "hash": "f5be602e06be",
+   "lastmod": "2026-12-18"
+  },
+  "/business/znyzhka-i-marzha/": {
+   "hash": "416688d7dfeb",
+   "lastmod": "2026-12-18"
+  },
+  "/business/natsinka-i-marzha/": {
+   "hash": "3db0556d2d77",
+   "lastmod": "2026-12-18"
+  },
+  "/business/bazovyi-i-dodatkovyi-obsiah/": {
+   "hash": "ee26c2a87883",
+   "lastmod": "2026-12-18"
+  },
+  "/business/kanibalizatsiia/": {
+   "hash": "c15da0a201fd",
+   "lastmod": "2026-12-18"
+  },
+  "/business/pozytsionuvannia/": {
+   "hash": "23b8aff6a200",
+   "lastmod": "2026-12-18"
+  },
+  "/business/chastka-rynku/": {
+   "hash": "e57b3d88e462",
+   "lastmod": "2026-12-18"
+  },
+  "/business/sezonnist/": {
+   "hash": "acb7bc1bf83d",
+   "lastmod": "2026-12-18"
+  },
+  "/business/chastka-poshuku/": {
+   "hash": "cace464324ad",
+   "lastmod": "2026-12-18"
+  },
+  "/business/grp/": {
+   "hash": "d847b702fb85",
+   "lastmod": "2026-12-18"
+  },
+  "/business/c-level/": {
+   "hash": "66afb3bcab89",
+   "lastmod": "2026-12-18"
+  },
+  "/business/ceo/": {
+   "hash": "e464b7070d50",
+   "lastmod": "2026-12-18"
+  },
+  "/business/coo/": {
+   "hash": "323300b98ee0",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cfo/": {
+   "hash": "e4b9461ab707",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cmo/": {
+   "hash": "833084dd2705",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cco/": {
+   "hash": "8c9bd855d6bb",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cro/": {
+   "hash": "e4711060ba48",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cto/": {
+   "hash": "0062d93440f8",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cio/": {
+   "hash": "489b1ef19932",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cpo/": {
+   "hash": "e95a60321d5e",
+   "lastmod": "2026-12-18"
+  },
+  "/business/chro/": {
+   "hash": "4fe5485e4c12",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cdo/": {
+   "hash": "325e5f6481dd",
+   "lastmod": "2026-12-18"
+  },
+  "/business/ciso/": {
+   "hash": "c162b63b26df",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cso/": {
+   "hash": "dda0156769b2",
+   "lastmod": "2026-12-18"
+  },
+  "/business/clo/": {
+   "hash": "b86c0a0f6a02",
+   "lastmod": "2026-12-18"
+  },
+  "/business/dyrektor-za-statutom/": {
+   "hash": "2d3f47b900aa",
+   "lastmod": "2026-12-18"
+  },
+  "/business/managing-director/": {
+   "hash": "0118389d4d37",
+   "lastmod": "2026-12-18"
+  },
+  "/business/general-manager/": {
+   "hash": "18a54b15f5e9",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vp-svp-evp/": {
+   "hash": "f8de1d590d4e",
+   "lastmod": "2026-12-18"
+  },
+  "/business/dyrektor-funktsii/": {
+   "hash": "bb352941e1f8",
+   "lastmod": "2026-12-18"
+  },
+  "/business/head-of/": {
+   "hash": "69489927c5ae",
+   "lastmod": "2026-12-18"
+  },
+  "/business/timlid/": {
+   "hash": "f8eef01eb5eb",
+   "lastmod": "2026-12-18"
+  },
+  "/business/c-1-c-2/": {
+   "hash": "26dcfa495919",
+   "lastmod": "2026-12-18"
+  },
+  "/business/interim-i-fractional/": {
+   "hash": "2e863e217e96",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vykonavchyi-dyrektor/": {
+   "hash": "6983bf243732",
+   "lastmod": "2026-12-18"
+  },
+  "/business/zasnovnyk-vlasnyk-ceo/": {
+   "hash": "fae078027825",
+   "lastmod": "2026-12-18"
+  },
+  "/business/rada-dyrektoriv/": {
+   "hash": "20c044bf70da",
+   "lastmod": "2026-12-18"
+  },
+  "/business/holova-rady/": {
+   "hash": "c1863c1e6a76",
+   "lastmod": "2026-12-18"
+  },
+  "/business/nezalezhnyi-dyrektor/": {
+   "hash": "65b7bae3fd2a",
+   "lastmod": "2026-12-18"
+  },
+  "/business/radnyk-i-konsultatyvna-rada/": {
+   "hash": "5c3b6fe5a124",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vykhid-vlasnyka-z-operatsiinoho-keruvannia/": {
+   "hash": "6210f64e6d70",
+   "lastmod": "2026-12-18"
+  },
+  "/business/norma-kerovanosti/": {
+   "hash": "f05845751a78",
+   "lastmod": "2026-12-18"
+  },
+  "/business/matrytsia-vidpovidalnosti/": {
+   "hash": "efd88d30b885",
+   "lastmod": "2026-12-18"
+  },
+  "/business/funktsionalna-y-dyviziina-struktura/": {
+   "hash": "0b5b20ef79fc",
+   "lastmod": "2026-12-18"
+  },
+  "/business/profil-posady/": {
+   "hash": "03b91adf14b7",
+   "lastmod": "2026-12-18"
+  },
+  "/business/hreidy/": {
+   "hash": "89081b93daba",
+   "lastmod": "2026-12-18"
+  },
+  "/business/strok-zakryttia-vakansii/": {
+   "hash": "b94c8dad26d4",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vyprobuvalnyi-strok/": {
+   "hash": "c9b25f81c8b3",
+   "lastmod": "2026-12-18"
+  },
+  "/business/onbordynh/": {
+   "hash": "26f3b3b7c7d4",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vykhid-na-produktyvnist/": {
+   "hash": "6dba2df7e782",
+   "lastmod": "2026-12-18"
+  },
+  "/business/plynnist-i-vartist-zaminy/": {
+   "hash": "81836ba810e7",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vykhidne-interviu/": {
+   "hash": "3fecf0352ae8",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vartist-naimu/": {
+   "hash": "061b377d78b8",
+   "lastmod": "2026-12-18"
+  },
+  "/business/yakist-naimu/": {
+   "hash": "871f1635a157",
+   "lastmod": "2026-12-18"
+  },
+  "/business/chastka-pryiniatykh-oferiv/": {
+   "hash": "c6cf1fc993bb",
+   "lastmod": "2026-12-18"
+  },
+  "/business/rannia-plynnist/": {
+   "hash": "cffd083dff54",
+   "lastmod": "2026-12-18"
+  },
+  "/business/zustrich-odyn-na-odyn/": {
+   "hash": "7122af779347",
+   "lastmod": "2026-12-18"
+  },
+  "/business/zvorotnyi-zviazok-sytuatsiia-diia-naslidok/": {
+   "hash": "e4c07ddbd9a5",
+   "lastmod": "2026-12-18"
+  },
+  "/business/delehuvannia/": {
+   "hash": "19ca0b868fa0",
+   "lastmod": "2026-12-18"
+  },
+  "/business/otsinka-rezultativ/": {
+   "hash": "d1fe5d4af246",
+   "lastmod": "2026-12-18"
+  },
+  "/business/sytuatsiine-liderstvo/": {
+   "hash": "9cb2ef61bf19",
+   "lastmod": "2026-12-18"
+  },
+  "/business/mikromenedzhment/": {
+   "hash": "e72f8866d026",
+   "lastmod": "2026-12-18"
+  },
+  "/business/zaluchenist/": {
+   "hash": "598d02b13ba5",
+   "lastmod": "2026-12-18"
+  },
+  "/business/enps/": {
+   "hash": "cd1a93ec8f9b",
+   "lastmod": "2026-12-18"
+  },
+  "/business/psykholohichna-bezpeka/": {
+   "hash": "f400fc8fa120",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vyhorannia/": {
+   "hash": "bc79ee4caa50",
+   "lastmod": "2026-12-18"
+  },
+  "/business/opir-zminam/": {
+   "hash": "84fc9617627b",
+   "lastmod": "2026-12-18"
+  },
+  "/business/fond-oplaty-pratsi/": {
+   "hash": "eb1eb8d03779",
+   "lastmod": "2026-12-18"
+  },
+  "/business/bonusna-skhema/": {
+   "hash": "a9dc447640a6",
+   "lastmod": "2026-12-18"
+  },
+  "/business/kadrovyi-rezerv/": {
+   "hash": "9fd7e10e2844",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vyruchka-na-pratsivnyka/": {
+   "hash": "0ab8831385fe",
+   "lastmod": "2026-12-18"
+  },
+  "/business/ekspertna-y-upravlinska-hilky/": {
+   "hash": "8f16a1c02e7f",
+   "lastmod": "2026-12-18"
+  },
+  "/business/misiia-i-viziia/": {
+   "hash": "b02e60ebbb92",
+   "lastmod": "2026-12-18"
+  },
+  "/business/stratehiia-i-taktyka/": {
+   "hash": "8d47316518d9",
+   "lastmod": "2026-12-18"
+  },
+  "/business/konkurentna-perevaha/": {
+   "hash": "97e2eb30e44f",
+   "lastmod": "2026-12-18"
+  },
+  "/business/stratehichna-sesiia/": {
+   "hash": "e05c6cccee52",
+   "lastmod": "2026-12-18"
+  },
+  "/business/karta-hipotez/": {
+   "hash": "e24758ab9cca",
+   "lastmod": "2026-12-18"
+  },
+  "/business/okr/": {
+   "hash": "f433f29271e3",
+   "lastmod": "2026-12-18"
+  },
+  "/business/kpi/": {
+   "hash": "17b11ca6e169",
+   "lastmod": "2026-12-18"
+  },
+  "/business/zakon-gudharta/": {
+   "hash": "6f8afa6d8159",
+   "lastmod": "2026-12-18"
+  },
+  "/business/metryka-poliarnoi-zirky/": {
+   "hash": "b4927aef53cc",
+   "lastmod": "2026-12-18"
+  },
+  "/business/smart/": {
+   "hash": "7f651421fff3",
+   "lastmod": "2026-12-18"
+  },
+  "/business/metryky-marnoslavstva/": {
+   "hash": "9b3858d3a0a9",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vyperedzhalni-y-zapiznili-pokaznyky/": {
+   "hash": "f2f5b6b024b8",
+   "lastmod": "2026-12-18"
+  },
+  "/business/zbalansovana-systema-pokaznykiv/": {
+   "hash": "2bcc3641307d",
+   "lastmod": "2026-12-18"
+  },
+  "/business/nevidvorotni-vytraty/": {
+   "hash": "77ad2d49e545",
+   "lastmod": "2026-12-18"
+  },
+  "/business/alternatyvna-vartist/": {
+   "hash": "2cfd7b7532ed",
+   "lastmod": "2026-12-18"
+  },
+  "/business/pravylo-pareto/": {
+   "hash": "04776e862124",
+   "lastmod": "2026-12-18"
+  },
+  "/business/zvorotni-y-nezvorotni-rishennia/": {
+   "hash": "417db36c6818",
+   "lastmod": "2026-12-18"
+  },
+  "/business/stsenarne-planuvannia/": {
+   "hash": "23d0dcb73560",
+   "lastmod": "2026-12-18"
+  },
+  "/business/reiestr-ryzykiv/": {
+   "hash": "1c594d2f0f3b",
+   "lastmod": "2026-12-18"
+  },
+  "/business/uperedzhennia-vyzhyvannia/": {
+   "hash": "bd55df822c25",
+   "lastmod": "2026-12-18"
+  },
+  "/business/uperedzhennia-pidtverdzhennia/": {
+   "hash": "36a21b06d861",
+   "lastmod": "2026-12-18"
+  },
+  "/business/yakirnyi-efekt/": {
+   "hash": "ffb79e2cb830",
+   "lastmod": "2026-12-18"
+  },
+  "/business/pomylka-planuvannia/": {
+   "hash": "cc587eda4372",
+   "lastmod": "2026-12-18"
+  },
+  "/business/efekt-danninha-kriugera/": {
+   "hash": "4e26aaee7a37",
+   "lastmod": "2026-12-18"
+  },
+  "/business/hrupove-myslennia/": {
+   "hash": "1cab2e8439f8",
+   "lastmod": "2026-12-18"
+  },
+  "/business/efekt-freiminhu/": {
+   "hash": "39f088d7d87a",
+   "lastmod": "2026-12-18"
+  },
+  "/business/uperedzhennia-status-kvo/": {
+   "hash": "a675edd54ee5",
+   "lastmod": "2026-12-18"
+  },
+  "/business/advokat-dyiavola/": {
+   "hash": "0e0ed07206c2",
+   "lastmod": "2026-12-18"
+  },
+  "/business/batna/": {
+   "hash": "46addfdd6430",
+   "lastmod": "2026-12-18"
+  },
+  "/business/zona-mozhlyvoi-uhody/": {
+   "hash": "be5c26ba166e",
+   "lastmod": "2026-12-18"
+  },
+  "/business/rezervna-tsina/": {
+   "hash": "c7290fe6d24c",
+   "lastmod": "2026-12-18"
+  },
+  "/business/tam-sam-som/": {
+   "hash": "53384c989926",
+   "lastmod": "2026-12-18"
+  },
+  "/business/swot/": {
+   "hash": "970920df2d1c",
+   "lastmod": "2026-12-18"
+  },
+  "/business/piat-syl-portera/": {
+   "hash": "0ce0d7a8d4bf",
+   "lastmod": "2026-12-18"
+  },
+  "/business/matrytsia-bcg/": {
+   "hash": "46c61ad0079b",
+   "lastmod": "2026-12-18"
+  },
+  "/business/matrytsia-ansoffa/": {
+   "hash": "436d8743fd66",
+   "lastmod": "2026-12-18"
+  },
+  "/business/pest-analiz/": {
+   "hash": "5770a8d7cbe1",
+   "lastmod": "2026-12-18"
+  },
+  "/business/rozshyrenyi-swot/": {
+   "hash": "522dce76221a",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vuzke-mistse-i-teoriia-obmezhen/": {
+   "hash": "0eb577197512",
+   "lastmod": "2026-12-18"
+  },
+  "/business/propuskna-zdatnist/": {
+   "hash": "0b1d01368a19",
+   "lastmod": "2026-12-18"
+  },
+  "/business/zavantazhennia/": {
+   "hash": "e3a32225aa73",
+   "lastmod": "2026-12-18"
+  },
+  "/business/lead-time-i-cycle-time/": {
+   "hash": "5abd00b46780",
+   "lastmod": "2026-12-18"
+  },
+  "/business/nezavershena-robota/": {
+   "hash": "64b2bb920bbf",
+   "lastmod": "2026-12-18"
+  },
+  "/business/lean-i-vtraty/": {
+   "hash": "dfcbeb466b67",
+   "lastmod": "2026-12-18"
+  },
+  "/business/shvydkist-komandy/": {
+   "hash": "6ec7a2b021f4",
+   "lastmod": "2026-12-18"
+  },
+  "/business/efektyvnist-potoku/": {
+   "hash": "ecd4ef715f28",
+   "lastmod": "2026-12-18"
+  },
+  "/business/piat-chomu/": {
+   "hash": "049d8fdc626b",
+   "lastmod": "2026-12-18"
+  },
+  "/business/standartna-protsedura/": {
+   "hash": "5236482cd0cb",
+   "lastmod": "2026-12-18"
+  },
+  "/business/chek-lyst/": {
+   "hash": "5615360c4620",
+   "lastmod": "2026-12-18"
+  },
+  "/business/rozbir-intsydentu-bez-poshuku-vynnykh/": {
+   "hash": "d99efcab7115",
+   "lastmod": "2026-12-18"
+  },
+  "/business/chastka-braku/": {
+   "hash": "44ff8279539c",
+   "lastmod": "2026-12-18"
+  },
+  "/business/avtomatyzatsiia-i-yii-okupnist/": {
+   "hash": "81b296148a5e",
+   "lastmod": "2026-12-18"
+  },
+  "/business/oee/": {
+   "hash": "0861bde79b04",
+   "lastmod": "2026-12-18"
+  },
+  "/business/mtbf-i-mttr/": {
+   "hash": "3aad6b3626f0",
+   "lastmod": "2026-12-18"
+  },
+  "/business/opys-protsesu/": {
+   "hash": "afeb6cf2ca70",
+   "lastmod": "2026-12-18"
+  },
+  "/business/sla/": {
+   "hash": "b0ab93865c06",
+   "lastmod": "2026-12-18"
+  },
+  "/business/serednie-y-pertsentyli/": {
+   "hash": "121f615cf071",
+   "lastmod": "2026-12-18"
+  },
+  "/business/nps/": {
+   "hash": "0683d0a0ec0e",
+   "lastmod": "2026-12-18"
+  },
+  "/business/csat/": {
+   "hash": "9118f8af2939",
+   "lastmod": "2026-12-18"
+  },
+  "/business/riven-obsluhovuvannia/": {
+   "hash": "1e08f2b9f46a",
+   "lastmod": "2026-12-18"
+  },
+  "/business/serednia-shvydkist-vidpovidi/": {
+   "hash": "4249839a27ca",
+   "lastmod": "2026-12-18"
+  },
+  "/business/chastka-pokynutykh-dzvinkiv/": {
+   "hash": "7318e03d60c5",
+   "lastmod": "2026-12-18"
+  },
+  "/business/serednii-chas-obrobky/": {
+   "hash": "9f42168bbbf6",
+   "lastmod": "2026-12-18"
+  },
+  "/business/robota-pislia-rozmovy/": {
+   "hash": "feef933d3794",
+   "lastmod": "2026-12-18"
+  },
+  "/business/rozviazannia-z-pershoho-zvernennia/": {
+   "hash": "93af4bbaae21",
+   "lastmod": "2026-12-18"
+  },
+  "/business/zainiatist-operatoriv/": {
+   "hash": "030b56fab580",
+   "lastmod": "2026-12-18"
+  },
+  "/business/otsinka-zusyl-kliienta/": {
+   "hash": "0fe0f5b213d6",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vartist-kontaktu/": {
+   "hash": "50ce5e89613d",
+   "lastmod": "2026-12-18"
+  },
+  "/business/planuvannia-zmin/": {
+   "hash": "97c9041a34bb",
+   "lastmod": "2026-12-18"
+  },
+  "/business/holosove-meniu/": {
+   "hash": "1f078d058bd2",
+   "lastmod": "2026-12-18"
+  },
+  "/business/cherha-zvernen/": {
+   "hash": "e70ee0e6b4ce",
+   "lastmod": "2026-12-18"
+  },
+  "/business/eskalatsiia/": {
+   "hash": "95dd3f0e0bd5",
+   "lastmod": "2026-12-18"
+  },
+  "/business/autsorsynh-protsesiv/": {
+   "hash": "f9922869a4db",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vidpovidnist-produktu-rynku/": {
+   "hash": "b1c88c21277b",
+   "lastmod": "2026-12-18"
+  },
+  "/business/mvp/": {
+   "hash": "a967da095875",
+   "lastmod": "2026-12-18"
+  },
+  "/business/jobs-to-be-done/": {
+   "hash": "f6d144825b66",
+   "lastmod": "2026-12-18"
+  },
+  "/business/a-b-test-i-statystychna-znachushchist/": {
+   "hash": "3d72ce718491",
+   "lastmod": "2026-12-18"
+  },
+  "/business/rice/": {
+   "hash": "dc2f70d1463b",
+   "lastmod": "2026-12-18"
+  },
+  "/business/dau-i-mau/": {
+   "hash": "30c95e0c55cd",
+   "lastmod": "2026-12-18"
+  },
+  "/business/dorozhnia-karta/": {
+   "hash": "4b2e39fcad7b",
+   "lastmod": "2026-12-18"
+  },
+  "/business/tekhnichnyi-borh/": {
+   "hash": "64e1376386d8",
+   "lastmod": "2026-12-18"
+  },
+  "/business/aktyvatsiia/": {
+   "hash": "30aa32cabb6a",
+   "lastmod": "2026-12-18"
+  },
+  "/business/chas-do-tsinnosti/": {
+   "hash": "2246fb3c41a9",
+   "lastmod": "2026-12-18"
+  },
+  "/business/viralnyi-koefitsiient/": {
+   "hash": "44c64f8f8bfb",
+   "lastmod": "2026-12-18"
+  },
+  "/business/rist-cherez-produkt/": {
+   "hash": "628326947e29",
+   "lastmod": "2026-12-18"
+  },
+  "/business/vykhid-na-rynok/": {
+   "hash": "80ca7d978200",
+   "lastmod": "2026-12-18"
+  },
+  "/business/aarrr/": {
+   "hash": "c7ee4e538886",
+   "lastmod": "2026-12-18"
+  },
+  "/business/heart/": {
+   "hash": "c9a3ccef03f2",
+   "lastmod": "2026-12-18"
+  },
+  "/business/": {
+   "hash": "1cddc365a314",
+   "lastmod": "2026-12-18"
+  }
+ }
+}
