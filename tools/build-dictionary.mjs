@@ -70,6 +70,16 @@ const spaLd = `<!--seo--><script type="application/ld+json">${ld({ '@context': '
   webSite, termSet, person] })}</script><!--/seo-->`;
 spa = /<!--seo-->[\s\S]*?<!--\/seo-->/.test(spa) ? spa.replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, spaLd) : spa.replace('</head>', spaLd + '\n</head>');
 if (!spa.includes(`href="${DICT}"`)) throw new Error('Не вдалося додати посилання на покажчик у футер business/index.html');
+// Зміст головного екрана для пошукових систем, які не виконують JavaScript. У браузері його одразу замінює квіз,
+// тому з увімкненим JavaScript блок схований; main тримає висоту, щоб футер не стрибав під час завантаження.
+const ui = js.slice(cut), leadTxt = (ui.match(/<p class="lead">([^<`$]+)<\/p>/) || [])[1], noteTxt = (ui.match(/<div class="note">([^<`$]+)<\/div>/) || [])[1];
+if (leadTxt && noteTxt) {
+  const fallback = `<!--static--><div class="nojs"><h1>${QUIZ_LEN} запитань із роботи керівника <em>і словник до них</em></h1><p class="lead">${leadTxt}</p><div class="note">${noteTxt}</div><p><a href="${DICT}">Словник: ${TERMS.length} ${pl(TERMS.length, ['стаття', 'статті', 'статей'])}</a></p><ul class="zones">${ZK.map((z, i) => `<li><span class="num">${i + 1}</span><a href="${DICT}#z-${z}"><b>${esc(ZONES[z])}</b></a></li>`).join('')}</ul></div><!--/static-->`;
+  spa = /<!--static-->[\s\S]*?<!--\/static-->/.test(spa) ? spa.replace(/<!--static-->[\s\S]*?<!--\/static-->/, fallback) : spa.replace('<div class="wrap" id="app"></div>', `<div class="wrap" id="app">${fallback}</div>`);
+  if (!spa.includes('/*seo*/')) spa = spa.replace('</style>', '/*seo*/.js .nojs{display:none}main{min-height:100vh}/*/seo*/\n</style>');
+  if (!spa.includes('<!--js-->')) spa = spa.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<!--js--><script>document.documentElement.className="js"</script>');
+}
+if (!spa.includes('fonts.gstatic.com')) spa = spa.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="preconnect" href="https://fonts.googleapis.com">');
 
 const clarity = (spa.match(/<script>\(function\(c,l,a,r,i,t,y\)[\s\S]*?<\/script>/) || [''])[0];
 const fonts = (spa.match(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">\s*<link href="https:\/\/fonts\.googleapis\.com[^>]+>/) || [''])[0];
@@ -138,6 +148,7 @@ const head = ({ title, desc, url, ogTitle, ogDesc, graph }) => `<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${ld({ '@context': 'https://schema.org', '@graph': graph })}</script>
 ${clarity}
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${fonts}
 <link rel="stylesheet" href="${BASE}dictionary.css">
 </head>`;

@@ -106,6 +106,7 @@ function page(role, list) {
 <meta property="og:image" content="${SITE}${BASE}og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${ld({ '@context': 'https://schema.org', '@graph': graph })}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${fonts}
 <link rel="stylesheet" href="${BASE}roles.css">
 ${clarity}
