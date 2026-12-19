@@ -3,10 +3,11 @@
 
     python3 tools/pages/build.py [YYYY-MM-DD]
 
-Стилі бере зі сторінки /main/ (її <style>) і кладе в /main/kit.css разом із
+Стилі бере зі сторінки консалтингу (її <style>) і кладе в /main/kit.css разом із
 доповненнями для цих сторінок, тому вигляд лишається спільним. Адреси й дати
 пише в tools/pages-manifest.json, звідки їх читає tools/sitemap.mjs.
 Дата сторінки в sitemap змінюється лише тоді, коли змінився її зміст.
+Адреси сторінки консалтингу і групи читає з tools/site.json.
 """
 import datetime, hashlib, json, os, re, subprocess, sys, urllib.parse
 
@@ -16,7 +17,10 @@ TODAY = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat()
 TG_URL = 'https://t.me/konevkonev'
 LI_URL = 'https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/'
 
-main = open(os.path.join(ROOT, 'main/index.html'), encoding='utf-8').read()
+CFG = json.load(open(os.path.join(ROOT, 'tools/site.json'), encoding='utf-8'))
+HOME, CLUB = CFG['consulting'], CFG['club']  # адреси сторінки консалтингу і групи
+HOME_SRC = 'index.html' if HOME == '/' else HOME.strip('/') + '/index.html'
+main = open(os.path.join(ROOT, HOME_SRC), encoding='utf-8').read()
 main_css = main[main.index('<style>') + 7: main.index('</style>')]
 CLARITY = re.search(r'<script>\(function\(c,l,a,r,i,t,y\).*?</script>', main, re.S).group(0)
 TG = re.search(r'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16\.906.*?</svg>', main, re.S).group(0)
@@ -101,12 +105,12 @@ def ld(nodes):
 def shell(p):
     """p: path, title, desc, crumbs [(href,label)], eyebrow, h1, lead, body, end_h, tg_text, ld, script"""
     url = SITE + p['path']
-    crumbs = [('/main/', 'Нікіта Конєв')] + p.get('crumbs', [])
+    crumbs = [(HOME, 'Нікіта Конєв')] + p.get('crumbs', [])
     crumb_html = ' <span aria-hidden="true">/</span> '.join(f'<a href="{h}">{l}</a>' for h, l in crumbs)
     crumb_ld = {'@type': 'BreadcrumbList', '@id': url + '#crumbs', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'name': l, 'item': SITE + h} for i, (h, l) in enumerate(crumbs)] + [
         {'@type': 'ListItem', 'position': len(crumbs) + 1, 'name': p['h1_plain']}]}
-    person = {'@type': 'Person', '@id': SITE + '/#nikita', 'name': 'Нікіта Конєв', 'url': SITE + '/main/', 'sameAs': [LI_URL]}
+    person = {'@type': 'Person', '@id': SITE + '/#nikita', 'name': 'Нікіта Конєв', 'url': SITE + HOME, 'sameAs': [LI_URL]}
     nodes = p['ld'](url) + [crumb_ld, person]
     tg_href = tg(p['tg_text'])
     return f'''<!doctype html>
@@ -141,12 +145,12 @@ def shell(p):
 <a class="skip" href="#zmist">Перейти до змісту</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="top-name" href="/main/">Нікіта Конєв</a>
+    <a class="top-name" href="{HOME}">Нікіта Конєв</a>
     <nav class="top-nav" aria-label="Розділи сайту">
-      <a href="/main/#konsalting">Консалтинг</a>
-      <a href="/main/#poza-rolliu">Поза роллю</a>
-      <a href="/main/#instrumenty">Інструменти</a>
-      <a href="/main/#pro-mene">Про мене</a>
+      <a href="{HOME}#konsalting">Консалтинг</a>
+      <a href="{HOME}#poza-rolliu">Поза роллю</a>
+      <a href="{HOME}#instrumenty">Інструменти</a>
+      <a href="{HOME}#pro-mene">Про мене</a>
     </nav>
     <a class="top-cta" href="#kontakt">Написати</a>
   </div>
@@ -178,13 +182,13 @@ def shell(p):
 <footer class="foot">
   <div class="wrap">
     <nav class="foot-nav" aria-label="Інші сторінки сайту">
-      <a href="/main/">Консалтинг</a>
+      <a href="{HOME}">Консалтинг</a>
       <a href="/audyt-biznesu/">Аудит бізнесу</a>
       <a href="/audyt-viddilu-prodazhiv/">Аудит відділу продажів</a>
       <a href="/stratehichna-sesiia/">Стратегічна сесія</a>
       <a href="/rozbory/">Розбори</a>
       <a href="/diagnostyka/">Діагностика бізнесу</a>
-      <a href="/">Група «Поза роллю»</a>
+      <a href="{CLUB}">Група «Поза роллю»</a>
       <a href="/rynok/">Ринок керівних вакансій</a>
       <a href="/business/">Квіз і словник</a>
     </nav>
@@ -263,7 +267,7 @@ def page_ld(name, desc):
 
 
 PAGES = []
-CONS = ('/main/#konsalting', 'Консалтинг')
+CONS = (HOME + '#konsalting', 'Консалтинг')
 
 # ------------------------------------------------------------ аудит бізнесу
 t = 'Аудит бізнесу: де компанія втрачає гроші · Нікіта Конєв'
@@ -352,7 +356,7 @@ PAGES.append(dict(
         blk('Скільки коштує', f'<p>Вартість залежить від розміру команди й&nbsp;обсягу підготовки. {COST}</p>'),
         blk('Перед сесією', '<div class="cards">'
             + card('/business/komanda/', 'Інструмент · для команди', 'Командний квіз', 'Дайте керівникам ті самі десять запитань і&nbsp;подивіться, де відповіді розходяться. На сесії обговорите саме це.')
-            + card('/main/#konsalting', 'Консалтинг', 'Інші формати', 'Аудит бізнесу, консультації та робота едвайзером.') + '</div>'),
+            + card(HOME + '#konsalting', 'Консалтинг', 'Інші формати', 'Аудит бізнесу, консультації та робота едвайзером.') + '</div>'),
     ]),
     end_h='Про що має домовитися ваша команда?', tg_text='Добрий день, Нікіто! Хочу обговорити стратегічну сесію для команди.', ld=service_ld('Стратегічна сесія для команди', dsc)))
 
@@ -512,7 +516,7 @@ DG_JS = r"""<script>
 t = 'Діагностика бізнесу: чи окупається залучення клієнтів · калькулятор'
 dsc = 'Безкоштовний калькулятор на 5 хвилин: введіть заявки, покупки й витрати за два періоди і побачите, чи окупає перша покупка залучення клієнта та що перевірити далі.'
 PAGES.append(dict(
-    path='/diagnostyka/', title=t, desc=dsc, crumbs=[('/main/#instrumenty', 'Інструменти')], eyebrow='Інструмент · 5 хвилин', h1='Діагностика бізнесу: де губляться гроші', h1_plain='Діагностика бізнесу',
+    path='/diagnostyka/', title=t, desc=dsc, crumbs=[(HOME + '#instrumenty', 'Інструменти')], eyebrow='Інструмент · 5 хвилин', h1='Діагностика бізнесу: де губляться гроші', h1_plain='Діагностика бізнесу',
     lead='Введіть заявки, покупки й&nbsp;витрати. Побачите, чи окупає перша покупка залучення клієнта і&nbsp;що перевірити далі. Без реєстрації: цифри лишаються у&nbsp;вашому браузері.',
     body='\n'.join([
         '<section class="blk"><div class="paper">'

@@ -1,0 +1,49 @@
+name: Root swap
+
+# Одноразове перенесення: консалтинг стає на корінь домену, сторінка групи «Поза роллю» переїжджає на /poza-rolliu/.
+# Запускається сам 26 грудня 2026 року близько 06:17 за Києвом (набір у групу триває до 25 грудня включно).
+# Раніше або пізніше можна запустити вручну: Actions → Root swap → Run workflow.
+# Скрипт сам перевіряє результат: якщо щось не так, нічого не публікує. Повторний запуск нічого не змінює.
+# Після перенесення цей файл можна видалити.
+
+on:
+  schedule:
+    - cron: '17 4 26 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - name: Перенести консалтинг на корінь домену
+        run: python3 tools/swap-root.py "$(TZ=Europe/Kyiv date +%F)"
+      - name: Закомітити зміни, якщо вони є
+        id: commit
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Консалтинг на корені домену, група на /poza-rolliu/"
+            git pull --rebase
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Перенесення вже зроблено, змін немає."
+          fi
+      - name: Зачекати, поки GitHub Pages викладе зміни
+        if: steps.commit.outputs.changed == 'true'
+        run: sleep 150
+      - name: Повідомити пошукові системи (IndexNow)
+        if: steps.commit.outputs.changed == 'true'
+        run: node tools/indexnow.mjs "" "$(git rev-parse HEAD)" "true"

@@ -52,7 +52,16 @@ const ROLES = [
 ].map(r => Object.assign(r, { rx: new RegExp(B + r.re + E, 'i') }));
 
 /* ── дані ── */
-const main = read('rynok/index.html');
+// Адреси сторінки консалтингу і групи: tools/site.json. Сторінку /rynok/ збирають окремо (з шаблону),
+// тому її посилання тут приводяться до цих адрес після кожного оновлення, а сторінки ролей успадковують їх.
+const CFG = JSON.parse(read('tools/site.json'));
+const HOME = CFG.consulting, CLUB = CFG.club;
+let main = read('rynok/index.html');
+{
+  let fixed = main.replace(/(data-ev="cta_club[a-z_]*" href=")https:\/\/koniev\.com\.ua\/(?:poza-rolliu\/)?(")/g, `$1${SITE}${CLUB}$2`);
+  if (HOME === '/') fixed = fixed.replace(/(href="|"url": ?")((?:https:\/\/koniev\.com\.ua)?)\/main\/(?=["#?])/g, '$1$2/');
+  if (fixed !== main) { main = fixed; write('rynok/index.html', main); }
+}
 const rows = JSON.parse(read('rynok/listings.json')).map(a => ({ site: a[0], title: a[1], emp: a[2], layer: a[3], fn: a[4], place: a[5], pay: a[6], cur: a[7], apps: a[10], flags: a[11], url: a[12], pos: a[13] }));
 const need = (m, what) => { if (!m) throw new Error('У rynok/index.html не знайдено: ' + what); return m; };
 const snapISO = need(main.match(/"dateModified": ?"(\d{4}-\d{2}-\d{2})"/), 'дату зрізу (dateModified)')[1];
@@ -87,7 +96,7 @@ function page(role, list) {
   const graph = [
     { '@type': 'CollectionPage', '@id': url, url, name: role.h1, description: desc, inLanguage: 'uk', dateModified: snapISO, isPartOf: { '@id': SITE + BASE }, author: { '@id': SITE + '/#nikita' }, breadcrumb: { '@id': url + '#crumbs' } },
     { '@type': 'BreadcrumbList', '@id': url + '#crumbs', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ринок керівних вакансій', item: SITE + BASE }, { '@type': 'ListItem', position: 2, name: role.h1 }] },
-    { '@type': 'Person', '@id': SITE + '/#nikita', name: 'Нікіта Конєв', url: SITE + '/main/', sameAs: ['https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/'] },
+    { '@type': 'Person', '@id': SITE + '/#nikita', name: 'Нікіта Конєв', url: SITE + HOME, sameAs: ['https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/'] },
   ];
   const byLayer = [0, 1, 2].map(l => list.filter(r => r.layer === l).sort((a, b) => (a.cur ? 0 : 1) - (b.cur ? 0 : 1)));
   let promoI = 0;

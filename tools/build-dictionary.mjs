@@ -32,6 +32,10 @@ const RESERVED = new Set(['dictionary', 'index', 'favicon', 'og', 'quiz']);
 
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const write = (p, s) => { const f = path.join(ROOT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
+// Адреси сторінки консалтингу і групи: один файл на всі скрипти, щоб перенесення на корінь домену не потребувало правок тут.
+const CFG = JSON.parse(read('tools/site.json'));
+const HOME = CFG.consulting, CLUB = CFG.club;
+const HOME_SRC = HOME === '/' ? 'index.html' : HOME.replace(/^\/|\/$/g, '') + '/index.html';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ld = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const sha = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 12);
@@ -56,7 +60,7 @@ const ORDER = TOPICS.flatMap(tp => tp.t);
 const QUIZ_LEN = PER * ZK.length;
 
 const webSite = { '@type': 'WebSite', '@id': SITE + BASE + '#site', name: BRAND, url: SITE + BASE, inLanguage: 'uk' };
-const person = { '@type': 'Person', '@id': SITE + '/#nikita', name: AUTHOR.name, url: SITE + '/main/', sameAs: [AUTHOR.url] };
+const person = { '@type': 'Person', '@id': SITE + '/#nikita', name: AUTHOR.name, url: SITE + HOME, sameAs: [AUTHOR.url] };
 const termSet = { '@type': 'DefinedTermSet', '@id': SITE + DICT + '#set', name: `${BRAND}: словник для керівників`, url: SITE + DICT, inLanguage: 'uk' };
 
 
@@ -66,8 +70,8 @@ const spaDesc = `Квіз для керівників на 6 хвилин і с�
 spa = spa.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(spaDesc)}">`);
 if (!spa.includes(`href="${DICT}"`)) spa = spa.replace('<a href="https://www.linkedin.com/in/', `<a href="${DICT}">усі статті словника</a> · <a href="https://www.linkedin.com/in/`);
 // Посилання на сторінку консалтингу стоїть першим у переліку автора.
-if (!spa.includes('href="/main/"')) spa = spa.replace('Зібрав Нікіта Конєв: <a ', 'Зібрав Нікіта Конєв: <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a> · <a ');
-if (!spa.includes('href="/main/"')) throw new Error('Не вдалося додати посилання на /main/ у футер business/index.html');
+if (!spa.includes('data-ev="main_click_footer"')) spa = spa.replace('Зібрав Нікіта Конєв: <a ', 'Зібрав Нікіта Конєв: <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a> · <a ');
+if (!spa.includes('data-ev="main_click_footer"')) throw new Error('Не вдалося додати посилання на консалтинг у футер business/index.html');
 // Результат квізу: спершу діагностика й аудит, далі група; набір у групу до 25 грудня.
 spa = spa.replace('Date.now()<Date.parse("2026-12-18T22:00:00Z")?" Набір у першу групу до 18 грудня.":""', 'Date.now()<Date.parse("2026-12-25T22:00:00Z")?" Набір у першу групу до 25 грудня.":""');
 if (!spa.includes('data-ev="diag_click_result"')) {
@@ -78,6 +82,11 @@ if (!spa.includes('data-ev="diag_click_result"')) {
 // У футері спершу аудит і консалтинг, решта проєктів другим рядком.
 if (!spa.includes('href="/audyt-biznesu/"')) spa = spa.replace('Зібрав Нікіта Конєв: <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a> · ', '<b>Нікіта Конєв:</b> <a href="/audyt-biznesu/" data-ev="audit_click_footer">аудит бізнесу</a> і <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a>.<br>Ще від автора: ');
 if (!spa.includes('href="/audyt-biznesu/"')) throw new Error('Не вдалося оновити футер business/index.html');
+// Адреси консалтингу і групи у футері й на екрані результату завжди відповідають tools/site.json.
+spa = spa.replace(/<a href="[^"]*" data-ev="main_click_footer">/, `<a href="${HOME}" data-ev="main_click_footer">`);
+spa = spa.replace(/<a href="[^"]*"((?: target="_blank")?(?: rel="noopener")?) data-ev="club_click_footer">/, `<a href="${SITE}${CLUB}?utm_source=kviz&utm_medium=footer"$1 data-ev="club_click_footer">`);
+spa = spa.replace(/const CLUB="[^"]*";/, `const CLUB="${SITE}${CLUB}";`);
+if (!spa.includes(`const CLUB="${SITE}${CLUB}";`) || !spa.includes(`href="${SITE}${CLUB}?utm_source=kviz&utm_medium=footer"`)) throw new Error('Не вдалося оновити адресу групи в business/index.html');
 if (!spa.includes(`href="${BASE}komanda/"`)) spa = spa.replace(`<a href="${DICT}">усі статті словника</a>`, `<a href="${DICT}">усі статті словника</a> · <a href="${BASE}komanda/">командний квіз</a>`);
 const spaLd = `<!--seo--><script type="application/ld+json">${ld({ '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebPage', '@id': SITE + BASE, url: SITE + BASE, name: `${BRAND}: квіз і словник для керівників`, description: spaDesc, inLanguage: 'uk', isPartOf: { '@id': webSite['@id'] }, author: { '@id': person['@id'] }, hasPart: { '@id': termSet['@id'] } },
@@ -93,8 +102,8 @@ if (leadTxt && noteTxt) {
   if (!spa.includes('/*seo*/')) spa = spa.replace('</style>', '/*seo*/.js .nojs{display:none}main{min-height:100vh}/*/seo*/\n</style>');
   if (!spa.includes('<!--js-->')) spa = spa.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<!--js--><script>document.documentElement.className="js"</script>');
 }
-/* ── спільний вигляд із головною: шрифт і кольори беруться з main/index.html ── */
-const mainCss = (read('main/index.html').match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1];
+/* ── спільний вигляд із головною: шрифт і кольори беруться зі сторінки консалтингу ── */
+const mainCss = (read(HOME_SRC).match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1];
 const fontFace = (mainCss.match(/@font-face\{[^}]*\}/) || [''])[0];
 const tok = name => { const m = mainCss.match(new RegExp('--' + name + ':(#[0-9A-Fa-f]{3,8})')); if (!m) throw new Error('На головній немає кольору --' + name); return m[1]; };
 if (!fontFace) throw new Error('На головній не знайдено @font-face');
@@ -235,7 +244,7 @@ ${top}
   ${t.s ? `<div><dt>Джерело</dt><dd class="small">${t.s[1] ? `<a href="${esc(t.s[1])}" target="_blank" rel="noopener">${esc(t.s[0])}</a>` : esc(t.s[0])}</dd></div>` : ''}</dl>
 </article>${quiz}
 ${sib.length ? `<section class="sib"><h2>Поруч у темі «${esc(tp.n)}»</h2>${sib.map(s => `<a class="hit" href="${href(s.id)}"><b>${esc(s.n)}</b><span>${esc(firstSentence(s))}</span></a>`).join('')}</section>` : ''}
-<aside class="author"><span class="small">Автор словника</span><p><b>Нікіта Конєв.</b> Екс-CEO Neoversity, 14 років в EdTech. Консультую власників і CEO: <a href="/audyt-biznesu/" data-ev="term_author_audit">аудит бізнесу</a> та <a href="/main/" data-ev="term_author_main">інші формати</a>. Свої цифри можна порахувати в <a href="/diagnostyka/" data-ev="term_author_diag">діагностиці бізнесу</a>.</p></aside>
+<aside class="author"><span class="small">Автор словника</span><p><b>Нікіта Конєв.</b> Екс-CEO Neoversity, 14 років в EdTech. Консультую власників і CEO: <a href="/audyt-biznesu/" data-ev="term_author_audit">аудит бізнесу</a> та <a href="${HOME}" data-ev="term_author_main">інші формати</a>. Свої цифри можна порахувати в <a href="/diagnostyka/" data-ev="term_author_diag">діагностиці бізнесу</a>.</p></aside>
 <div class="pn">${prev ? `<a href="${href(prev.id)}">← ${esc(prev.n)}</a>` : '<span></span>'}${next ? `<a href="${href(next.id)}" style="text-align:right">${esc(next.n)} →</a>` : '<span></span>'}</div>
 <div class="row"><a class="btn acc" href="${BASE}" data-ev="term_cta_quiz">Пройти квіз · 6 хвилин</a><a class="btn ghost" href="${DICT}">До покажчика словника</a></div>
 </div></main>
