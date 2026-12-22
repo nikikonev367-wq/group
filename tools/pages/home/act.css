@@ -1,0 +1,105 @@
+/* ---------- перша дія: купа цифр і розбір ---------- */
+.act{position:relative;background:var(--sun)}
+.stage{position:relative;overflow:hidden;background:var(--sun);color:var(--ink)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.tape{position:relative;z-index:2;overflow:hidden;background:var(--ink);color:#fff;font-stretch:87.5%;font-size:1.0625rem;font-weight:680;line-height:1.2}
+.tape-s{padding:11px var(--gut) 12px}
+.tape-run{display:none;width:max-content;white-space:nowrap}
+.tape-g{display:flex;align-items:center;padding:11px 0 12px}
+.tape-g span{padding:0 .7em}
+.tape-g .x{padding:0;color:var(--sun);font-size:1.25em;font-weight:830;line-height:.8}
+.hero{position:relative;z-index:2}
+.hero .wrap{padding-top:calc(60px + clamp(8px,2.2svh,30px))}
+.hero h1{font-size:min(11.75vw,6.9svh,3.6rem)}
+.hero .ln{display:block}
+.hero .lead{margin-top:clamp(12px,2svh,28px);max-width:27em}
+.hero .acts{margin-top:clamp(14px,2.2svh,30px)}
+.case-in{position:relative;z-index:2;padding-top:66px}
+.case h2{max-width:9.5em;font-size:clamp(1.75rem,7.6vw,3.5rem);line-height:1}
+.cap{padding:26px 0;border-top:2px solid rgba(255,255,255,.18)}
+.cap .num{font-size:clamp(4.5rem,23vw,11rem);color:var(--sun)}
+.cap .num{margin-bottom:.16em}
+.cap .num-w{margin-left:-.03em;font-size:clamp(3.75rem,19vw,8rem);letter-spacing:-.05em}
+.cap .num-s{font-size:clamp(2.75rem,14vw,5.5rem);letter-spacing:-.035em;white-space:nowrap}
+.cap p{max-width:27em;text-wrap:pretty}
+.cap h3{margin-bottom:10px}
+.cap b{font-weight:760}
+.lg{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:.9375rem;color:var(--fog)}
+.lg span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;border-radius:50%;background:var(--c)}
+.say{display:grid;gap:8px;margin:0 0 14px}
+.say p{position:relative;width:fit-content;padding:11px 16px 12px;border-radius:20px;line-height:1.32}
+.say .m{background:var(--sky);color:var(--ink);border-bottom-left-radius:5px}
+.say .s{justify-self:end;background:var(--clay);color:var(--ink);border-bottom-right-radius:5px}
+.say b{font-weight:760}
+.pick{display:none;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pick button{min-height:48px;padding:0 20px;border-radius:999px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);font-weight:700;transition:background-color .2s,color .2s}
+.pick button:hover,.pick button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:none}
+.pick-re{min-height:2.7em;margin-top:12px;font-weight:640;color:var(--sun)}
+.pick-re:empty{display:none}
+.tag{display:none}
+.bloom,.prog,.next{display:none}
+.case .fine{color:var(--fog)}
+
+/* сцена з прокруткою */
+.js .act{height:calc(100svh + var(--n)*78svh + 116svh)}
+.js .stage{position:sticky;top:0;height:100svh;transition:background-color .6s,color .4s}
+.js .stage.dark{background:var(--ink);color:#fff}
+.js .stage .hero,.js .stage .case{position:absolute;inset:0}
+.js .hero{transition:opacity .35s,transform .6s var(--ease),visibility 0s}
+.js .stage.dark .hero{opacity:0;visibility:hidden;transform:translateY(-34px);transition:opacity .25s,transform .5s var(--ease),visibility 0s .25s}
+.js .case{opacity:0;visibility:hidden;transition:opacity .4s}
+.js .stage.dark .case{opacity:1;visibility:visible;transition:opacity .5s .15s}
+.js .case-in{height:100%}
+.js .plot{position:absolute;left:var(--gut);right:var(--gut);top:calc(80px + 3*clamp(1.75rem,7.6vw,3.5rem));bottom:calc(45svh + 12px)}
+.js .caps{position:absolute;left:var(--gut);right:var(--gut);top:55svh;bottom:calc(var(--bar) + 26px)}
+.js .cap{position:absolute;inset:0;padding:0;border:0;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.js .cap.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s .12s,transform .6s var(--ease) .12s,visibility 0s}
+.js .pick{display:flex}
+.js .tag{position:absolute;z-index:3;display:block;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap;font-size:.9375rem;line-height:1.2;transition:opacity .4s}
+.js .tag b{display:block;font-stretch:87.5%;font-size:1.375rem;font-weight:800;letter-spacing:-.02em}
+.js .tag.on{opacity:1;transition:opacity .5s .7s}
+.tag-w{color:var(--clay-hi)}.tag-c{color:#8FA2FF}.tag-l{color:#fff}
+.js .prog{position:absolute;z-index:3;display:flex;flex-direction:column;gap:9px;right:var(--gut);top:70px}
+.prog i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);transition:background-color .3s,transform .4s var(--pop)}
+.prog i.on{background:var(--sun);transform:scale(1.45)}
+.js .bloom{position:absolute;z-index:4;display:block;left:50%;top:50%;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:var(--mist);transform:scale(0);will-change:transform}
+@media (prefers-reduced-motion:no-preference){
+  .tape-s{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .tape-run{display:flex;animation:tape 46s linear infinite}
+  .tape:hover .tape-run{animation-play-state:paused}
+  .js .hero .i::before{animation:drop 1.15s var(--d,.5s) both}
+  .js .hero .i>span{animation:squash .5s calc(var(--d,.5s) + .42s) both;transform-origin:50% 84%}
+}
+@keyframes tape{to{transform:translateX(-50%)}}
+@keyframes drop{0%{transform:translateY(-105vh);animation-timing-function:cubic-bezier(.5,0,.9,.6)}42%{transform:none;animation-timing-function:cubic-bezier(.1,.6,.4,1)}60%{transform:translateY(-.62em);animation-timing-function:cubic-bezier(.6,0,.9,.5)}76%{transform:none;animation-timing-function:cubic-bezier(.1,.6,.4,1)}87%{transform:translateY(-.16em);animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{transform:none}}
+@keyframes squash{0%,100%{transform:none}35%{transform:scaleY(.86)}}
+@media (min-width:860px){
+  .hero .wrap{padding-top:calc(76px + clamp(14px,4svh,54px))}
+  .hero h1{font-size:min(8.3vw,14.2svh,8.25rem)}
+  .hero .lead{max-width:24em}
+  .case-in{padding-top:112px}
+  .js .plot{left:auto;right:max(var(--gut),calc((100vw - var(--max))/2));top:116px;bottom:84px;width:min(56vw,820px)}
+  .js .caps{left:max(var(--gut),calc((100vw - var(--max))/2));right:auto;top:auto;bottom:92px;width:min(33vw,440px);height:52svh}
+  .js .cap{display:flex;flex-direction:column;justify-content:flex-end}
+  .case h2{max-width:7.6em}
+  .js .prog{right:22px;top:50%;transform:translateY(-50%)}
+  .cap .num{font-size:min(15vw,26svh)}
+  .cap .num-w{font-size:min(9.4vw,17svh)}
+  .cap .num-s{font-size:min(6vw,11svh)}
+  .cap p{font-size:1.25rem;line-height:1.42}
+  .cap .lg{font-size:1rem}
+  .js .tag{font-size:1.0625rem}
+  .js .tag b{font-size:1.75rem}
+}
+@media (max-width:859px){
+  .hero .acts .btn-hot{display:none}
+  .js .cap .num{font-size:min(20vw,10svh)}
+  .js .cap .num-w{font-size:min(16.5vw,8.4svh)}
+  .js .cap .num-s{font-size:min(12.6vw,7svh)}
+  .cap p{font-size:clamp(1rem,2.25svh,1.125rem);line-height:1.4}
+  .say{gap:6px;margin-bottom:10px}
+  .say p{padding:9px 15px 10px;border-radius:18px;font-size:clamp(.9375rem,2.1svh,1.0625rem)}
+  .pick{gap:6px;margin-top:10px;flex-wrap:nowrap}
+  .pick button{flex:1 1 auto;min-height:46px;padding:0 8px;font-size:clamp(.875rem,3.95vw,1.0625rem)}
+  .pick-re{min-height:0;margin-top:10px;font-size:clamp(.9375rem,2.1svh,1.0625rem);line-height:1.34}
+}

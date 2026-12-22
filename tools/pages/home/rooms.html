@@ -1,0 +1,275 @@
+<!-- ================= один відсоток ================= -->
+<section class="pct" data-tone="light" aria-labelledby="h-pct">
+  <div class="wrap">
+    <h2 id="h-pct">Скільки коштує один відсоток у&nbsp;вас?</h2>
+    <div class="pct-in" data-pct>
+      <p class="pct-say">Щомісяця до нас приходить <label><span class="vh">Заявок на місяць</span><input name="n" inputmode="numeric" autocomplete="off" value="1 000" size="6"></label> заявок, середній чек <label><span class="vh">Середній чек, грн</span><input name="c" inputmode="numeric" autocomplete="off" value="12 000" size="7"></label>&nbsp;грн.</p>
+      <p class="pct-out" role="status" aria-live="polite"><span class="pct-k">Плюс один відсотковий пункт конверсії дасть</span> <output class="num" data-pct-out>1&nbsp;440&nbsp;000</output> <span class="pct-k">грн виручки на рік</span></p>
+      <div class="pct-more">
+        <p>З&nbsp;цього я&nbsp;починаю роботу: шукаю крок, на якому цей відсоток найлегше взяти.</p>
+        <a class="btn btn-d" href="/voronka/" data-ev="pct_funnel">Розкласти воронку по кроках</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ситуації ================= -->
+<section class="room room-white" id="konsalting" data-tone="light" aria-labelledby="h-sit">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-sit">З&nbsp;чим до мене приходять</h2>
+      <p class="lead">Консультую власників, CEO й&nbsp;комерційних директорів. Оберіть ситуацію, схожу на вашу, і&nbsp;побачите, що я&nbsp;перевірю спершу.</p>
+    </div>
+    <div class="sits">
+{SITS}
+    </div>
+  </div>
+</section>
+
+<!-- ================= досвід ================= -->
+<section class="track" id="praktyka" data-tone="dark" aria-labelledby="h-track" style="--n:4">
+  <div class="tstage" data-track>
+    <canvas data-people aria-hidden="true"></canvas>
+    <div class="wrap track-in">
+      <h2 id="h-track">За що я&nbsp;відповідав</h2>
+      <div class="plot" data-tplot></div>
+      <div class="ttags" aria-hidden="true"></div>
+      <div class="caps">
+        <article class="cap" data-cap="1">
+          <p class="num">1&nbsp;500</p>
+          <h3>людей у&nbsp;команді продажів</h3>
+          <p>Директор з&nbsp;продажів, EdTech-компанія. Кожна крапка тут це людина з&nbsp;команди. Починав із першої лінії: за шість років вона виросла з&nbsp;нуля до 500 людей. Плинність скоротив утричі.</p>
+        </article>
+        <article class="cap" data-cap="2">
+          <p class="num num-s">×2 ×2 ×2</p>
+          <h3>виручка, три роки поспіль</h3>
+          <p>Та&nbsp;сама компанія й&nbsp;команда. Щороку виручка подвоювалася, а&nbsp;витрати я&nbsp;паралельно оптимізував.</p>
+        </article>
+        <article class="cap" data-cap="3">
+          <p class="num">−40%</p>
+          <h3>вартість залучення клієнта за рік</h3>
+          <p>Комерційний директор, EdTech-компанія з&nbsp;виручкою $85&nbsp;млн на рік. Звів маркетинг і&nbsp;продажі в&nbsp;одне дерево метрик, прив’язав до нього бюджети й&nbsp;бонуси. Частка апсейлів і&nbsp;преміуму зросла вдвічі, а&nbsp;найкращий запуск приніс близько $4&nbsp;млн за добу.</p>
+        </article>
+        <article class="cap" data-cap="4">
+          <p class="num">×4</p>
+          <h3>виручка Neoversity за рік</h3>
+          <p>Комерційний директор, згодом CEO онлайн-університету. Змінив склад команди й&nbsp;перебудував продаж від першого контакту до вступу.</p>
+        </article>
+      </div>
+      <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= що отримує клієнт ================= -->
+<section class="room" id="audyt" data-tone="light" aria-labelledby="h-desk">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-desk">Що лежатиме у&nbsp;вас на столі після аудиту</h2>
+      <p class="lead">Чотири сторінки, з&nbsp;якими можна йти до команди. Школа нижче вигадана, арифметика справжня.</p>
+    </div>
+    <div class="folder" data-folder>
+      <div class="ears" role="tablist" aria-label="Сторінки аудиту">
+        <button role="tab" id="ear-1" aria-controls="sheet-1" aria-selected="true" style="--c:var(--clay)" data-ev="sheet_1">Втрати</button>
+        <button role="tab" id="ear-2" aria-controls="sheet-2" aria-selected="false" tabindex="-1" style="--c:var(--sun)" data-ev="sheet_2">Важелі</button>
+        <button role="tab" id="ear-3" aria-controls="sheet-3" aria-selected="false" tabindex="-1" style="--c:#8FA2FF" data-ev="sheet_3">План</button>
+        <button role="tab" id="ear-4" aria-controls="sheet-4" aria-selected="false" tabindex="-1" style="--c:var(--ink);--e:#fff" data-ev="sheet_4">Стоп</button>
+      </div>
+      <div class="sheets">
+        <article class="sheet" id="sheet-1" role="tabpanel" aria-labelledby="ear-1" style="--c:var(--clay)">
+          <div class="sheet-t"><h3>Де губляться гроші</h3><p>Онлайн-школа: 2&nbsp;000 заявок на місяць, середній чек 25&nbsp;000 грн, виручка 3,3&nbsp;млн грн.</p></div>
+          <ol class="fun">
+            <li style="--w:100"><b>2&nbsp;000</b><span>залишили заявку</span></li>
+            <li style="--w:60"><b>1&nbsp;200</b><span>поговорили з&nbsp;менеджером</span><i>60%</i></li>
+            <li style="--w:30"><b>600</b><span>записалися на пробний урок</span><i>50%</i></li>
+            <li style="--w:16.5"><b>330</b><span>прийшли на нього</span><i>55%</i></li>
+            <li style="--w:6.6" class="hot"><b>132</b><span>оплатили курс</span><i>40%</i></li>
+          </ol>
+          <p class="sheet-n"><b>198 людей побачили урок і&nbsp;пішли без оплати.</b> На кожного вже витратили рекламу, дзвінок і&nbsp;годину викладача, тому ця втрата найдорожча.</p>
+        </article>
+        <article class="sheet" id="sheet-2" role="tabpanel" aria-labelledby="ear-2" style="--c:var(--sun)">
+          <div class="sheet-t"><h3>За що братися першим</h3><p>Кожен крок піднімаємо на п’ять відсоткових пунктів і&nbsp;дивимося, скільки це додає до виручки за рік.</p></div>
+          <ol class="lev">
+            <li style="--w:100"><span>Оплата після пробного<small>40% → 45%</small></span><b>+4,95&nbsp;млн</b></li>
+            <li style="--w:80"><span>Запис на пробний<small>50% → 55%</small></span><b>+3,96&nbsp;млн</b></li>
+            <li style="--w:72.7"><span>Прихід на пробний<small>55% → 60%</small></span><b>+3,60&nbsp;млн</b></li>
+            <li style="--w:66.7"><span>Розмова з&nbsp;менеджером<small>60% → 65%</small></span><b>+3,30&nbsp;млн</b></li>
+          </ol>
+          <p class="sheet-n"><b>Разом +18,3&nbsp;млн грн на рік.</b> Це більше за суму чотирьох рядків, бо кроки воронки множаться.</p>
+        </article>
+        <article class="sheet" id="sheet-3" role="tabpanel" aria-labelledby="ear-3" style="--c:#8FA2FF">
+          <div class="sheet-t"><h3>План на 90 днів</h3><p>Одна крапка це один день. У&nbsp;кожного етапу є&nbsp;відповідальний і&nbsp;рішення наприкінці.</p></div>
+          <div class="days" aria-hidden="true">{DAYS}</div>
+          <ol class="plan">
+            <li><b>До 30-го дня</b>Половина менеджерів називає ціну й&nbsp;дату старту просто на пробному уроці, решта працює як раніше. Відповідає керівник продажів.</li>
+            <li><b>До 60-го дня</b>Якщо в&nbsp;першій групі оплат більше, переходить увесь відділ. Запускаємо нагадування за добу й&nbsp;за годину до уроку.</li>
+            <li><b>До 90-го дня</b>Рахуємо, за скільки місяців окупився новий клієнт. CEO вирішує, чи додавати реклами.</li>
+          </ol>
+        </article>
+        <article class="sheet" id="sheet-4" role="tabpanel" aria-labelledby="ear-4" style="--c:var(--ink)">
+          <div class="sheet-t"><h3>Чого поки не робити</h3><p>Ця сторінка зазвичай економить більше, ніж решта.</p></div>
+          <ol class="stop">
+            <li><b>Додавати реклами</b>Нові заявки загубляться на тому самому кроці, що й&nbsp;старі.</li>
+            <li><b>Давати знижку 20%</b>Маржа тут 40%. Щоб заробити стільки ж, довелося б продавати вдвічі більше.</li>
+            <li><b>Міняти керівника продажів</b>Між пробним уроком і&nbsp;оплатою не було відповідального. Новий керівник прийде в&nbsp;ту саму діру.</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+    <div class="acts desk-acts">
+      <a class="btn btn-d" href="/audyt-biznesu/" data-ev="desk_audit">Як проходить аудит</a>
+      <a class="lnk" href="/voronka/" data-ev="desk_funnel">Порахувати свою воронку</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= формати ================= -->
+<section class="room room-white" id="formaty" data-tone="light" aria-labelledby="h-form">
+  <div class="wrap">
+    <div class="head"><h2 id="h-form">Чотири формати</h2></div>
+    <ul class="forms">
+      <li class="form form-1"><svg viewBox="0 0 120 120" aria-hidden="true">{P_AUDIT}</svg><div><h3>Аудит бізнесу</h3><p>Звіряю фінансовий звіт, рекламні витрати й&nbsp;продажі в&nbsp;CRM, розмовляю з&nbsp;вами та&nbsp;керівниками напрямів. Показую, що гальмує зростання, і&nbsp;даю план на 90 днів.</p><p class="form-l"><a href="/audyt-biznesu/" data-ev="job_audit">Аудит бізнесу</a><a href="/audyt-viddilu-prodazhiv/" data-ev="job_sales_audit">Аудит відділу продажів</a></p></div><span class="form-k">Найчастіше починаємо з&nbsp;нього</span></li>
+      <li class="form"><svg viewBox="0 0 120 120" aria-hidden="true">{P_ONE}</svg><div><h3>Консультація</h3><p>Беремо одну задачу й&nbsp;доводимо її до рішення.</p></div></li>
+      <li class="form"><svg viewBox="0 0 120 120" aria-hidden="true">{P_TABLE}</svg><div><h3>Стратегічна сесія</h3><p>Керівники домовляються про ціль, пріоритети й&nbsp;відповідальних. Домовленості фіксую письмово.</p><p class="form-l"><a href="/stratehichna-sesiia/" data-ev="job_session">Як проходить сесія</a></p></div></li>
+      <li class="form"><svg viewBox="0 0 120 120" aria-hidden="true">{P_ROW}</svg><div><h3>Едвайзер</h3><p>Регулярно зустрічаємося вдвох і&nbsp;дивимося на цифри та&nbsp;рішення, які зараз перед вами.</p></div></li>
+    </ul>
+    <div class="faq" id="pytannia">
+      <h3 class="faq-h">До першої розмови</h3>
+      <dl>
+        <div><dt>Кому я&nbsp;буду корисний?</dt><dd>Власникам, CEO й&nbsp;комерційним директорам. Найкраще знаю онлайн-освіту, але беруся й&nbsp;за інші галузі. Найбільше користі там, де є&nbsp;потік заявок, відділ продажів і&nbsp;дані про оплати.</dd></div>
+        <div><dt>Скільки це коштує?</dt><dd>Вартість залежить від формату й&nbsp;обсягу роботи. Назву її після першої розмови, коли зрозумію задачу.</dd></div>
+        <div><dt>Що підготувати?</dt><dd>Для першої розмови досить описати ситуацію. Для аудиту знадобляться знеособлені дані з&nbsp;CRM, звіт про доходи й&nbsp;витрати, бюджет маркетингу та&nbsp;план продажів за той самий період.</dd></div>
+        <div><dt>Хто впроваджує план?</dt><dd>Ваша команда. У&nbsp;кожного кроку в&nbsp;плані є&nbsp;відповідальний, строк і&nbsp;рішення наприкінці. Якщо треба, лишаюся поруч едвайзером: звіряємо цифри й&nbsp;рухаємо план далі.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ================= інструменти ================= -->
+<section class="room room-hot" id="instrumenty" data-tone="light" aria-labelledby="h-tools">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-tools">Потренуйтеся на чужих грошах</h2>
+      <p class="lead">Усе відкрите: без реєстрації й&nbsp;оплати.</p>
+    </div>
+    <article class="sim">
+      <div class="sim-t">
+        <h3>Рік у&nbsp;кріслі CEO</h3>
+        <p>Ви керуєте онлайн-школою. Команда пише в&nbsp;чат, ви&nbsp;вирішуєте: реклама, знижки, найм, конфлікти. Вісім рішень, одна каса. Наприкінці побачите, яке з&nbsp;них коштувало найдорожче.</p>
+        <a class="btn btn-d btn-sun" href="/symuliator/" data-ev="sim_start">Сісти в&nbsp;крісло</a>
+      </div>
+      <div class="chat" aria-label="Перше рішення симулятора">
+        <div class="chat-h"><span>Січень</span><span class="chat-c">Каса: 2&nbsp;000&nbsp;000 грн</span></div>
+        <p class="msg"><b>Марта, засновниця</b>Хочу вдвічі більшу виручку до грудня. Подвоюємо рекламу?</p>
+        <ul class="ans">
+          <li><a href="/symuliator/?a=0" data-ev="sim_a0">Подвоюємо з&nbsp;понеділка</a></li>
+          <li><a href="/symuliator/?a=1" data-ev="sim_a1">Спершу порахую, скільки заявок витримає відділ</a></li>
+          <li><a href="/symuliator/?a=2" data-ev="sim_a2">Рекламу не чіпаю, лагодимо відповіді на заявки</a></li>
+        </ul>
+      </div>
+    </article>
+    <div class="tools2">
+      <a class="tool" href="/voronka/" data-ev="tools_funnel"><svg viewBox="0 0 120 84" aria-hidden="true">{P_FUN}</svg><h3>Ціна одного відсотка</h3><p>Розкладіть воронку по кроках і&nbsp;побачите, який лагодити першим і&nbsp;скільки він принесе.</p></a>
+      <a class="tool" href="/diagnostyka/" data-ev="tools_diag"><svg viewBox="0 0 120 84" aria-hidden="true">{P_DIAG}</svg><h3>Діагностика бізнесу</h3><p>П’ять чисел покажуть, чи окупає перша покупка залучення клієнта.</p></a>
+      <a class="tool" href="/business/komanda/" data-ev="tools_team"><svg viewBox="0 0 120 84" aria-hidden="true">{P_TEAM}</svg><h3>Командний квіз</h3><p>Ті&nbsp;самі десять запитань усім керівникам. Звіт покаже, де ви&nbsp;розумієте цифри по-різному.</p></a>
+    </div>
+    <div class="task" data-task>
+      <div class="task-in">
+        <p class="k task-k">Задача <span data-task-n>1</span> з&nbsp;3</p>
+        <h3 class="task-q" id="tq"></h3>
+        <div class="task-o" role="group" aria-labelledby="tq"></div>
+        <div class="task-r" role="status" aria-live="polite" hidden></div>
+        <noscript><p>Задачі з&nbsp;розборами зібрані на <a href="/rozbory/">сторінці розборів</a>.</p></noscript>
+      </div>
+      <div class="task-l">
+        <h3>Розбори</h3>
+        <ul>
+{ROZ}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= крім консалтингу ================= -->
+<section class="room" id="poza-rolliu" data-tone="light" aria-labelledby="h-club">
+  <div class="wrap">
+    <div class="head"><h2 id="h-club">Крім консалтингу</h2></div>
+    <div class="wins">
+      <article class="win win-club">
+        <svg class="ring" viewBox="0 0 220 220" aria-hidden="true">{RING}</svg>
+        <div><h3>Поза роллю</h3>
+        <p>Закрита група для керівників. Вісім людей вашого рівня, п’ять зустрічей онлайн. Розбираємо живі управлінські ситуації й&nbsp;говоримо про те, що не потрапляє у&nbsp;звіти.</p>
+        <a class="btn btn-d btn-hot" href="{CLUB}" data-ev="win_club">Детальніше про групу</a></div>
+      </article>
+      <article class="win win-rynok">
+        <canvas class="mkt" data-market data-n="{RY_N}" data-c="{RY_C}" aria-hidden="true"></canvas>
+        <div><h3>Ринок керівних вакансій</h3>
+        <p>Тут стільки крапок, скільки зараз відкритих оголошень на DOU, Djinni, work.ua і&nbsp;robota.ua: <b>{RY_NT}</b>. Жовті шукають C-suite, таких <b>{RY_CT}</b>. Перелік оновлюю щопонеділка.</p>
+        <a class="btn btn-d btn-sun" href="/rynok/" data-ev="win_rynok">Знайти вакансію</a></div>
+      </article>
+      <article class="win win-biz">
+        <div><h3>Мова бізнесу</h3>
+        <p>Квіз із 15 запитань про гроші, продажі, людей і&nbsp;стратегію. До нього є&nbsp;словник на 234 статті з&nbsp;прикладами на цифрах.</p>
+        <div class="acts"><a class="btn btn-d" href="/business/" data-ev="win_quiz">Пройти квіз</a><a class="btn btn-line" href="/business/dictionary/" data-ev="win_dict">Словник</a></div></div>
+        <ul class="terms" aria-label="Кілька статей словника"><li><a href="/business/cac/">CAC</a></li><li><a href="/business/strok-okupnosti/">Строк окупності</a></li><li><a href="/business/zakon-gudharta/">Закон Ґудгарта</a></li><li><a href="/business/kasovyi-rozryv/">Касовий розрив</a></li><li><a href="/business/bonusna-skhema/">Бонусна схема</a></li><li><a href="/business/yunit-ekonomika/">Юніт-економіка</a></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= про мене ================= -->
+<section class="room room-ink" id="pro-mene" data-tone="dark" aria-labelledby="h-about">
+  <div class="wrap about">
+    <figure class="face" data-face>
+      <img src="/host.webp" alt="Нікіта Конєв" width="768" height="1024" loading="lazy" decoding="async">
+      <canvas aria-hidden="true"></canvas>
+    </figure>
+    <div class="about-t">
+      <h2 id="h-about">Про мене</h2>
+      <p class="about-b">14 років я&nbsp;йшов одним шляхом: продажі, комерційний директор, CEO. Здавалося, що інакше не буває.</p>
+      <p>Останні два роки працював у&nbsp;Neoversity: прийшов комерційним директором, пішов із посади CEO. Пішов у&nbsp;вересні 2026-го, сам і&nbsp;в&nbsp;нікуди.</p>
+      <p>Відтоді працюю на себе: консультую бізнес, веду закриту групу для керівників і&nbsp;збираю відкриті дані про ринок керівних вакансій.</p>
+      <p class="glow">А&nbsp;ще придумав назву <b>«Сяйво»</b> для української національної мовної моделі. У&nbsp;«Дії» за неї віддали <a href="https://forbes.ua/news/ukraintsi-obrali-nazvu-dlya-natsionalnogo-shi-30032026-37568" rel="noopener" data-ev="about_siaivo">22&nbsp;601 голос</a>.</p>
+      <ol class="career" aria-label="Де я працював">
+        <li><span class="logo"><img src="/main/logos/neoversity.svg" alt="Neoversity" width="249" height="31" loading="lazy" decoding="async"></span><span>Комерційний директор, CEO</span></li>
+        <li><span class="logo logo-sq"><img src="/main/logos/like.png" alt="Like Центр" width="222" height="240" loading="lazy" decoding="async"></span><span>Комерційний директор</span></li>
+        <li><span class="logo"><img src="/main/logos/skyeng.svg" alt="Skyeng" width="147" height="23" loading="lazy" decoding="async"></span><span>Від керівника першої лінії до директора з&nbsp;продажів B2C</span></li>
+      </ol>
+      <a class="btn btn-white btn-d" href="{LI_URL}" rel="noopener" data-ev="about_linkedin">Уся кар’єра в&nbsp;LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= контакт ================= -->
+<section class="room room-sun end" id="kontakt" data-tone="light" aria-labelledby="h-end">
+  <div class="wrap end-in">
+    <div class="end-t">
+      <h2 id="h-end">Що ви&nbsp;зараз <span class="nw">вир<span class="i" style="--c:var(--clay)"><span>і</span></span>шуєте?</span></h2>
+      <p class="lead">Напишіть, хто ви&nbsp;і&nbsp;яке рішення зараз перед вами. Відповідаю сам. Після першої розмови скажу, чи&nbsp;можу допомогти, у&nbsp;якому форматі та&nbsp;скільки це коштуватиме.</p>
+    </div>
+    <form class="draft" data-draft>
+      <fieldset>
+        <legend class="k">Що вас цікавить?</legend>
+        <div class="chips">
+          <label><input type="radio" name="t" value="Мене цікавить аудит бізнесу."><span>Аудит бізнесу</span></label>
+          <label><input type="radio" name="t" value="Мене цікавить аудит відділу продажів."><span>Аудит продажів</span></label>
+          <label><input type="radio" name="t" value="Мене цікавить консультація."><span>Консультація</span></label>
+          <label><input type="radio" name="t" value="Мене цікавить стратегічна сесія для команди."><span>Стратегічна сесія</span></label>
+          <label><input type="radio" name="t" value="Мене цікавить робота з едвайзером."><span>Едвайзер</span></label>
+          <label><input type="radio" name="t" value="Мене цікавить група «Поза роллю»."><span>Поза роллю</span></label>
+          <label><input type="radio" name="t" value="Не знаю, який формат мені підходить."><span>Порадьте самі</span></label>
+        </div>
+      </fieldset>
+      <label class="k" for="draft-s">Кілька слів про ситуацію</label>
+      <textarea id="draft-s" name="s" rows="4" placeholder="Наприклад: онлайн-школа, 40 людей, продажі стоять третій місяць"></textarea>
+      <p class="fine">Без назв клієнтів і&nbsp;закритих даних. Текст відкриється в&nbsp;Telegram чернеткою, ви&nbsp;зможете його змінити.</p>
+      <div class="acts">
+        <a class="btn btn-tg" href="{TG_URL}" rel="noopener" data-ev="contact_telegram" data-draft-tg>{TG}Написати в&nbsp;Telegram</a>
+        <a class="btn btn-line" href="{LI_URL}" rel="noopener" data-ev="contact_linkedin">{LI}LinkedIn</a>
+        <button class="lnk" type="button" data-draft-copy data-ev="draft_copy" hidden>Скопіювати текст</button>
+      </div>
+      <p class="fine">Ще не час писати? Нові розбори публікую в&nbsp;LinkedIn: <a href="{LI_URL}" rel="noopener" data-ev="contact_follow">стежити</a>.</p>
+    </form>
+  </div>
+</section>
