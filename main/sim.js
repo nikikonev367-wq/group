@@ -84,6 +84,7 @@
   var IN = ['січні', 'лютому', 'березні', 'квітні', 'травні', 'червні', 'липні', 'серпні', 'вересні', 'жовтні', 'листопаді', 'грудні', 'січні', 'лютому', 'березні'];
   function th(n) { return String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
   function grn(k) { return (k < 0 ? '−' : '') + th(Math.round(k / 10) * 10000) + '\u00a0грн'; }
+  function mth(n) { return n + '\u00a0' + (n === 1 ? 'місяць' : n < 5 ? 'місяці' : 'місяців'); }
   function mln(k) { var a = Math.abs(k); return (k < 0 ? '−' : '') + (a >= 995 ? (a / 1000).toFixed(1).replace('.', ',').replace(',0', '') + '\u00a0млн\u00a0грн' : th(Math.round(a / 10) * 10) + '\u00a0тис.\u00a0грн'); }
 
   var WHO = { M: ['Марта', 'засновниця', '#FF5A2B'], I: ['Ірина', 'продажі', '#2B4BFF'], D: ['Денис', 'маркетинг', '#8FA2FF'], P: ['Павло', 'фінанси', '#FFD93B'], Y: ['Юля', 'продукт', '#FFFFFF'], O: ['Олег', 'менеджер', '#FF8A63'] };
@@ -149,7 +150,7 @@
   ];
 
   var ans = [], shown = 0, prev = null, busy = false, best = null;
-  var chat = $('.sc-chat', app), opts = $('.sc-opts', app), cashEl = $('.sc-cash', app), monEl = $('.sc-mon', app), teamEl = $('.sc-team i', app), teamN = $('.sc-team b', app), spark = $('.sc-line', app), res = $('.sc-res', app), live = $('.sc-live', app);
+  var chat = $('.sc-chat', app), opts = $('.sc-opts', app), cashEl = $('.sc-cash', app), monEl = $('.sc-mon', app), teamEl = $('.sc-team i', app), teamN = $('.sc-team b', app), spark = $('.sc-line', app), res = $('.sc-out', app), wrapRes = $('.sc-res', app);
 
   /* ---------- каса з крапок: одна крапка = 10 000 грн ---------- */
   var cv = $('canvas', app), N = 1300, F = new Dots(cv, N, { still: still, radius: 46, push: 1800 }), slots, rad, cnt = 0, debt = false, SUN = Dots.rgb('#FFD93B'), HOT = Dots.rgb('#FF5A2B');
@@ -184,11 +185,13 @@
   }
 
   /* ---------- чат ---------- */
+  // числа й короткі слова не рвуться між рядками
+  function glue(t) { return t.replace(/(\d) (?=\d{3})/g, '$1\u00a0').replace(/(\d) (грн|тис|млн|міс)/g, '$1\u00a0$2').replace(/(^|[\s(«])([а-яіїєА-ЯІЇЄ]{1,2}) /g, '$1$2\u00a0'); }
   function say(by, text, me) {
     var p = d.createElement('div'), who = WHO[by];
     p.className = 'sm' + (me ? ' me' : by === 'sys' ? ' sys' : '');
     if (who) { var b = d.createElement('b'); b.innerHTML = '<i style="background:' + who[2] + '"></i>'; b.appendChild(d.createTextNode(who[0] + ', ' + who[1])); p.appendChild(b); }
-    p.appendChild(d.createTextNode(text)); chat.appendChild(p);
+    p.appendChild(d.createTextNode(glue(text))); chat.appendChild(p);
     chat.scrollTo({ top: chat.scrollHeight, behavior: still ? 'auto' : 'smooth' });
     return p;
   }
@@ -199,8 +202,9 @@
   function mood(h, a) {
     var s = 'Каса ' + mln(h.cash) + '. ';
     if (h.load > 1.05) s += 'На менеджера ' + Math.round(h.load * 180) + ' заявок за норми 180: частина людей не дочекалася дзвінка. ';
-    if (h.profit >= 0) s += 'Заробляємо ' + mln(h.profit) + ' на місяць.';
-    else s += 'Щомісяця втрачаємо ' + mln(-h.profit) + (h.cash > 0 && h.cash / -h.profit < 9 ? '. За такого темпу грошей вистачить на ' + Math.max(1, Math.round(h.cash / -h.profit)) + ' міс.' : '.');
+    if (Math.abs(h.profit) < 15000) s += 'Місяць закрили майже в нуль.';
+    else if (h.profit >= 0) s += 'Заробляємо ' + mln(h.profit) + ' на місяць.';
+    else s += 'Щомісяця втрачаємо ' + mln(-h.profit) + (h.cash > 0 && h.cash / -h.profit < 9 ? '. За такого темпу грошей вистачить на ' + mth(Math.max(1, Math.round(h.cash / -h.profit))) + '.' : '.');
     return s;
   }
 
@@ -223,7 +227,7 @@
     return tell(q.by, typeof q.t === 'function' ? q.t(h) : q.t).then(function () {
       opts.innerHTML = '';
       $('.sc-step', app).textContent = 'Рішення ' + (i + 1) + ' з 8';
-      q.o.forEach(function (t, k) { var b = d.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', function () { choose(i, k); }); opts.appendChild(b); });
+      q.o.forEach(function (t, k) { var b = d.createElement('button'); b.type = 'button'; b.textContent = glue(t); b.addEventListener('click', function () { choose(i, k); }); opts.appendChild(b); });
       opts.hidden = false; busy = false;
       chat.scrollTo({ top: chat.scrollHeight, behavior: still ? 'auto' : 'smooth' });
     });
@@ -257,17 +261,17 @@
       '<div class="rs"><div class="rs-m"><p class="num' + (r.cash < 0 ? ' neg' : '') + '">' + mln(r.cash) + '</p><p>' + (r.cash < 0 ? 'борг перед засновницею 31 березня' : 'на рахунку 31 березня') + '. Найкращий можливий рік у цій моделі дає ' + mln(T) + '.</p></div>' +
       '<ul class="rs-f"><li><b>' + (r.gap ? 'у ' + IN[r.gap - 1] : 'не було') + '</b>касовий розрив</li><li><b>' + (dec >= 1 ? '+' : '−') + Math.abs(Math.round((dec - 1) * 100)) + '%</b>виручка грудня до січня</li><li><b>' + Math.round(r.team) + ' зі 100</b>настрій команди</li></ul></div>';
     html += '<div class="rw">';
-    if (worst.lost > 60) html += '<article class="rw-bad"><p class="k">Найдорожче рішення</p><h3>«' + Q[worst.i].o[worst.me] + '»</h3><p class="num">−' + mln(worst.lost) + '</p><p>За решти ваших рішень більше дало б «' + Q[worst.i].o[worst.best] + '». ' + Q[worst.i].y[worst.best] + '</p></article>';
-    if (good) html += '<article class="rw-good"><p class="k">Найвдаліше рішення</p><h3>«' + Q[good.i].o[good.me] + '»</h3><p class="num">+' + mln(good.won) + '</p><p>Стільки ви виграли порівняно з найслабшим варіантом. ' + Q[good.i].y[good.best] + '</p></article>';
+    if (worst.lost > 60) html += '<article class="rw-bad"><p class="k">Найдорожче рішення</p><h3>«' + glue(Q[worst.i].o[worst.me]) + '»</h3><p class="num">−' + mln(worst.lost) + '</p><p>За решти ваших рішень більше дало б «' + glue(Q[worst.i].o[worst.best]) + '». ' + glue(Q[worst.i].y[worst.best]) + '</p></article>';
+    if (good) html += '<article class="rw-good"><p class="k">Найвдаліше рішення</p><h3>«' + glue(Q[good.i].o[good.me]) + '»</h3><p class="num">+' + mln(good.won) + '</p><p>Стільки ви виграли порівняно з найслабшим варіантом. ' + glue(Q[good.i].y[good.best]) + '</p></article>';
     html += '</div><h3 class="rt-h">Усі вісім рішень</h3><p class="rt-p">' + (hits === 8 ? 'Усі вісім збіглися з найкращими для вашого шляху.' : hits + ' ' + plural(hits, ['рішення', 'рішення', 'рішень']) + ' із восьми ' + plural(hits, ['збіглося', 'збіглися', 'збіглися']) + ' з найкращими для вашого шляху. Сума поруч показує, скільки додав би інший вибір за тих самих решти.') + '</p><ol class="rt">';
-    A.forEach(function (x) { html += '<li class="' + (x.lost > 60 ? 'no' : 'ok') + '"><i></i><div><b>' + Q[x.i].s + '</b><span>' + Q[x.i].o[x.me] + '</span></div><em>' + (x.lost > 60 ? '+' + mln(x.lost) : 'влучно') + '</em></li>'; });
+    A.forEach(function (x) { html += '<li class="' + (x.lost > 60 ? 'no' : 'ok') + '"><i></i><div><b>' + Q[x.i].s + '</b><span>' + glue(Q[x.i].o[x.me]) + '</span></div><em>' + (x.lost > 60 ? '+' + mln(x.lost) : 'влучно') + '</em></li>'; });
     html += '</ol><div class="acts">' + (shared ? '<a class="btn btn-d" href="/symuliator/">Прожити свій рік</a>' : '<a class="btn btn-tg" data-res-tg data-ev="sim_result_tg" rel="noopener" href="https://t.me/konevkonev?text=' + encodeURIComponent('Добрий день, Нікіто! Мій рік у симуляторі: ' + mln(r.cash).replace(/\u00a0/g, ' ') + '. ' + link + ' Хочу розібрати, як це у моєму бізнесі: ') + '">Обговорити з&nbsp;Нікітою</a>') +
       '<button class="btn btn-line" type="button" data-share>Скопіювати результат</button><a class="lnk" href="/symuliator/" data-again>Почати спочатку</a></div>' +
       '<p class="fine">Модель навчальна: коефіцієнти підібрані так, щоб показати зв’язки між рішеннями. Ваш бізнес рахуємо на ваших даних.</p>';
-    res.innerHTML = html; res.hidden = false; app.classList.add('over'); d.documentElement.classList.remove('playing');
+    res.innerHTML = html; wrapRes.hidden = false; app.classList.add('over'); d.documentElement.classList.remove('playing');
     $('[data-share]', res).addEventListener('click', function () { var b = this, t = 'Мій рік у кріслі CEO: ' + mln(r.cash).replace(/\u00a0/g, ' ') + ' на рахунку, збіглося ' + hits + ' рішень із 8. Спробуйте свій: ' + link; try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Скопійовано'; setTimeout(function () { b.textContent = 'Скопіювати результат'; }, 1800); }); } catch (e) { } ev('sim_share'); });
     if (!shared) { ev('sim_done'); ev(r.cash < 0 ? 'sim_debt' : r.cash > 6000 ? 'sim_strong' : 'sim_ok'); }
-    var t = $('h2', res); t.focus({ preventScroll: true }); w.scrollTo({ top: res.getBoundingClientRect().top + w.pageYOffset - 20, behavior: still ? 'auto' : 'smooth' });
+    var t = $('h2', res); t.focus({ preventScroll: true }); w.scrollTo({ top: wrapRes.getBoundingClientRect().top + w.pageYOffset - 10, behavior: still ? 'auto' : 'smooth' });
   }
 
   /* ---------- старт ---------- */

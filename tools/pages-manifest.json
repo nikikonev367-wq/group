@@ -1,6 +1,70 @@
 {
  "home": {
-  "hash": "e3f2d46c7000",
+  "hash": "3d8415d1a095",
+  "lastmod": "2026-12-22"
+ },
+ "/audyt-biznesu/": {
+  "hash": "edaaa0a4df6b",
+  "lastmod": "2026-12-22"
+ },
+ "/audyt-viddilu-prodazhiv/": {
+  "hash": "15bcfa47560b",
+  "lastmod": "2026-12-22"
+ },
+ "/stratehichna-sesiia/": {
+  "hash": "edb0b4e4f311",
+  "lastmod": "2026-12-22"
+ },
+ "/rozbory/": {
+  "hash": "ee9144156e19",
+  "lastmod": "2026-12-22"
+ },
+ "/rozbory/konversiia-vpala/": {
+  "hash": "3f4691146054",
+  "lastmod": "2026-12-22"
+ },
+ "/rozbory/tretii-kerivnyk/": {
+  "hash": "96ac531a0192",
+  "lastmod": "2026-12-22"
+ },
+ "/rozbory/naikrashchyi-menedzher/": {
+  "hash": "09b428282e01",
+  "lastmod": "2026-12-22"
+ },
+ "/rozbory/deshevi-zaiavky/": {
+  "hash": "55573f346faf",
+  "lastmod": "2026-12-22"
+ },
+ "/rozbory/znyzhka-20/": {
+  "hash": "665907d3a26e",
+  "lastmod": "2026-12-22"
+ },
+ "/rozbory/pidniaty-tsinu/": {
+  "hash": "ac8a42b60237",
+  "lastmod": "2026-12-22"
+ },
+ "/rozbory/plan-85/": {
+  "hash": "a9023db8bcd3",
+  "lastmod": "2026-12-22"
+ },
+ "/rozbory/ltv-cac/": {
+  "hash": "35e748a7d5c4",
+  "lastmod": "2026-12-22"
+ },
+ "/rozbory/shche-piat-menedzheriv/": {
+  "hash": "445706dcb452",
+  "lastmod": "2026-12-22"
+ },
+ "/voronka/": {
+  "hash": "2b257c14a3dc",
+  "lastmod": "2026-12-22"
+ },
+ "/diagnostyka/": {
+  "hash": "69866f9b8ff6",
+  "lastmod": "2026-12-22"
+ },
+ "/symuliator/": {
+  "hash": "7a2d128029b1",
   "lastmod": "2026-12-22"
  }
 }

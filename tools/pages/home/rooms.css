@@ -260,6 +260,6 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
 .draft .fine{color:#4A4726}
 .draft .fine a{font-weight:700}
 .draft .acts{margin:8px 0 4px}
-.lnk[hidden]{display:none}
+
 @media (min-width:960px){.end-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
 @media (max-width:859px){.draft .acts .btn{flex:1 1 100%}}

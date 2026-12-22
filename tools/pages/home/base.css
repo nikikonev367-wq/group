@@ -21,6 +21,7 @@ summary::-webkit-details-marker{display:none}
 ::selection{background:var(--ink);color:var(--sun)}
 .skip{position:absolute;left:12px;top:-80px;z-index:60;padding:12px 18px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700}
 .skip:focus{top:12px}
+[hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .nw{white-space:nowrap}
 .wrap{width:100%;max-width:calc(var(--max) + var(--gut)*2);margin:0 auto;padding:0 var(--gut)}
