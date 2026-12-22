@@ -105,10 +105,10 @@ def footer():
 
 
 def bar(href):
-    return f'''<div class="bar">
+    return f'''<aside class="bar" aria-label="Написати Нікіті">
   <a class="bar-main" href="{href}" rel="noopener" data-ev="bar_telegram">{TG}<span>Написати в Telegram</span></a>
   <a class="bar-li" href="{LI_URL}" rel="noopener" aria-label="LinkedIn Нікіти Конєва" data-ev="bar_linkedin">{LI}</a>
-</div>'''
+</aside>'''
 
 
 def head(title, desc, url, theme, og_title, og_desc, og_img='og.jpg', og_type='website', extra=''):
@@ -198,7 +198,7 @@ def build_home(lastmod):
 <html lang="uk">
 <head>
 {head(title, desc, url, '#FFD93B', ogt, ogd)}
-<script>document.documentElement.className='js'</script>
+<script>if(window.CSS&&CSS.supports('height','1svh'))document.documentElement.className='js'</script>
 <style>
 {css}
 </style>

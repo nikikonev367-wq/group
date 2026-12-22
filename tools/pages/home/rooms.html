@@ -17,7 +17,7 @@
 <section class="room room-white" id="konsalting" data-tone="light" aria-labelledby="h-sit">
   <div class="wrap">
     <div class="head">
-      <h2 id="h-sit">З&nbsp;чим до мене приходять</h2>
+      <h2 id="h-sit">З&nbsp;чим можна прийти</h2>
       <p class="lead">Консультую власників, CEO й&nbsp;комерційних директорів. Оберіть ситуацію, схожу на вашу, і&nbsp;побачите, що я&nbsp;перевірю спершу.</p>
     </div>
     <div class="sits">
@@ -76,7 +76,7 @@
         <button role="tab" id="ear-4" aria-controls="sheet-4" aria-selected="false" tabindex="-1" style="--c:var(--ink);--e:#fff" data-ev="sheet_4">Стоп</button>
       </div>
       <div class="sheets">
-        <article class="sheet" id="sheet-1" role="tabpanel" aria-labelledby="ear-1" style="--c:var(--clay)">
+        <div class="sheet" id="sheet-1" role="tabpanel" aria-labelledby="ear-1" style="--c:var(--clay)">
           <div class="sheet-t"><h3>Де губляться гроші</h3><p>Онлайн-школа: 2&nbsp;000 заявок на місяць, середній чек 25&nbsp;000 грн, виручка 3,3&nbsp;млн грн.</p></div>
           <ol class="fun">
             <li style="--w:100"><b>2&nbsp;000</b><span>залишили заявку</span></li>
@@ -86,8 +86,8 @@
             <li style="--w:6.6" class="hot"><b>132</b><span>оплатили курс</span><i>40%</i></li>
           </ol>
           <p class="sheet-n"><b>198 людей побачили урок і&nbsp;пішли без оплати.</b> На кожного вже витратили рекламу, дзвінок і&nbsp;годину викладача, тому ця втрата найдорожча.</p>
-        </article>
-        <article class="sheet" id="sheet-2" role="tabpanel" aria-labelledby="ear-2" style="--c:var(--sun)">
+        </div>
+        <div class="sheet" id="sheet-2" role="tabpanel" aria-labelledby="ear-2" style="--c:var(--sun)">
           <div class="sheet-t"><h3>За що братися першим</h3><p>Кожен крок піднімаємо на п’ять відсоткових пунктів і&nbsp;дивимося, скільки це додає до виручки за рік.</p></div>
           <ol class="lev">
             <li style="--w:100"><span>Оплата після пробного<small>40% → 45%</small></span><b>+4,95&nbsp;млн</b></li>
@@ -96,8 +96,8 @@
             <li style="--w:66.7"><span>Розмова з&nbsp;менеджером<small>60% → 65%</small></span><b>+3,30&nbsp;млн</b></li>
           </ol>
           <p class="sheet-n"><b>Разом +18,3&nbsp;млн грн на рік.</b> Це більше за суму чотирьох рядків, бо кроки воронки множаться.</p>
-        </article>
-        <article class="sheet" id="sheet-3" role="tabpanel" aria-labelledby="ear-3" style="--c:#8FA2FF">
+        </div>
+        <div class="sheet" id="sheet-3" role="tabpanel" aria-labelledby="ear-3" style="--c:#8FA2FF">
           <div class="sheet-t"><h3>План на 90 днів</h3><p>Дев’яносто крапок, дев’яносто днів. У&nbsp;кожного етапу є&nbsp;відповідальний і&nbsp;рішення наприкінці.</p></div>
           <div class="days" aria-hidden="true">{DAYS}</div>
           <ol class="plan">
@@ -105,15 +105,15 @@
             <li><b>До 60-го дня</b>Якщо в&nbsp;першій групі оплат більше, переходить увесь відділ. Запускаємо нагадування за добу й&nbsp;за годину до уроку.</li>
             <li><b>До 90-го дня</b>Рахуємо, за скільки місяців окупився новий клієнт. CEO вирішує, чи додавати реклами.</li>
           </ol>
-        </article>
-        <article class="sheet" id="sheet-4" role="tabpanel" aria-labelledby="ear-4" style="--c:var(--ink)">
-          <div class="sheet-t"><h3>Чого поки не робити</h3><p>Ця сторінка зазвичай економить більше, ніж решта.</p></div>
+        </div>
+        <div class="sheet" id="sheet-4" role="tabpanel" aria-labelledby="ear-4" style="--c:var(--ink)">
+          <div class="sheet-t"><h3>Чого поки не робити</h3><p>Три рішення, які напрошуються першими. Тут кожне забрало&nbsp;б гроші.</p></div>
           <ol class="stop">
             <li><b>Додавати реклами</b>Нові заявки загубляться на тому самому кроці, що й&nbsp;старі.</li>
             <li><b>Давати знижку 20%</b>Маржа тут 40%. Щоб заробити стільки ж, довелося б продавати вдвічі більше.</li>
             <li><b>Міняти керівника продажів</b>Між пробним уроком і&nbsp;оплатою не було відповідального. Новий керівник прийде в&nbsp;ту саму діру.</li>
           </ol>
-        </article>
+        </div>
       </div>
     </div>
     <div class="acts desk-acts">
@@ -206,7 +206,7 @@
       <article class="win win-rynok">
         <canvas class="mkt" data-market data-n="{RY_N}" data-c="{RY_C}" aria-hidden="true"></canvas>
         <div><h3>Ринок керівних вакансій</h3>
-        <p>Тут стільки крапок, скільки зараз відкритих оголошень на DOU, Djinni, work.ua і&nbsp;robota.ua: <b>{RY_NT}</b>. Жовті шукають C-suite, таких <b>{RY_CT}</b>. Перелік оновлюю щопонеділка.</p>
+        <p>Тут стільки крапок, скільки зараз відкритих оголошень на DOU, Djinni, work.ua і&nbsp;robota.ua: <b>{RY_NT}</b>. Жовтим позначено C-suite, таких <b>{RY_CT}</b>. Перелік оновлюю щопонеділка.</p>
         <a class="btn btn-d btn-sun" href="/rynok/" data-ev="win_rynok">Знайти вакансію</a></div>
       </article>
       <article class="win win-biz">
@@ -246,7 +246,7 @@
 <section class="room room-sun end" id="kontakt" data-tone="light" aria-labelledby="h-end">
   <div class="wrap end-in">
     <div class="end-t">
-      <h2 id="h-end">Що ви&nbsp;зараз <span class="nw">вир<span class="i" style="--c:var(--clay)"><span>і</span></span>шуєте?</span></h2>
+      <h2 id="h-end">Що&nbsp;ви зараз <span class="nw">вир<span class="i" style="--c:var(--clay)"><span>і</span></span>шуєте?</span></h2>
       <p class="lead">Напишіть, хто ви&nbsp;і&nbsp;яке рішення зараз перед вами. Відповідаю сам. Після першої розмови скажу, чи&nbsp;можу допомогти, у&nbsp;якому форматі та&nbsp;скільки це коштуватиме.</p>
     </div>
     <form class="draft" data-draft data-nobar>

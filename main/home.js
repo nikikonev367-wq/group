@@ -1,7 +1,7 @@
 /* Головна: сцени з крапками, вибір ситуації, чернетка повідомлення. Рушій крапок лежить у dots.js. */
 (function () {
   'use strict';
-  var d = document, w = window, root = d.documentElement;
+  var d = document, w = window, root = d.documentElement, rich = root.classList.contains('js'); /* старий браузер без svh отримує сторінку без сцен */
   var still = w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || d).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
   function ev(n) { try { if (w.clarity) w.clarity('event', n); } catch (e) { } }
@@ -36,7 +36,7 @@
        1000…1029  у сцені з грошима стають 30 монетами рекламного бюджету
      ===================================================================== */
   var act = $('.act'), stage = $('[data-stage]');
-  if (act && stage) {
+  if (act && stage && rich) {
     var N = 1600, cv = $('[data-field]'), plot = $('[data-plot]'), caps = $$('.cap', stage), dotsUI = $$('.prog i', stage), bloom = $('.bloom', stage),
       tags = {}, F = new Dots(cv, N, { reveal: true, still: still, radius: w.innerWidth < 860 ? 58 : 105, push: w.innerWidth < 860 ? 2300 : 3600 }), step = -1, fired = '', heap = null, rainy = !still;
     $$('[data-tag]', stage).forEach(function (t) { tags[t.getAttribute('data-tag')] = t; });
@@ -201,7 +201,7 @@
   }
 
   var track = $('.track'), ts = $('[data-track]');
-  if (track && ts) {
+  if (track && ts && rich) {
     var M = 1500, tcv = $('[data-people]'), tplot = $('[data-tplot]'), tcaps = $$('.cap', ts), tprog = $$('.prog i', ts), ttags = $('.ttags', ts), T = new Dots(tcv, M, { still: still, radius: w.innerWidth < 860 ? 50 : 90, push: 2600 }), cur = 0;
     var tbox = function () { var a = tplot.getBoundingClientRect(), b = tcv.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
     var DIM = Dots.rgb('#A9B8FF'), tl = {};
@@ -300,7 +300,7 @@
 
   /* ---------- тека аудиту: чотири аркуші ---------- */
   var folder = $('[data-folder]');
-  if (folder) {
+  if (folder && rich) {
     var ears = $$('[role=tab]', folder), sheets = $$('.sheet', folder), on = 0;
     sheets[0].classList.add('on');
     var turn = function (k, focus) {
@@ -322,10 +322,10 @@
   /* ---------- задачі ---------- */
   var TASKS = [
     { q: 'Найкращий менеджер продає вдвічі більше за інших і просить посаду керівника. Що робите?', best: 1, more: ['/rozbory/naikrashchyi-menedzher/', 'Розбір із цифрами'],
-      o: [['Призначаю, він заслужив', 'Того самого дня відділ втрачає подвійні продажі. Чи отримає керівника, ще невідомо: продавати самому і вчити інших це різна робота.'],
+      o: [['Призначаю, він заслужив', 'Того самого дня відділ втрачає подвійні продажі. Чи отримає керівника, ще невідомо: продавати самому і вчити інших — різна робота.'],
           ['Лишаю в продажах і даю двох новачків під крило', 'Я зробив би так само. За два місяці побачите, чи вміє він учити, а продажі весь цей час не падають.'],
           ['Відмовляю, він потрібен у продажах', 'Після голого «ні» він почне шукати іншу роботу. Краще назвати умову і строк: що має статися, щоб він став керівником.']] },
-    { q: 'Підтримці поставили KPI: закривати звернення за 10 хвилин. Норму виконано, а повторних звернень стало на третину більше. Ваше рішення?', best: 1, more: ['/business/zakon-gudharta/', 'Закон Ґудгарта у словнику'],
+    { q: 'Підтримці поставили KPI: закривати звернення за 10 хвилин. Норму виконано, а повторних звернень стало на третину більше. Ваше рішення?', best: 1, more: ['/business/zakon-gudharta/', 'Закон Ґудгарта в словнику'],
       o: [['Скоротити норму до семи хвилин', 'Стане гірше. Звернення й так закривають, аби встигнути, і на саму проблему лишатиметься ще менше часу.'],
           ['Додати другий показник: питання вирішено з першого разу', 'Так. Сама швидкість учить закривати звернення навіть тоді, коли проблема лишилася. Другий показник це виправляє.'],
           ['Найняти ще двох людей', 'Може знадобитися, але пізніше. Поки люди женуться за таймером, новеньких навчать того самого.']] },
@@ -415,7 +415,7 @@
       var io = new IntersectionObserver(function (en) { en.forEach(function (e) { on[key + list.indexOf(e.target)] = e.isIntersecting && e.target.offsetWidth > 0; }); sync(); }, { rootMargin: margin });
       list.forEach(function (n) { io.observe(n); });
     };
-    watch('a', $$('.hero .acts,#kontakt .acts,.foot-l'), '0px');
+    watch('a', $$('.hero .btn-hot,#kontakt .acts,.foot-l'), '0px');
     watch('b', $$('[data-nobar]'), '-80% 0px 0px 0px');
     if (stage && 'MutationObserver' in w) new MutationObserver(sync).observe(stage, { attributes: true, attributeFilter: ['class'] });
   }

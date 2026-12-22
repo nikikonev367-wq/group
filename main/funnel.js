@@ -7,7 +7,7 @@
   var $ = function (s, r) { return (r || d).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
   function ev(n) { try { if (w.clarity) w.clarity('event', n); } catch (e) { } }
   function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
-  function money(n) { var a = Math.abs(n), s = n < 0 ? '−' : ''; return s + (a >= 1e6 ? (a / 1e6).toFixed(a >= 1e8 ? 0 : 2).replace('.', ',').replace(/,?0+$/, '') + '\u00a0млн\u00a0грн' : fmt(a) + '\u00a0грн'); }
+  function money(n) { var a = Math.abs(n), s = n < 0 ? '−' : ''; return s + (a >= 1e6 ? (a / 1e6).toFixed(a >= 1e8 ? 0 : 2).replace('.', ',').replace(/,?0+$/, '') + '\u00a0млн\u00a0грн' : fmt(a >= 1e5 ? Math.round(a / 1e3) * 1e3 : a) + '\u00a0грн'); }
   function num(v) { var x = parseFloat(String(v).replace(/[^\d.,]/g, '').replace(',', '.')); return isFinite(x) ? x : 0; }
   function p1(x) { return x.toFixed(1).replace('.', ',').replace(',0', ''); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

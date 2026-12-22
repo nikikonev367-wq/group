@@ -348,7 +348,9 @@ h3,.h3{font-size:clamp(1.5rem,6.2vw,2.125rem);font-weight:780;line-height:1.06;l
 .dg input{width:100%;min-height:54px;padding:0 18px;border:0;border-radius:18px;background:#fff;font-size:1.1875rem;font-weight:680}
 .dg input:focus{outline:4px solid var(--cobalt);outline-offset:-1px}
 .dg .btn{justify-self:start}
-.dg-all summary{padding:12px 0;font-weight:700;cursor:pointer}
+.dg-all summary{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:700;cursor:pointer}
+.dg-all summary::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--sun);transition:transform .4s var(--pop)}
+.dg-all[open] summary::before{transform:scale(1.6)}
 @media (min-width:960px){.dg{align-items:start}.dg form .btn{display:none}}
 .dg-msg:empty{display:none}
 .dg-msg{font-weight:680}

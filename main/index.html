@@ -23,7 +23,7 @@
 <link rel="icon" href="/main/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/main/apple-touch-icon.png">
 <link rel="preload" href="/main/fixel.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className='js'</script>
+<script>if(window.CSS&&CSS.supports('height','1svh'))document.documentElement.className='js'</script>
 <style>
 @font-face{font-family:'Fixel';src:url(/main/fixel.woff2) format('woff2');font-weight:100 900;font-stretch:87.5% 100%;font-style:normal;font-display:swap}
 :root{
@@ -157,21 +157,25 @@ h3,.h3{font-size:clamp(1.5rem,6.2vw,2.125rem);font-weight:780;line-height:1.06;l
 .pick-re:empty{display:none}
 .tag{display:none}
 .bloom,.prog,.next{display:none}
+html:not(.js) .tape{display:none}
+html:not(.js) .case{background:var(--ink);color:#fff;border-radius:var(--r) var(--r) 0 0;margin-top:40px;padding-bottom:40px}
+html:not(.js) .case .plot{display:none}
 .case .fine{color:var(--fog)}
 .js .act+.pct{margin-top:-52svh}
 .js .act{height:calc(100svh + var(--n)*78svh + 116svh)}
 .js .stage{position:sticky;top:0;height:100svh;transition:background-color .6s,color .4s}
 .js .stage.dark{background:var(--ink);color:#fff}
 .js .stage .hero,.js .stage .case{position:absolute;inset:0}
-.js .hero{transition:opacity .35s,transform .6s var(--ease),visibility 0s}
-.js .stage.dark .hero{opacity:0;visibility:hidden;transform:translateY(-34px);transition:opacity .25s,transform .5s var(--ease),visibility 0s .25s}
-.js .case{opacity:0;visibility:hidden;transition:opacity .4s}
-.js .stage.dark .case{opacity:1;visibility:visible;transition:opacity .5s .15s}
-.js .case-in{height:100%}
+.js .hero{transition:opacity .35s,transform .6s var(--ease)}
+.js .stage.dark .hero{opacity:0;pointer-events:none;transform:translateY(-34px);transition:opacity .25s,transform .5s var(--ease)}
+.js .case{opacity:0;pointer-events:none;transition:opacity .4s}
+.js .stage.dark .case{opacity:1;pointer-events:auto;transition:opacity .5s .15s}
+.js .stage.dark .hero a,.js .stage:not(.dark) .case button,.js .cap:not(.on) button{visibility:hidden}
+.js .case-in{position:static;height:100%}
 .js .plot{position:absolute;left:var(--gut);right:var(--gut);top:calc(80px + 3*clamp(1.75rem,7.6vw,3.5rem));bottom:calc(45svh + 12px)}
 .js .caps{position:absolute;left:var(--gut);right:var(--gut);top:55svh;bottom:calc(var(--bar) + 26px)}
-.js .cap{position:absolute;inset:0;padding:0;border:0;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .25s,visibility 0s .25s}
-.js .cap.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s .12s,transform .6s var(--ease) .12s,visibility 0s}
+.js .cap{position:absolute;inset:0;padding:0;border:0;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s}
+.js .cap.on{opacity:1;pointer-events:auto;transform:none;transition:opacity .45s .12s,transform .6s var(--ease) .12s}
 .js .pick{display:flex}
 .js .tag{position:absolute;z-index:3;display:block;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap;font-size:.9375rem;line-height:1.2;transition:opacity .4s}
 .js .tag b{display:block;font-stretch:87.5%;font-size:1.375rem;font-weight:800;letter-spacing:-.02em}
@@ -196,14 +200,14 @@ h3,.h3{font-size:clamp(1.5rem,6.2vw,2.125rem);font-weight:780;line-height:1.06;l
 .hero h1{font-size:clamp(3rem,min(8.3vw,calc((100svh - 400px)/3.95)),8.25rem)}
 .hero .lead{max-width:24em}
 .case-in{padding-top:112px}
-.js .plot{left:auto;right:max(var(--gut),calc((100vw - var(--max))/2));top:116px;bottom:84px;width:min(56vw,820px)}
+.js .plot{left:auto;right:max(var(--gut),calc((100vw - var(--max))/2));top:116px;bottom:84px;width:min(54vw,820px)}
 .js .caps{left:max(var(--gut),calc((100vw - var(--max))/2));right:auto;top:auto;bottom:92px;width:min(33vw,440px);height:52svh}
 .js .cap{display:flex;flex-direction:column;justify-content:flex-end}
 .case h2{max-width:7.6em}
 .js .prog{right:22px;top:50%;transform:translateY(-50%)}
-.cap .num{font-size:min(15vw,26svh)}
-.cap .num-w{font-size:min(9.4vw,17svh)}
-.cap .num-s{font-size:min(6vw,11svh)}
+.cap .num{font-size:min(15vw,26svh,236px)}
+.cap .num-w{font-size:min(9.4vw,17svh,146px)}
+.cap .num-s{font-size:min(6vw,11svh,88px)}
 .cap p{font-size:1.25rem;line-height:1.42}
 .cap .lg{font-size:1rem}
 .js .tag{font-size:1.0625rem}
@@ -223,12 +227,13 @@ h3,.h3{font-size:clamp(1.5rem,6.2vw,2.125rem);font-weight:780;line-height:1.06;l
 }
 @media (max-width:859px) and (max-height:600px){.tape{display:none}.hero .lead{font-size:1rem;line-height:1.4}.hero .btn{min-height:52px}}
 @media (min-width:860px) and (max-height:760px){.hero .wrap{padding-top:86px}.hero .lead{max-width:27em}.hero h1{font-size:clamp(2.75rem,min(6.2vw,calc((100svh - 400px)/2.96)),7rem)}}
+@media (max-width:859px) and (min-height:601px) and (max-height:690px){.hero .acts .btn{min-height:48px}.hero .lead{font-size:1.0625rem;line-height:1.38}.hero .acts{margin-top:12px}}
 .pct{position:relative;z-index:1;padding:clamp(24px,8vw,90px) 0 calc(clamp(76px,12vw,150px) + var(--r));background:var(--mist)}
 .pct h2{max-width:11em;margin-bottom:clamp(26px,4.4vw,54px)}
 .pct-in{display:grid;gap:clamp(26px,4vw,40px)}
 .pct-say{max-width:21em;font-stretch:87.5%;font-size:clamp(1.5rem,6.4vw,2.5rem);font-weight:640;line-height:1.36;letter-spacing:-.018em}
 .pct-say label{position:relative;display:inline-block}
-.pct-say input{width:var(--iw,5ch);max-width:7em;padding:0 .3em .04em;border:0;border-radius:.4em;background:#fff;box-shadow:inset 0 0 0 2px var(--cobalt);color:var(--cobalt);font-weight:800;text-align:center}
+.pct-say input{width:var(--iw,6.6ch);max-width:7em;padding:0 .3em .04em;border:0;border-radius:.4em;background:#fff;box-shadow:inset 0 0 0 2px var(--cobalt);color:var(--cobalt);font-weight:800;text-align:center}
 .pct-say input:focus{outline:4px solid var(--sun);outline-offset:0}
 .pct-out{display:grid;gap:12px}
 .pct-k{font-size:clamp(1.125rem,1.05rem + .4vw,1.375rem);font-weight:640}
@@ -290,8 +295,8 @@ h3,.h3{font-size:clamp(1.5rem,6.2vw,2.125rem);font-weight:780;line-height:1.06;l
 .track-in{padding-top:clamp(70px,11svh,120px)}
 .js .track .plot{top:clamp(80px,11svh,120px);bottom:80px}
 .js .track .caps{top:auto;height:56svh}
-.js .track .cap .num{font-size:min(11.4vw,21svh)}
-.js .track .cap .num-s{font-size:min(6.3vw,12svh)}
+.js .track .cap .num{font-size:min(11.4vw,21svh,172px)}
+.js .track .cap .num-s{font-size:min(6.3vw,12svh,112px)}
 }
 @media (max-width:859px){.js .track .cap .num{font-size:min(19vw,9.4svh)}.js .track .cap .num-s{font-size:min(15vw,7.6svh)}}
 .folder{position:relative}
@@ -480,13 +485,13 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
 .draft .fine{color:#4A4726}
 .draft .fine a{font-weight:700}
 .draft .acts{margin:8px 0 4px}
-@media (min-width:960px){.end-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+@media (min-width:960px){.end-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.end h2{font-size:clamp(3.5rem,8.5vw,8rem)}}
 @media (max-width:859px){.draft .acts .btn{flex:1 1 100%}}
 </style>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zlxqmkfcxn");</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://koniev.com.ua/main/#page", "url": "https://koniev.com.ua/main/", "name": "Консалтинг для власників бізнесу і CEO · Нікіта Конєв", "description": "Аудит бізнесу, консультації, едвайзер і стратегічні сесії для власників, CEO та комерційних директорів. Нікіта Конєв: екс-CEO Neoversity, 14 років в EdTech.", "inLanguage": "uk", "dateModified": "2026-12-23", "isPartOf": {"@id": "https://koniev.com.ua/#site"}, "about": {"@id": "https://koniev.com.ua/main/#consulting"}, "mainEntity": {"@id": "https://koniev.com.ua/#nikita"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://koniev.com.ua/main/og.jpg"}}, {"@type": "WebSite", "@id": "https://koniev.com.ua/#site", "url": "https://koniev.com.ua/", "name": "Нікіта Конєв", "inLanguage": "uk", "publisher": {"@id": "https://koniev.com.ua/#nikita"}}, {"@type": "Person", "@id": "https://koniev.com.ua/#nikita", "name": "Нікіта Конєв", "alternateName": "Nikita Koniev", "url": "https://koniev.com.ua/main/", "image": "https://koniev.com.ua/host.jpg", "jobTitle": "Бізнес-консультант, екс-CEO Neoversity", "description": "Екс-CEO Neoversity, 14 років в EdTech. Консультую власників, CEO і комерційних директорів: стратегія, економіка бізнесу, продажі. Веду закриту групу для керівників «Поза роллю».", "knowsAbout": ["Стратегія бізнесу", "Економіка бізнесу", "Продажі", "Комерційне управління", "EdTech"], "knowsLanguage": ["uk", "en"], "sameAs": ["https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/", "https://t.me/konevkonev"], "alumniOf": [{"@type": "Organization", "name": "Neoversity"}, {"@type": "Organization", "name": "Like Центр"}, {"@type": "Organization", "name": "Skyeng"}]}, {"@type": "Service", "@id": "https://koniev.com.ua/main/#consulting", "name": "Консалтинг для власників і CEO", "serviceType": "Бізнес-консалтинг", "url": "https://koniev.com.ua/main/#konsalting", "description": "Допомагаю власникам, CEO і комерційним директорам ухвалювати рішення про стратегію, економіку бізнесу та продажі.", "provider": {"@id": "https://koniev.com.ua/#nikita"}, "areaServed": {"@type": "Country", "name": "Україна"}, "audience": {"@type": "BusinessAudience", "audienceType": "Власники бізнесу, CEO, комерційні директори"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Формати роботи", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Аудит бізнесу", "description": "Звіряю фінансовий звіт, рекламні витрати й продажі в CRM, розмовляю з вами та керівниками напрямів. Показую, що гальмує зростання, і даю план на 90 днів.", "url": "https://koniev.com.ua/audyt-biznesu/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Аудит відділу продажів", "description": "Воронка по кроках, менеджери, канали, мотивація. На виході гіпотези з метриками і план на 90 днів.", "url": "https://koniev.com.ua/audyt-viddilu-prodazhiv/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Консультація", "description": "Беремо одну задачу й доводимо її до рішення."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Стратегічна сесія", "description": "Керівники домовляються про ціль, пріоритети й відповідальних.", "url": "https://koniev.com.ua/stratehichna-sesiia/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Едвайзер", "description": "Регулярно зустрічаюся з власником або CEO: разом дивимося на цифри й рішення."}}]}}, {"@type": "FAQPage", "@id": "https://koniev.com.ua/main/#faq", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Кому я буду корисний?", "acceptedAnswer": {"@type": "Answer", "text": "Власникам, CEO й комерційним директорам. Найкраще знаю онлайн-освіту, але беруся й за інші галузі. Найбільше користі там, де є потік заявок, відділ продажів і дані про оплати."}}, {"@type": "Question", "name": "Скільки це коштує?", "acceptedAnswer": {"@type": "Answer", "text": "Вартість залежить від формату й обсягу роботи. Назву її після першої розмови, коли зрозумію задачу."}}, {"@type": "Question", "name": "Що підготувати?", "acceptedAnswer": {"@type": "Answer", "text": "Для першої розмови досить описати ситуацію. Для аудиту знадобляться знеособлені дані з CRM, звіт про доходи й витрати, бюджет маркетингу та план продажів за той самий період."}}, {"@type": "Question", "name": "Хто впроваджує план?", "acceptedAnswer": {"@type": "Answer", "text": "Ваша команда. У кожного кроку в плані є відповідальний, строк і рішення наприкінці. Якщо треба, лишаюся поруч едвайзером: звіряємо цифри й рухаємо план далі."}}]}]}</script>
 <script src="/main/dots.js?v=ea96f306" defer></script>
-<script src="/main/home.js?v=c1832f53" defer></script>
+<script src="/main/home.js?v=46475dbb" defer></script>
 </head>
 <body>
 <!-- Сторінку збирає tools/pages/build.py; правити тексти в tools/pages/home/ і tools/pages/home.py -->
@@ -592,7 +597,7 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
 <section class="room room-white" id="konsalting" data-tone="light" aria-labelledby="h-sit">
   <div class="wrap">
     <div class="head">
-      <h2 id="h-sit">З&nbsp;чим до мене приходять</h2>
+      <h2 id="h-sit">З&nbsp;чим можна прийти</h2>
       <p class="lead">Консультую власників, CEO й&nbsp;комерційних директорів. Оберіть ситуацію, схожу на вашу, і&nbsp;побачите, що я&nbsp;перевірю спершу.</p>
     </div>
     <div class="sits">
@@ -706,7 +711,7 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
         <button role="tab" id="ear-4" aria-controls="sheet-4" aria-selected="false" tabindex="-1" style="--c:var(--ink);--e:#fff" data-ev="sheet_4">Стоп</button>
       </div>
       <div class="sheets">
-        <article class="sheet" id="sheet-1" role="tabpanel" aria-labelledby="ear-1" style="--c:var(--clay)">
+        <div class="sheet" id="sheet-1" role="tabpanel" aria-labelledby="ear-1" style="--c:var(--clay)">
           <div class="sheet-t"><h3>Де губляться гроші</h3><p>Онлайн-школа: 2&nbsp;000 заявок на місяць, середній чек 25&nbsp;000 грн, виручка 3,3&nbsp;млн грн.</p></div>
           <ol class="fun">
             <li style="--w:100"><b>2&nbsp;000</b><span>залишили заявку</span></li>
@@ -716,8 +721,8 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
             <li style="--w:6.6" class="hot"><b>132</b><span>оплатили курс</span><i>40%</i></li>
           </ol>
           <p class="sheet-n"><b>198 людей побачили урок і&nbsp;пішли без оплати.</b> На кожного вже витратили рекламу, дзвінок і&nbsp;годину викладача, тому ця втрата найдорожча.</p>
-        </article>
-        <article class="sheet" id="sheet-2" role="tabpanel" aria-labelledby="ear-2" style="--c:var(--sun)">
+        </div>
+        <div class="sheet" id="sheet-2" role="tabpanel" aria-labelledby="ear-2" style="--c:var(--sun)">
           <div class="sheet-t"><h3>За що братися першим</h3><p>Кожен крок піднімаємо на п’ять відсоткових пунктів і&nbsp;дивимося, скільки це додає до виручки за рік.</p></div>
           <ol class="lev">
             <li style="--w:100"><span>Оплата після пробного<small>40% → 45%</small></span><b>+4,95&nbsp;млн</b></li>
@@ -726,8 +731,8 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
             <li style="--w:66.7"><span>Розмова з&nbsp;менеджером<small>60% → 65%</small></span><b>+3,30&nbsp;млн</b></li>
           </ol>
           <p class="sheet-n"><b>Разом +18,3&nbsp;млн грн на рік.</b> Це більше за суму чотирьох рядків, бо кроки воронки множаться.</p>
-        </article>
-        <article class="sheet" id="sheet-3" role="tabpanel" aria-labelledby="ear-3" style="--c:#8FA2FF">
+        </div>
+        <div class="sheet" id="sheet-3" role="tabpanel" aria-labelledby="ear-3" style="--c:#8FA2FF">
           <div class="sheet-t"><h3>План на 90 днів</h3><p>Дев’яносто крапок, дев’яносто днів. У&nbsp;кожного етапу є&nbsp;відповідальний і&nbsp;рішення наприкінці.</p></div>
           <div class="days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <ol class="plan">
@@ -735,15 +740,15 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
             <li><b>До 60-го дня</b>Якщо в&nbsp;першій групі оплат більше, переходить увесь відділ. Запускаємо нагадування за добу й&nbsp;за годину до уроку.</li>
             <li><b>До 90-го дня</b>Рахуємо, за скільки місяців окупився новий клієнт. CEO вирішує, чи додавати реклами.</li>
           </ol>
-        </article>
-        <article class="sheet" id="sheet-4" role="tabpanel" aria-labelledby="ear-4" style="--c:var(--ink)">
-          <div class="sheet-t"><h3>Чого поки не робити</h3><p>Ця сторінка зазвичай економить більше, ніж решта.</p></div>
+        </div>
+        <div class="sheet" id="sheet-4" role="tabpanel" aria-labelledby="ear-4" style="--c:var(--ink)">
+          <div class="sheet-t"><h3>Чого поки не робити</h3><p>Три рішення, які напрошуються першими. Тут кожне забрало&nbsp;б гроші.</p></div>
           <ol class="stop">
             <li><b>Додавати реклами</b>Нові заявки загубляться на тому самому кроці, що й&nbsp;старі.</li>
             <li><b>Давати знижку 20%</b>Маржа тут 40%. Щоб заробити стільки ж, довелося б продавати вдвічі більше.</li>
             <li><b>Міняти керівника продажів</b>Між пробним уроком і&nbsp;оплатою не було відповідального. Новий керівник прийде в&nbsp;ту саму діру.</li>
           </ol>
-        </article>
+        </div>
       </div>
     </div>
     <div class="acts desk-acts">
@@ -840,7 +845,7 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
       <article class="win win-rynok">
         <canvas class="mkt" data-market data-n="1678" data-c="430" aria-hidden="true"></canvas>
         <div><h3>Ринок керівних вакансій</h3>
-        <p>Тут стільки крапок, скільки зараз відкритих оголошень на DOU, Djinni, work.ua і&nbsp;robota.ua: <b><span data-ry="n">1&nbsp;678</span></b>. Жовті шукають C-suite, таких <b><span data-ry="c">430</span></b>. Перелік оновлюю щопонеділка.</p>
+        <p>Тут стільки крапок, скільки зараз відкритих оголошень на DOU, Djinni, work.ua і&nbsp;robota.ua: <b><span data-ry="n">1&nbsp;678</span></b>. Жовтим позначено C-suite, таких <b><span data-ry="c">430</span></b>. Перелік оновлюю щопонеділка.</p>
         <a class="btn btn-d btn-sun" href="/rynok/" data-ev="win_rynok">Знайти вакансію</a></div>
       </article>
       <article class="win win-biz">
@@ -880,7 +885,7 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
 <section class="room room-sun end" id="kontakt" data-tone="light" aria-labelledby="h-end">
   <div class="wrap end-in">
     <div class="end-t">
-      <h2 id="h-end">Що ви&nbsp;зараз <span class="nw">вир<span class="i" style="--c:var(--clay)"><span>і</span></span>шуєте?</span></h2>
+      <h2 id="h-end">Що&nbsp;ви зараз <span class="nw">вир<span class="i" style="--c:var(--clay)"><span>і</span></span>шуєте?</span></h2>
       <p class="lead">Напишіть, хто ви&nbsp;і&nbsp;яке рішення зараз перед вами. Відповідаю сам. Після першої розмови скажу, чи&nbsp;можу допомогти, у&nbsp;якому форматі та&nbsp;скільки це коштуватиме.</p>
     </div>
     <form class="draft" data-draft data-nobar>
@@ -920,9 +925,9 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
     <p class="foot-l"><span>ФОП Конєв Нікіта Сергійович, 2026</span><a href="/privacy.html">Політика конфіденційності</a><span>Сайт збирає знеособлену статистику відвідувань через Microsoft Clarity.</span></p>
   </div>
 </footer>
-<div class="bar">
+<aside class="bar" aria-label="Написати Нікіті">
   <a class="bar-main" href="https://t.me/konevkonev" rel="noopener" data-ev="bar_telegram"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Написати в Telegram</span></a>
   <a class="bar-li" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" aria-label="LinkedIn Нікіти Конєва" data-ev="bar_linkedin"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
-</div>
+</aside>
 </body>
 </html>
