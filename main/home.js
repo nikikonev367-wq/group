@@ -22,7 +22,8 @@
     if (cur) {
       var st = $('[data-stage]'), inAct = cur.classList.contains('act'), dark = inAct ? st.classList.contains('dark') && !act_gone() : cur.getAttribute('data-tone') === 'dark';
       top.style.setProperty('--tf', dark ? '#fff' : 'var(--ink)');
-      top.style.setProperty('--tb', inAct ? 'transparent' : w.getComputedStyle(cur).backgroundColor);
+      var bg = inAct ? 'transparent' : w.getComputedStyle(cur).backgroundColor;
+      top.style.setProperty('--tb', bg); top.classList.toggle('on-hot', bg === 'rgb(255, 90, 43)'); top.classList.toggle('on-cob', bg === 'rgb(43, 75, 255)'); /* крапка в імені не зливається з тлом */
       top.classList.toggle('on-dark', dark);
     }
   }

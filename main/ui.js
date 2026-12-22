@@ -15,7 +15,8 @@
     if (cur) {
       var dark = cur.getAttribute('data-tone') === 'dark';
       top.style.setProperty('--tf', dark ? '#fff' : 'var(--ink)');
-      top.style.setProperty('--tb', w.getComputedStyle(cur).backgroundColor);
+      var bg = w.getComputedStyle(cur).backgroundColor;
+      top.style.setProperty('--tb', bg); top.classList.toggle('on-hot', bg === 'rgb(255, 90, 43)'); top.classList.toggle('on-cob', bg === 'rgb(43, 75, 255)'); /* крапка в імені не зливається з тлом */
     }
   }
   if (top) { head(); w.addEventListener('scroll', function () { if (!busy) { busy = true; w.requestAnimationFrame(head); } }, { passive: true }); w.addEventListener('resize', head); }

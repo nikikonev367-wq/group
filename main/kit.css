@@ -61,6 +61,8 @@ h3,.h3{font-size:clamp(1.5rem,6.2vw,2.125rem);font-weight:780;line-height:1.06;l
 .top{position:fixed;z-index:40;left:0;right:0;top:0;transition:transform .4s var(--ease),background-color .3s,color .3s;color:var(--tf,var(--ink));background:var(--tb,transparent)}
 .top.up{transform:translateY(-101%)}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.on-hot .top-name .i:first-of-type::before{background:#fff}
+.on-cob .top-name .i:last-of-type::before{background:var(--sun)}
 .top-name{display:none;font-stretch:87.5%;font-size:1.4375rem;font-weight:830;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
 .top-nav{display:flex;flex:1;justify-content:space-between;gap:4px;font-size:clamp(.875rem,3.9vw,1rem);font-weight:680;letter-spacing:-.005em}
 .top-nav a{padding:12px 0;text-decoration:none;white-space:nowrap}
