@@ -19,7 +19,7 @@ SITS = [
          li=['Ціну клієнта в&nbsp;кожному каналі окремо. Середня ховає і&nbsp;вдалі канали, і&nbsp;збиткові.',
              'Чи не змінився склад заявок, як у&nbsp;прикладі вище.',
              'За скільки місяців клієнт повертає те, що ви&nbsp;на нього витратили.'],
-         f=('Аудит бізнесу', '/audyt-biznesu/'), m=('Порахувати самому: діагностика за п’ять чисел', '/diagnostyka/'),
+         f=('Аудит бізнесу', '/audyt-biznesu/'), m=('Порахувати самому: діагностика за чотири числа', '/diagnostyka/'),
          tg='У нас кожен новий клієнт дорожчий за попереднього. Хочу розібратися чому.'),
     dict(q='Виручка росте, а&nbsp;грошей на рахунку немає', c='var(--sun)',
          li=['Скільки лишається з&nbsp;кожного продажу після змінних витрат і&nbsp;знижок.',
@@ -141,7 +141,7 @@ def body(ctx):
     h = src('act.html') + src('rooms.html')
     sub = dict(TAPE=TAPE, DOWN=DOWN, SITS=sits(ctx['tg']), DAYS='<i></i>' * 90, RING=ring(), P_AUDIT=p_audit(), P_ONE=p_one(),
                P_TABLE=p_table(), P_ROW=p_row(), P_FUN=p_fun(), P_DIAG=p_diag(), P_TEAM=p_team(),
-               ROZ='\n'.join(f'          <li><a href="/rozbory/{s}/" data-ev="tools_rozbir">{t}</a></li>' for s, t in ctx['roz']))
+               ROZ='\n'.join(f'          <li><a href="/rozbory/{s}/" data-ev="tools_rozbir">{t}</a></li>' for s, t in ctx['roz'][:5]))
     sub.update({k: v for k, v in ctx.items() if isinstance(v, str)})
     h = re.sub(r'\{([A-Z_]+)\}', lambda m: sub[m.group(1)], h)
     return h

@@ -170,7 +170,8 @@ def build_home(lastmod):
     body = home.body(dict(CLUB=CLUB, TG_URL=TG_URL, LI_URL=LI_URL, TG=TG, LI=LI, RY_N=str(n), RY_C=str(c),
                           RY_NT=f'<span data-ry="n">{nb(n)}</span>', RY_CT=f'<span data-ry="c">{nb(c)}</span>', tg=tg, roz=ROZ))
     css = css_min('\n'.join(home.src(x) for x in home.CSS_SHARED + home.CSS_HOME))
-    faq = [(re.sub('<[^>]+>', '', q).replace('&nbsp;', ' '), re.sub('<[^>]+>', '', a).replace('&nbsp;', ' ')) for q, a in re.findall(r'<div><dt>(.*?)</dt><dd>(.*?)</dd></div>', body, re.S)]
+    faq = [(re.sub('<[^>]+>', '', q).replace('&nbsp;', ' '), re.sub('<[^>]+>', '', a).replace('&nbsp;', ' ')) for q, a in re.findall(r'<details class="qa"><summary>(.*?)</summary><p>(.*?)</p></details>', body, re.S)]
+    assert len(faq) >= 3, 'Не знайдено запитань для розмітки FAQPage'
     offer = lambda name, d, u=None: {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': name, 'description': d, **({'url': SITE + u} if u else {})}}
     nodes = [
         {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': title, 'description': desc, 'inLanguage': 'uk', 'dateModified': lastmod,
@@ -244,4 +245,5 @@ if os.path.exists(os.path.join(HERE, 'content.py')):
     import content  # noqa: E402
     content.build(sys.modules[__name__])
 wr(MAN, json.dumps(man, ensure_ascii=False, indent=1))
+subprocess.run(['node', '-e', "import('./tools/sitemap.mjs').then(m => m.writeSitemap('.'))"], cwd=ROOT, check=True)
 print('головна:', len(rd(HOME_FILE).encode()), 'байт')

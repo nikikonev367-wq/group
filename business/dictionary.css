@@ -120,18 +120,22 @@ textarea.tin{min-height:130px;resize:vertical;font:400 14px/1.5 ui-monospace,Men
 .author{margin-top:34px;padding:18px 20px 20px;border-radius:24px;background:var(--card)}.author p{margin:6px 0 0}.author .small{display:block}
 /*theme*/
 @font-face{font-family:'Fixel';src:url(/main/fixel.woff2) format('woff2');font-weight:100 900;font-stretch:87.5% 100%;font-style:normal;font-display:swap}
-:root{color-scheme:dark;--paper:#17231E;--card:#22332B;--ink:#FBFAF6;--ink2:#B9C5BE;--line:#3B4E45;--acc:#E38D63;--green:#FFE14D;--okbg:#1F5C4A;--nobg:#5C2B1F;--serif:"Fixel","Segoe UI",system-ui,sans-serif;--body:"Fixel","Segoe UI",system-ui,sans-serif}
+:root{color-scheme:dark;--paper:#14152B;--card:#23254A;--ink:#F3F5FB;--ink2:#BCC1DB;--line:#3A3D6B;--acc:#FF8A63;--green:#FFD93B;--okbg:#2A3A9A;--nobg:#6A2A1C;--serif:"Fixel","Segoe UI",system-ui,sans-serif;--body:"Fixel","Segoe UI",system-ui,sans-serif}
 body{line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-header.top{background:rgba(23,35,30,.94)}
+header.top{background:rgba(20,21,43,.94)}
 h1,h2,h3,.q,.brand,.th,.tq legend{font-stretch:87.5%;letter-spacing:-.018em}
-h1,.brand{font-weight:740}
+h1,.brand{font-weight:800}
+h1 em,em,i{font-style:normal}
+h1 em{font-weight:inherit;color:inherit}
+.kicker,.st .sn,dt,.sib h2{font:640 15px/1.3 var(--body);letter-spacing:0;text-transform:none}
+.q,.tq legend{font-weight:760}
 .card{border:0;border-radius:24px}
 .opt,.topt span,.tin,.tbars li,.tcode{border-radius:16px}
-.opt.ok,.tbars li.ok,.topt input:checked+span{border-color:#7BD3A8}
-.topt input:checked+span{box-shadow:inset 0 0 0 1px #7BD3A8}
-.btn{color:#0D1626;font-weight:700}
-.btn.ghost,.club .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(251,250,246,.4)}
-.btn.acc{background:#CF6F43;border-color:#CF6F43;color:#17231E}
+.opt.ok,.tbars li.ok,.topt input:checked+span{border-color:#8FA2FF}
+.topt input:checked+span{box-shadow:inset 0 0 0 1px #8FA2FF}
+.btn{color:#14152B;font-weight:700}
+.btn.ghost,.club .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(243,245,251,.4)}
+.btn.acc{background:#FF5A2B;border-color:#FF5A2B;color:#14152B}
 footer b{color:var(--ink)}
-::selection{background:#FFE14D;color:#0D1626}
+::selection{background:#FFD93B;color:#14152B}
 /*/theme*/

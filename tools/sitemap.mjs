@@ -18,7 +18,8 @@ export function writeSitemap(root) {
   const urls = cfg.consulting === '/' ? [['/', mainDate || null], [cfg.club, null]] : [[cfg.club, null], [cfg.consulting, mainDate || null]];
   // Сторінки форматів, розбори й діагностика: їх збирає tools/pages/build.py.
   const pages = readJson('tools/pages-manifest.json');
-  if (pages) for (const [p, e] of Object.entries(pages)) urls.push([p, e.lastmod]);
+  // Ключ home у тому ж маніфесті належить головній консалтингу, її адреса вже стоїть вище.
+  if (pages) for (const [p, e] of Object.entries(pages)) if (p.startsWith('/')) urls.push([p, e.lastmod]);
   urls.push(['/rynok/', rynok ? rynok.snapshot : null]);
   if (rynok) for (const slug of Object.keys(rynok.roles)) urls.push([`/rynok/${slug}/`, rynok.snapshot]);
   if (dict) {

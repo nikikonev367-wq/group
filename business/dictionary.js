@@ -10,7 +10,7 @@
     var ok=b.hasAttribute("data-ok");
     opts.forEach(function(o){o.disabled=true;if(o.hasAttribute("data-ok"))o.classList.add("ok")});
     if(!ok)b.classList.add("no");
-    verdict.textContent=ok?"Правильно.":"Правильна відповідь позначена зеленим.";verdict.className="v "+(ok?"ok":"no");
+    verdict.textContent=ok?"Правильно.":"Правильну відповідь виділено.";verdict.className="v "+(ok?"ok":"no");
     why.hidden=false;ev("term_q_answer");why.scrollIntoView({block:"nearest",behavior:"smooth"});
   })});
 })();

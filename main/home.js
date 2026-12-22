@@ -49,17 +49,18 @@
 
     /* Силует купи: частка висоти екрана для кожної точки по ширині. Під текстом і кнопками лишається чисте місце. */
     var makeHeap = function () {
-      var W = F.W, H = F.H, small = W < 860, bins = 72, h = [], sum = 0, i, t, cdf = [], acc = 0,
-        room = (H - $('.hero .acts', stage).getBoundingClientRect().bottom + cv.getBoundingClientRect().top) / H;
+      var W = F.W, H = F.H, small = W < 860, bins = 72, h = [], sum = 0, i, t, cdf = [], acc = 0, cta = $('.hero .acts', stage), cr = cta.getBoundingClientRect(), last = cta.lastElementChild.getBoundingClientRect(),
+        room = (H - cr.bottom + cv.getBoundingClientRect().top) / H, bump = W > 600 ? 0 : Math.min(.085, cr.height * .82 / H);
       for (i = 0; i < bins; i++) {
         t = (i + .5) / bins;
         h[i] = small
-          ? Math.max(.03, room - .012 + (t > .5 ? .085 * Math.exp(-Math.pow((t - .86) / .2, 2)) : -.035 * Math.exp(-Math.pow((t - .12) / .3, 2))))
+          ? Math.max(.03, room - .012 + (t > .5 ? bump * Math.exp(-Math.pow((t - .86) / .2, 2)) : -.035 * Math.exp(-Math.pow((t - .12) / .3, 2))))
           : .012 + .40 * Math.exp(-Math.pow((t - .87) / .2, 2)) + .10 * Math.exp(-Math.pow((t - .62) / .1, 2));
+        if (!small && t * W < last.right + 22) h[i] = Math.min(h[i], Math.max(.006, room * .5));
         sum += h[i];
       }
       for (i = 0; i < bins; i++) { acc += h[i] / sum; cdf[i] = acc; }
-      var area = sum / bins * W * H, r = Math.max(2.3, Math.sqrt(area * .84 / (N * Math.PI)));
+      var area = sum / bins * W * H, r = Math.max(small ? 1.45 : 2.3, Math.sqrt(area * .84 / (N * Math.PI)));
       heap = Dots.heap(N, W, H, r, function (q) { var u = q(), k = 0; while (k < bins - 1 && cdf[k] < u) k++; return (k + q()) / bins * W; }, 5);
       heap.r = r * .93;
     };
@@ -162,7 +163,7 @@
     var place = function () {
       var y = w.pageYOffset - geo.top, len = (geo.h - geo.vh - geo.vh * 1.02) / 6.35, s = y < len * .35 ? 0 : Math.min(6, Math.floor((y - len * .35) / len) + 1);
       go(Math.max(0, s));
-      var t = (y - (geo.h - geo.vh * 2.0)) / (geo.vh * .86); t = t < 0 ? 0 : t > 1 ? 1 : t;
+      var t = (y - (geo.h - geo.vh * 2.0)) / (geo.vh * .5); t = t < 0 ? 0 : t > 1 ? 1 : t;
       if (step === 6 && bloom._r) {
         var far = Math.hypot(Math.max(bloom.offsetLeft + 50, F.W - bloom.offsetLeft), Math.max(bloom.offsetTop + 50, F.H - bloom.offsetTop)) + 90, a = bloom._r / 50 * .97, z = t * t * t;
         bloom.style.transform = 'scale(' + (t > 0 ? a + (far / 50 - a) * z : 0) + ')';
@@ -406,14 +407,19 @@
   }
 
   /* ---------- плашка знизу відступає, коли на екрані вже є та сама дія ---------- */
-  var bar = $('.bar'), near = $$('.hero .btn-hot,#kontakt .acts,.foot-l');
+  var bar = $('.bar');
   if (bar && 'IntersectionObserver' in w) {
-    var seen = [], io = new IntersectionObserver(function (en) {
-      en.forEach(function (e) { var k = near.indexOf(e.target); seen[k] = e.isIntersecting && e.target.offsetWidth > 0; });
-      var hero = stage && !stage.classList.contains('dark');
-      bar.classList.toggle('off', seen.some(function (x, k) { return x && (k || hero || !stage); }));
-    }, { rootMargin: '0px 0px -8% 0px' });
-    near.forEach(function (n) { io.observe(n); });
-    if (stage && 'MutationObserver' in w) new MutationObserver(function () { bar.classList.toggle('off', !stage.classList.contains('dark') && !!seen[0]); }).observe(stage, { attributes: true, attributeFilter: ['class'] });
+    /* на екрані вже є та сама кнопка → плашка зайва; низ екрана зайнятий інструментом → плашка заважає */
+    var on = {}, sync = function () { bar.classList.toggle('off', !!(stage && !stage.classList.contains('dark') && on.a0) || Object.keys(on).some(function (k) { return k !== 'a0' && on[k]; })); };
+    var watch = function (key, list, margin) {
+      var io = new IntersectionObserver(function (en) { en.forEach(function (e) { on[key + list.indexOf(e.target)] = e.isIntersecting && e.target.offsetWidth > 0; }); sync(); }, { rootMargin: margin });
+      list.forEach(function (n) { io.observe(n); });
+    };
+    watch('a', $$('.hero .acts,#kontakt .acts,.foot-l'), '0px');
+    watch('b', $$('[data-nobar]'), '-80% 0px 0px 0px');
+    if (stage && 'MutationObserver' in w) new MutationObserver(sync).observe(stage, { attributes: true, attributeFilter: ['class'] });
   }
+
+  /* питання до першої розмови: на широкому екрані відповіді видно одразу */
+  if (w.matchMedia && matchMedia('(min-width:860px)').matches) $$('.qa').forEach(function (q) { q.open = true; });
 })();

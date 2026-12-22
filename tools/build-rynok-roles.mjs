@@ -186,5 +186,13 @@ for (const role of ROLES) {
   write(`rynok/${role.slug}/index.html`, page(role, list));
 }
 write(manifestPath, JSON.stringify(manifest, null, 1) + '\n');
+
+/* ── головна консалтингу: у блоці про ринок стільки крапок, скільки зараз оголошень, жовті шукають C-suite ── */
+const homePath = HOME === '/' ? 'index.html' : HOME.replace(/^\/|\/$/g, '') + '/index.html';
+const total = rows.length, csuite = rows.filter(r => r.layer === 0).length, sp = n => String(n).replace(/\B(?=(\d{3})+$)/g, '&nbsp;');
+const home0 = read(homePath), home1 = home0
+  .replace(/data-market data-n="\d+" data-c="\d+"/, `data-market data-n="${total}" data-c="${csuite}"`)
+  .replace(/(<span data-ry="n">)[^<]*/, `$1${sp(total)}`).replace(/(<span data-ry="c">)[^<]*/, `$1${sp(csuite)}`);
+if (home1 !== home0) write(homePath, home1);
 const urlCount = writeSitemap(ROOT);
 console.log(`зріз ${snapISO}; ролі: ${Object.entries(manifest.roles).map(([s, n]) => s + ' ' + n).join(', ')}; адрес у sitemap ${urlCount}`);

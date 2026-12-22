@@ -109,17 +109,21 @@ const tok = name => { const m = mainCss.match(new RegExp('--' + name + ':(#[0-9A
 if (!fontFace) throw new Error('На головній не знайдено @font-face');
 const themeCss = `/*theme*/
 ${fontFace}
-:root{color-scheme:dark;--paper:${tok('ground')};--card:${tok('raise')};--ink:${tok('paper')};--ink2:${tok('fog')};--line:#3B4E45;--acc:${tok('clay-hi')};--green:${tok('sun')};--okbg:#1F5C4A;--nobg:#5C2B1F;--serif:"Fixel","Segoe UI",system-ui,sans-serif;--body:"Fixel","Segoe UI",system-ui,sans-serif}
+:root{color-scheme:dark;--paper:${tok('ground')};--card:${tok('raise')};--ink:${tok('paper')};--ink2:${tok('fog')};--line:#3A3D6B;--acc:${tok('clay-hi')};--green:${tok('sun')};--okbg:#2A3A9A;--nobg:#6A2A1C;--serif:"Fixel","Segoe UI",system-ui,sans-serif;--body:"Fixel","Segoe UI",system-ui,sans-serif}
 body{line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-header.top{background:rgba(23,35,30,.94)}
+header.top{background:rgba(20,21,43,.94)}
 h1,h2,h3,.q,.brand,.th,.tq legend{font-stretch:87.5%;letter-spacing:-.018em}
-h1,.brand{font-weight:740}
+h1,.brand{font-weight:800}
+h1 em,em,i{font-style:normal}
+h1 em{font-weight:inherit;color:inherit}
+.kicker,.st .sn,dt,.sib h2{font:640 15px/1.3 var(--body);letter-spacing:0;text-transform:none}
+.q,.tq legend{font-weight:760}
 .card{border:0;border-radius:24px}
 .opt,.topt span,.tin,.tbars li,.tcode{border-radius:16px}
-.opt.ok,.tbars li.ok,.topt input:checked+span{border-color:#7BD3A8}
-.topt input:checked+span{box-shadow:inset 0 0 0 1px #7BD3A8}
+.opt.ok,.tbars li.ok,.topt input:checked+span{border-color:#8FA2FF}
+.topt input:checked+span{box-shadow:inset 0 0 0 1px #8FA2FF}
 .btn{color:${tok('navy')};font-weight:700}
-.btn.ghost,.club .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(251,250,246,.4)}
+.btn.ghost,.club .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(243,245,251,.4)}
 .btn.acc{background:${tok('clay')};border-color:${tok('clay')};color:${tok('ground')}}
 footer b{color:var(--ink)}
 ::selection{background:${tok('sun')};color:${tok('navy')}}
@@ -307,7 +311,7 @@ const pageJs = `/* статичні сторінки словника: зібр�
     var ok=b.hasAttribute("data-ok");
     opts.forEach(function(o){o.disabled=true;if(o.hasAttribute("data-ok"))o.classList.add("ok")});
     if(!ok)b.classList.add("no");
-    verdict.textContent=ok?"Правильно.":"Правильна відповідь позначена зеленим.";verdict.className="v "+(ok?"ok":"no");
+    verdict.textContent=ok?"Правильно.":"Правильну відповідь виділено.";verdict.className="v "+(ok?"ok":"no");
     why.hidden=false;ev("term_q_answer");why.scrollIntoView({block:"nearest",behavior:"smooth"});
   })});
 })();
@@ -315,10 +319,12 @@ const pageJs = `/* статичні сторінки словника: зібр�
 
 /* ── збірка ── */
 const pages = {}; // шлях → дата зміни
+// Дата зміни оновлюється, лише коли змінився зміст сторінки: новий колір чи шрифт новою датою не вважаємо.
+const clean = s => s.replace(/<meta name="theme-color"[^>]*>|<style>[\s\S]*?<\/style>/g, '').replace(/"dateModified":"[^"]*"/g, '');
+const onDisk = rel => (fs.existsSync(path.join(ROOT, rel)) ? sha(clean(read(rel))) : '');
 const emit = (rel, key, build) => {
-  // Дата зміни оновлюється, лише коли змінився зміст сторінки.
-  const probe = build('0000-00-00'), h = sha(probe), old = manifest.pages[key];
-  const lastmod = old && old.hash === h ? old.lastmod : TODAY;
+  const h = sha(clean(build('0000-00-00'))), old = manifest.pages[key];
+  const lastmod = old && (old.hash === h || onDisk(rel) === h) ? old.lastmod : TODAY;
   manifest.pages[key] = { hash: h, lastmod };
   write(rel, build(lastmod));
   pages[key] = lastmod;
@@ -480,8 +486,8 @@ write('business/komanda.js', teamJs);
 emit('business/komanda/index.html', TEAM, teamPage);
 
 /* ── сторінка квізу: записати й занести в карту сайту ── */
-const spaHash = sha(spa), oldSpa = manifest.pages[BASE];
-manifest.pages[BASE] = { hash: spaHash, lastmod: oldSpa && oldSpa.hash === spaHash ? oldSpa.lastmod : TODAY };
+const spaHash = sha(clean(spa)), oldSpa = manifest.pages[BASE];
+manifest.pages[BASE] = { hash: spaHash, lastmod: oldSpa && (oldSpa.hash === spaHash || onDisk('business/index.html') === spaHash) ? oldSpa.lastmod : TODAY };
 pages[BASE] = manifest.pages[BASE].lastmod;
 write('business/index.html', spa);
 

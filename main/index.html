@@ -110,6 +110,7 @@ h3,.h3{font-size:clamp(1.5rem,6.2vw,2.125rem);font-weight:780;line-height:1.06;l
 .bar :focus-visible{outline-color:var(--sun);outline-offset:-5px;border-radius:999px}
 .bar.off{transform:translateY(150%);opacity:0;visibility:hidden;transition:transform .45s var(--ease),opacity .3s,visibility 0s .45s}
 @media (min-width:720px){.bar{left:50%;right:auto;width:max-content;min-width:340px;margin-left:-170px}}
+@media (min-width:1100px){.bar{left:auto;right:max(var(--gut),calc((100vw - var(--max))/2));margin-left:0;min-width:0}}
 .foot{position:relative;z-index:2;margin-top:calc(var(--r)*-1);padding:clamp(40px,6vw,72px) 0 calc(var(--bar) + 46px + env(safe-area-inset-bottom));border-radius:var(--r) var(--r) 0 0;background:var(--ink);color:var(--fog);font-size:.9375rem;line-height:1.45}
 .foot a{color:#fff}
 .foot-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 32px;margin-bottom:34px}
@@ -157,6 +158,7 @@ h3,.h3{font-size:clamp(1.5rem,6.2vw,2.125rem);font-weight:780;line-height:1.06;l
 .tag{display:none}
 .bloom,.prog,.next{display:none}
 .case .fine{color:var(--fog)}
+.js .act+.pct{margin-top:-52svh}
 .js .act{height:calc(100svh + var(--n)*78svh + 116svh)}
 .js .stage{position:sticky;top:0;height:100svh;transition:background-color .6s,color .4s}
 .js .stage.dark{background:var(--ink);color:#fff}
@@ -191,7 +193,7 @@ h3,.h3{font-size:clamp(1.5rem,6.2vw,2.125rem);font-weight:780;line-height:1.06;l
 @keyframes squash{0%,100%{transform:none}35%{transform:scaleY(.86)}}
 @media (min-width:860px){
 .hero .wrap{padding-top:calc(76px + clamp(14px,4svh,54px))}
-.hero h1{font-size:min(8.3vw,14.2svh,8.25rem)}
+.hero h1{font-size:clamp(3rem,min(8.3vw,calc((100svh - 400px)/3.95)),8.25rem)}
 .hero .lead{max-width:24em}
 .case-in{padding-top:112px}
 .js .plot{left:auto;right:max(var(--gut),calc((100vw - var(--max))/2));top:116px;bottom:84px;width:min(56vw,820px)}
@@ -219,6 +221,8 @@ h3,.h3{font-size:clamp(1.5rem,6.2vw,2.125rem);font-weight:780;line-height:1.06;l
 .pick button{flex:1 1 auto;min-height:46px;padding:0 8px;font-size:clamp(.875rem,3.95vw,1.0625rem)}
 .pick-re{min-height:0;margin-top:10px;font-size:clamp(.9375rem,2.1svh,1.0625rem);line-height:1.34}
 }
+@media (max-width:859px) and (max-height:600px){.tape{display:none}.hero .lead{font-size:1rem;line-height:1.4}.hero .btn{min-height:52px}}
+@media (min-width:860px) and (max-height:760px){.hero .wrap{padding-top:86px}.hero .lead{max-width:27em}.hero h1{font-size:clamp(2.75rem,min(6.2vw,calc((100svh - 400px)/2.96)),7rem)}}
 .pct{position:relative;z-index:1;padding:clamp(24px,8vw,90px) 0 calc(clamp(76px,12vw,150px) + var(--r));background:var(--mist)}
 .pct h2{max-width:11em;margin-bottom:clamp(26px,4.4vw,54px)}
 .pct-in{display:grid;gap:clamp(26px,4vw,40px)}
@@ -348,9 +352,12 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
 .form-k{grid-column:2;justify-self:start;order:-1;padding:6px 14px 7px;border-radius:999px;background:var(--sun);font-size:.9375rem;font-weight:700;line-height:1.2}
 .faq{margin-top:clamp(56px,8vw,110px)}
 .faq-h{margin-bottom:clamp(20px,3vw,34px);font-size:clamp(1.875rem,7.6vw,3rem);font-weight:820}
-.faq dl{display:grid;gap:26px}
-.faq dt{margin-bottom:6px;font-stretch:87.5%;font-size:clamp(1.25rem,5vw,1.5rem);font-weight:760;line-height:1.15;letter-spacing:-.015em}
-.faq dd{max-width:31em;color:#3A3E5E;text-wrap:pretty}
+.qa{border-top:1.5px solid var(--line)}
+.qa:last-child{border-bottom:1.5px solid var(--line)}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 0;font-stretch:87.5%;font-size:clamp(1.25rem,5vw,1.5rem);font-weight:760;line-height:1.15;letter-spacing:-.015em;cursor:pointer}
+.qa summary i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--clay);transition:transform .4s var(--pop)}
+.qa[open] summary i{transform:scale(1.7)}
+.qa p{max-width:31em;padding:0 0 20px;color:#3A3E5E;text-wrap:pretty}
 @media (min-width:860px){
 .forms{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
 .form{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;padding:30px 0 36px}
@@ -362,7 +369,11 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
 .form-1 p{font-size:1.3125rem;line-height:1.42}
 .form-1 .form-l{font-size:1.125rem}
 .form-k{align-self:end}
-.faq dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(40px,6vw,90px)}
+.qas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(40px,6vw,90px)}
+.qa,.qa:last-child{border:0}
+.js .qa summary{min-height:0;padding:0 0 6px;cursor:default;pointer-events:none}
+.js .qa summary i{display:none}
+.qa p{padding-bottom:0}
 }
 .sim{display:grid;gap:26px;padding:clamp(24px,4vw,60px);border-radius:var(--r);background:var(--ink);color:#fff}
 .sim-t{display:grid;gap:18px;align-content:start;justify-items:start}
@@ -378,9 +389,9 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
 .ans a,.ans button{display:block;width:fit-content;margin-left:auto;padding:13px 20px 14px;border-radius:22px;border-bottom-right-radius:6px;box-shadow:inset 0 0 0 2px var(--sun);color:var(--sun);font-weight:680;line-height:1.28;text-align:left;text-decoration:none;transition:background-color .2s,color .2s}
 .ans a:hover,.ans button:hover{background:var(--sun);color:var(--ink)}
 .tools2{display:grid;gap:14px;margin-top:14px}
-.tool{display:grid;gap:10px;align-content:start;padding:clamp(22px,2.6vw,34px);border-radius:var(--r);background:#fff;color:var(--ink);text-decoration:none;transition:background-color .25s}
+.tool{display:grid;grid-template-columns:88px minmax(0,1fr);gap:6px 18px;align-content:start;padding:clamp(22px,2.6vw,34px);border-radius:var(--r);background:#fff;color:var(--ink);text-decoration:none;transition:background-color .25s}
 .tool:hover{background:var(--sun)}
-.tool svg{width:132px;height:auto;margin-bottom:8px}
+.tool svg{grid-row:1/3;width:88px;height:auto;margin-top:4px}
 .tool h3{font-size:clamp(1.625rem,6.4vw,2rem);font-weight:820}
 .tool p{line-height:1.42}
 .task{display:grid;gap:14px;margin-top:14px}
@@ -401,11 +412,15 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
 .task-l a{position:relative;display:block;padding:12px 0 12px 26px;border-top:1.5px solid var(--line);font-weight:640;line-height:1.28;text-decoration:none}
 .task-l li:first-child a{border-top:0}
 .task-l a::before{content:"";position:absolute;left:2px;top:1.08em;width:11px;height:11px;border-radius:50%;background:var(--clay);transition:transform .35s var(--pop)}
+.task-l .all{margin-top:6px;padding:14px 0 0;font-weight:760;text-decoration:underline}
+.task-l .all::before{display:none}
 .task-l a:hover{text-decoration:underline}
 .task-l a:hover::before{transform:scale(1.5)}
 @media (min-width:860px){
 .sim{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
 .tools2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tool{grid-template-columns:minmax(0,1fr);gap:10px}
+.tool svg{grid-row:auto;width:132px;margin:0 0 8px}
 .task{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 }
 .wins{display:grid;gap:14px}
@@ -424,6 +439,7 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
 .terms{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
 .terms a{display:flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#fff;font-weight:680;text-decoration:none;transition:background-color .2s,color .2s}
 .terms a:hover{background:var(--ink);color:#fff}
+@media (max-width:600px){.terms{display:none}}
 @media (min-width:860px){
 .wins{grid-template-columns:repeat(2,minmax(0,1fr))}
 .win-biz{grid-column:1/-1;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:60px}
@@ -468,9 +484,9 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
 @media (max-width:859px){.draft .acts .btn{flex:1 1 100%}}
 </style>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zlxqmkfcxn");</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://koniev.com.ua/main/#page", "url": "https://koniev.com.ua/main/", "name": "Консалтинг для власників бізнесу і CEO · Нікіта Конєв", "description": "Аудит бізнесу, консультації, едвайзер і стратегічні сесії для власників, CEO та комерційних директорів. Нікіта Конєв: екс-CEO Neoversity, 14 років в EdTech.", "inLanguage": "uk", "dateModified": "2026-12-22", "isPartOf": {"@id": "https://koniev.com.ua/#site"}, "about": {"@id": "https://koniev.com.ua/main/#consulting"}, "mainEntity": {"@id": "https://koniev.com.ua/#nikita"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://koniev.com.ua/main/og.jpg"}}, {"@type": "WebSite", "@id": "https://koniev.com.ua/#site", "url": "https://koniev.com.ua/", "name": "Нікіта Конєв", "inLanguage": "uk", "publisher": {"@id": "https://koniev.com.ua/#nikita"}}, {"@type": "Person", "@id": "https://koniev.com.ua/#nikita", "name": "Нікіта Конєв", "alternateName": "Nikita Koniev", "url": "https://koniev.com.ua/main/", "image": "https://koniev.com.ua/host.jpg", "jobTitle": "Бізнес-консультант, екс-CEO Neoversity", "description": "Екс-CEO Neoversity, 14 років в EdTech. Консультую власників, CEO і комерційних директорів: стратегія, економіка бізнесу, продажі. Веду закриту групу для керівників «Поза роллю».", "knowsAbout": ["Стратегія бізнесу", "Економіка бізнесу", "Продажі", "Комерційне управління", "EdTech"], "knowsLanguage": ["uk", "en"], "sameAs": ["https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/", "https://t.me/konevkonev"], "alumniOf": [{"@type": "Organization", "name": "Neoversity"}, {"@type": "Organization", "name": "Like Центр"}, {"@type": "Organization", "name": "Skyeng"}]}, {"@type": "Service", "@id": "https://koniev.com.ua/main/#consulting", "name": "Консалтинг для власників і CEO", "serviceType": "Бізнес-консалтинг", "url": "https://koniev.com.ua/main/#konsalting", "description": "Допомагаю власникам, CEO і комерційним директорам ухвалювати рішення про стратегію, економіку бізнесу та продажі.", "provider": {"@id": "https://koniev.com.ua/#nikita"}, "areaServed": {"@type": "Country", "name": "Україна"}, "audience": {"@type": "BusinessAudience", "audienceType": "Власники бізнесу, CEO, комерційні директори"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Формати роботи", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Аудит бізнесу", "description": "Звіряю фінансовий звіт, рекламні витрати й продажі в CRM, розмовляю з вами та керівниками напрямів. Показую, що гальмує зростання, і даю план на 90 днів.", "url": "https://koniev.com.ua/audyt-biznesu/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Аудит відділу продажів", "description": "Воронка по кроках, менеджери, канали, мотивація. На виході гіпотези з метриками і план на 90 днів.", "url": "https://koniev.com.ua/audyt-viddilu-prodazhiv/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Консультація", "description": "Беремо одну задачу й доводимо її до рішення."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Стратегічна сесія", "description": "Керівники домовляються про ціль, пріоритети й відповідальних.", "url": "https://koniev.com.ua/stratehichna-sesiia/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Едвайзер", "description": "Регулярно зустрічаюся з власником або CEO: разом дивимося на цифри й рішення."}}]}}, {"@type": "FAQPage", "@id": "https://koniev.com.ua/main/#faq", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Кому я буду корисний?", "acceptedAnswer": {"@type": "Answer", "text": "Власникам, CEO й комерційним директорам. Найкраще знаю онлайн-освіту, але беруся й за інші галузі. Найбільше користі там, де є потік заявок, відділ продажів і дані про оплати."}}, {"@type": "Question", "name": "Скільки це коштує?", "acceptedAnswer": {"@type": "Answer", "text": "Вартість залежить від формату й обсягу роботи. Назву її після першої розмови, коли зрозумію задачу."}}, {"@type": "Question", "name": "Що підготувати?", "acceptedAnswer": {"@type": "Answer", "text": "Для першої розмови досить описати ситуацію. Для аудиту знадобляться знеособлені дані з CRM, звіт про доходи й витрати, бюджет маркетингу та план продажів за той самий період."}}, {"@type": "Question", "name": "Хто впроваджує план?", "acceptedAnswer": {"@type": "Answer", "text": "Ваша команда. У кожного кроку в плані є відповідальний, строк і рішення наприкінці. Якщо треба, лишаюся поруч едвайзером: звіряємо цифри й рухаємо план далі."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://koniev.com.ua/main/#page", "url": "https://koniev.com.ua/main/", "name": "Консалтинг для власників бізнесу і CEO · Нікіта Конєв", "description": "Аудит бізнесу, консультації, едвайзер і стратегічні сесії для власників, CEO та комерційних директорів. Нікіта Конєв: екс-CEO Neoversity, 14 років в EdTech.", "inLanguage": "uk", "dateModified": "2026-12-23", "isPartOf": {"@id": "https://koniev.com.ua/#site"}, "about": {"@id": "https://koniev.com.ua/main/#consulting"}, "mainEntity": {"@id": "https://koniev.com.ua/#nikita"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://koniev.com.ua/main/og.jpg"}}, {"@type": "WebSite", "@id": "https://koniev.com.ua/#site", "url": "https://koniev.com.ua/", "name": "Нікіта Конєв", "inLanguage": "uk", "publisher": {"@id": "https://koniev.com.ua/#nikita"}}, {"@type": "Person", "@id": "https://koniev.com.ua/#nikita", "name": "Нікіта Конєв", "alternateName": "Nikita Koniev", "url": "https://koniev.com.ua/main/", "image": "https://koniev.com.ua/host.jpg", "jobTitle": "Бізнес-консультант, екс-CEO Neoversity", "description": "Екс-CEO Neoversity, 14 років в EdTech. Консультую власників, CEO і комерційних директорів: стратегія, економіка бізнесу, продажі. Веду закриту групу для керівників «Поза роллю».", "knowsAbout": ["Стратегія бізнесу", "Економіка бізнесу", "Продажі", "Комерційне управління", "EdTech"], "knowsLanguage": ["uk", "en"], "sameAs": ["https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/", "https://t.me/konevkonev"], "alumniOf": [{"@type": "Organization", "name": "Neoversity"}, {"@type": "Organization", "name": "Like Центр"}, {"@type": "Organization", "name": "Skyeng"}]}, {"@type": "Service", "@id": "https://koniev.com.ua/main/#consulting", "name": "Консалтинг для власників і CEO", "serviceType": "Бізнес-консалтинг", "url": "https://koniev.com.ua/main/#konsalting", "description": "Допомагаю власникам, CEO і комерційним директорам ухвалювати рішення про стратегію, економіку бізнесу та продажі.", "provider": {"@id": "https://koniev.com.ua/#nikita"}, "areaServed": {"@type": "Country", "name": "Україна"}, "audience": {"@type": "BusinessAudience", "audienceType": "Власники бізнесу, CEO, комерційні директори"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Формати роботи", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Аудит бізнесу", "description": "Звіряю фінансовий звіт, рекламні витрати й продажі в CRM, розмовляю з вами та керівниками напрямів. Показую, що гальмує зростання, і даю план на 90 днів.", "url": "https://koniev.com.ua/audyt-biznesu/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Аудит відділу продажів", "description": "Воронка по кроках, менеджери, канали, мотивація. На виході гіпотези з метриками і план на 90 днів.", "url": "https://koniev.com.ua/audyt-viddilu-prodazhiv/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Консультація", "description": "Беремо одну задачу й доводимо її до рішення."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Стратегічна сесія", "description": "Керівники домовляються про ціль, пріоритети й відповідальних.", "url": "https://koniev.com.ua/stratehichna-sesiia/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Едвайзер", "description": "Регулярно зустрічаюся з власником або CEO: разом дивимося на цифри й рішення."}}]}}, {"@type": "FAQPage", "@id": "https://koniev.com.ua/main/#faq", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Кому я буду корисний?", "acceptedAnswer": {"@type": "Answer", "text": "Власникам, CEO й комерційним директорам. Найкраще знаю онлайн-освіту, але беруся й за інші галузі. Найбільше користі там, де є потік заявок, відділ продажів і дані про оплати."}}, {"@type": "Question", "name": "Скільки це коштує?", "acceptedAnswer": {"@type": "Answer", "text": "Вартість залежить від формату й обсягу роботи. Назву її після першої розмови, коли зрозумію задачу."}}, {"@type": "Question", "name": "Що підготувати?", "acceptedAnswer": {"@type": "Answer", "text": "Для першої розмови досить описати ситуацію. Для аудиту знадобляться знеособлені дані з CRM, звіт про доходи й витрати, бюджет маркетингу та план продажів за той самий період."}}, {"@type": "Question", "name": "Хто впроваджує план?", "acceptedAnswer": {"@type": "Answer", "text": "Ваша команда. У кожного кроку в плані є відповідальний, строк і рішення наприкінці. Якщо треба, лишаюся поруч едвайзером: звіряємо цифри й рухаємо план далі."}}]}]}</script>
 <script src="/main/dots.js?v=ea96f306" defer></script>
-<script src="/main/home.js?v=e0a1f567" defer></script>
+<script src="/main/home.js?v=c1832f53" defer></script>
 </head>
 <body>
 <!-- Сторінку збирає tools/pages/build.py; правити тексти в tools/pages/home/ і tools/pages/home.py -->
@@ -526,7 +542,7 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
         </div>
         <div class="cap" data-cap="3">
           <div class="say">
-            <p class="m"><b>Маркетинг:</b> ми дали на 600 заявок більше</p>
+            <p class="m"><b>Маркетинг:</b> ми дали ще 600 заявок</p>
             <p class="s"><b>Продажі:</b> вони нікуди не годяться</p>
           </div>
           <p>Власник уже шукає нового комерційного. А&nbsp;ви кого звільнили&nbsp;б?</p>
@@ -539,11 +555,11 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
         </div>
         <div class="cap" data-cap="4">
           <p class="num num-w">Нікого</p>
-          <p>Розкладаю заявки за джерелом. Теплі купують 20%, холодні 4%, рівно як місяць тому. Відділ працює так само, просто холодних прийшло <b>1&nbsp;100 замість&nbsp;500</b>. Вони й&nbsp;потягнули середню вниз.</p>
+          <p>Теплі купують 20%, холодні 4%, рівно як місяць тому. Відділ працює так само. Середню потягнули вниз холодні: їх прийшло <b>1&nbsp;100 замість&nbsp;500</b>.</p>
         </div>
         <div class="cap" data-cap="5">
           <p class="num num-w num-s">−60&nbsp;000 грн</p>
-          <p>А&nbsp;ось реклама не окупилася. Одна монета це 10&nbsp;000 грн. Нові заявки коштували <b>30 монет</b>, а&nbsp;24 покупки після змінних витрат принесли по одній. Шість лишилися порожніми.</p>
+          <p>А&nbsp;ось реклама не окупилася. Нові заявки коштували <b>30 монет</b> по 10&nbsp;000 грн. Кожна з&nbsp;24 покупок закрила одну, шість лишилися порожніми.</p>
         </div>
         <div class="cap" data-cap="6">
           <p class="num num-w">Крапка.</p>
@@ -558,7 +574,7 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
 </div>
 </div>
 <!-- ================= один відсоток ================= -->
-<section class="pct" data-tone="light" aria-labelledby="h-pct">
+<section class="pct" data-tone="light" data-nobar aria-labelledby="h-pct">
   <div class="wrap">
     <h2 id="h-pct">Скільки коштує один відсоток у&nbsp;вас?</h2>
     <div class="pct-in" data-pct>
@@ -584,7 +600,7 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
         <summary data-ev="sit_1"><i aria-hidden="true"></i><span>Кожен новий клієнт дорожчий за попереднього</span></summary>
         <div class="sit-in">
           <div><p class="k">Спершу перевірю</p><ol><li>Ціну клієнта в&nbsp;кожному каналі окремо. Середня ховає і&nbsp;вдалі канали, і&nbsp;збиткові.</li><li>Чи не змінився склад заявок, як у&nbsp;прикладі вище.</li><li>За скільки місяців клієнт повертає те, що ви&nbsp;на нього витратили.</li></ol></div>
-          <div><p class="k">Формат</p><p class="sit-f"><a href="/audyt-biznesu/" data-ev="sit_1_format">Аудит бізнесу</a></p><p class="sit-m"><a href="/diagnostyka/" data-ev="sit_1_self">Порахувати самому: діагностика за п’ять чисел</a></p>
+          <div><p class="k">Формат</p><p class="sit-f"><a href="/audyt-biznesu/" data-ev="sit_1_format">Аудит бізнесу</a></p><p class="sit-m"><a href="/diagnostyka/" data-ev="sit_1_self">Порахувати самому: діагностика за чотири числа</a></p>
           <a class="btn btn-d" href="https://t.me/konevkonev?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%9D%D1%96%D0%BA%D1%96%D1%82%D0%BE%21%20%D0%A3%20%D0%BD%D0%B0%D1%81%20%D0%BA%D0%BE%D0%B6%D0%B5%D0%BD%20%D0%BD%D0%BE%D0%B2%D0%B8%D0%B9%20%D0%BA%D0%BB%D1%96%D1%94%D0%BD%D1%82%20%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D1%87%D0%B8%D0%B9%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%BD%D1%8C%D0%BE%D0%B3%D0%BE.%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%BE%D0%B7%D1%96%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D1%81%D1%8F%20%D1%87%D0%BE%D0%BC%D1%83." rel="noopener" data-ev="sit_1_tg">Написати про це</a></div>
         </div>
       </details>
@@ -652,7 +668,7 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
         <article class="cap" data-cap="1">
           <p class="num">1&nbsp;500</p>
           <h3>людей у&nbsp;команді продажів</h3>
-          <p>Директор з&nbsp;продажів, EdTech-компанія. Кожна крапка тут це людина з&nbsp;команди. Починав із першої лінії: за шість років вона виросла з&nbsp;нуля до 500 людей. Плинність скоротив утричі.</p>
+          <p>Директор з&nbsp;продажів, EdTech-компанія. На екрані 1&nbsp;500 крапок, по одній на людину. Починав із першої лінії, яка за шість років виросла з&nbsp;нуля до 500 людей. Плинність скоротив утричі.</p>
         </article>
         <article class="cap" data-cap="2">
           <p class="num num-s">×2 ×2 ×2</p>
@@ -662,7 +678,7 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
         <article class="cap" data-cap="3">
           <p class="num">−40%</p>
           <h3>вартість залучення клієнта за рік</h3>
-          <p>Комерційний директор, EdTech-компанія з&nbsp;виручкою $85&nbsp;млн на рік. Звів маркетинг і&nbsp;продажі в&nbsp;одне дерево метрик, прив’язав до нього бюджети й&nbsp;бонуси. Частка апсейлів і&nbsp;преміуму зросла вдвічі, а&nbsp;найкращий запуск приніс близько $4&nbsp;млн за добу.</p>
+          <p>Комерційний директор, EdTech-компанія з&nbsp;виручкою $85&nbsp;млн на рік. Звів маркетинг і&nbsp;продажі в&nbsp;одне дерево метрик, до якого прив’язав бюджети й&nbsp;бонуси. Найкращий запуск приніс близько $4&nbsp;млн за добу.</p>
         </article>
         <article class="cap" data-cap="4">
           <p class="num">×4</p>
@@ -682,7 +698,7 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
       <h2 id="h-desk">Що лежатиме у&nbsp;вас на столі після аудиту</h2>
       <p class="lead">Чотири сторінки, з&nbsp;якими можна йти до команди. Школа нижче вигадана, арифметика справжня.</p>
     </div>
-    <div class="folder" data-folder>
+    <div class="folder" data-folder data-nobar>
       <div class="ears" role="tablist" aria-label="Сторінки аудиту">
         <button role="tab" id="ear-1" aria-controls="sheet-1" aria-selected="true" style="--c:var(--clay)" data-ev="sheet_1">Втрати</button>
         <button role="tab" id="ear-2" aria-controls="sheet-2" aria-selected="false" tabindex="-1" style="--c:var(--sun)" data-ev="sheet_2">Важелі</button>
@@ -712,7 +728,7 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
           <p class="sheet-n"><b>Разом +18,3&nbsp;млн грн на рік.</b> Це більше за суму чотирьох рядків, бо кроки воронки множаться.</p>
         </article>
         <article class="sheet" id="sheet-3" role="tabpanel" aria-labelledby="ear-3" style="--c:#8FA2FF">
-          <div class="sheet-t"><h3>План на 90 днів</h3><p>Одна крапка це один день. У&nbsp;кожного етапу є&nbsp;відповідальний і&nbsp;рішення наприкінці.</p></div>
+          <div class="sheet-t"><h3>План на 90 днів</h3><p>Дев’яносто крапок, дев’яносто днів. У&nbsp;кожного етапу є&nbsp;відповідальний і&nbsp;рішення наприкінці.</p></div>
           <div class="days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <ol class="plan">
             <li><b>До 30-го дня</b>Половина менеджерів називає ціну й&nbsp;дату старту просто на пробному уроці, решта працює як раніше. Відповідає керівник продажів.</li>
@@ -742,19 +758,19 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
   <div class="wrap">
     <div class="head"><h2 id="h-form">Чотири формати</h2></div>
     <ul class="forms">
-      <li class="form form-1"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="9.0" cy="9.0" r="5.6" fill="#8FA2FF"/><circle cx="9.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="60.0" r="5.6" fill="#8FA2FF"/><circle cx="43.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="111.0" r="5.6" fill="#8FA2FF"/><circle cx="94.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="43.0" r="5.6" fill="#8FA2FF"/><circle cx="94.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="77" cy="43" r="17.5" fill="#fff"/><circle cx="77.0" cy="43.0" r="13.5" fill="#FF5A2B"/></svg><div><h3>Аудит бізнесу</h3><p>Звіряю фінансовий звіт, рекламні витрати й&nbsp;продажі в&nbsp;CRM, розмовляю з&nbsp;вами та&nbsp;керівниками напрямів. Показую, що гальмує зростання, і&nbsp;даю план на 90 днів.</p><p class="form-l"><a href="/audyt-biznesu/" data-ev="job_audit">Аудит бізнесу</a><a href="/audyt-viddilu-prodazhiv/" data-ev="job_sales_audit">Аудит відділу продажів</a></p></div><span class="form-k">Найчастіше починаємо з&nbsp;нього</span></li>
+      <li class="form form-1"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="9.0" cy="9.0" r="5.6" fill="#8FA2FF"/><circle cx="9.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="60.0" r="5.6" fill="#8FA2FF"/><circle cx="43.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="111.0" r="5.6" fill="#8FA2FF"/><circle cx="94.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="43.0" r="5.6" fill="#8FA2FF"/><circle cx="94.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="77" cy="43" r="17.5" fill="#fff"/><circle cx="77.0" cy="43.0" r="13.5" fill="#FF5A2B"/></svg><div><h3>Аудит бізнесу</h3><p>Звіряю фінансовий звіт, рекламні витрати й&nbsp;продажі в&nbsp;CRM, розмовляю з&nbsp;вами та&nbsp;керівниками напрямів. Показую, що гальмує зростання, і&nbsp;даю план на 90 днів.</p><p class="form-l"><a href="/audyt-biznesu/" data-ev="job_audit">Аудит бізнесу</a><a href="/audyt-viddilu-prodazhiv/" data-ev="job_sales_audit">Аудит відділу продажів</a></p></div><span class="form-k">З&nbsp;цього варто почати</span></li>
       <li class="form"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60.0" cy="60.0" r="34.0" fill="#FF5A2B"/></svg><div><h3>Консультація</h3><p>Беремо одну задачу й&nbsp;доводимо її до рішення.</p></div></li>
       <li class="form"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60.0" cy="16.0" r="11.5" fill="#FF5A2B"/><circle cx="94.4" cy="32.6" r="11.5" fill="#14152B"/><circle cx="102.9" cy="69.8" r="11.5" fill="#14152B"/><circle cx="79.1" cy="99.6" r="11.5" fill="#14152B"/><circle cx="40.9" cy="99.6" r="11.5" fill="#14152B"/><circle cx="17.1" cy="69.8" r="11.5" fill="#14152B"/><circle cx="25.6" cy="32.6" r="11.5" fill="#14152B"/><circle cx="60.0" cy="60.0" r="15.0" fill="#FFD93B"/></svg><div><h3>Стратегічна сесія</h3><p>Керівники домовляються про ціль, пріоритети й&nbsp;відповідальних. Домовленості фіксую письмово.</p><p class="form-l"><a href="/stratehichna-sesiia/" data-ev="job_session">Як проходить сесія</a></p></div></li>
       <li class="form"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="16.0" cy="31.0" r="11.0" fill="#FF5A2B"/><circle cx="45.4" cy="31.0" r="11.0" fill="#14152B"/><circle cx="74.8" cy="31.0" r="11.0" fill="#14152B"/><circle cx="104.2" cy="31.0" r="11.0" fill="#14152B"/><circle cx="16.0" cy="60.4" r="11.0" fill="#FF5A2B"/><circle cx="45.4" cy="60.4" r="11.0" fill="#14152B"/><circle cx="74.8" cy="60.4" r="11.0" fill="#14152B"/><circle cx="104.2" cy="60.4" r="11.0" fill="#14152B"/><circle cx="16.0" cy="89.8" r="11.0" fill="#FF5A2B"/><circle cx="45.4" cy="89.8" r="11.0" fill="#14152B"/><circle cx="74.8" cy="89.8" r="11.0" fill="#14152B"/><circle cx="104.2" cy="89.8" r="11.0" fill="#14152B"/></svg><div><h3>Едвайзер</h3><p>Регулярно зустрічаємося вдвох і&nbsp;дивимося на цифри та&nbsp;рішення, які зараз перед вами.</p></div></li>
     </ul>
     <div class="faq" id="pytannia">
       <h3 class="faq-h">До першої розмови</h3>
-      <dl>
-        <div><dt>Кому я&nbsp;буду корисний?</dt><dd>Власникам, CEO й&nbsp;комерційним директорам. Найкраще знаю онлайн-освіту, але беруся й&nbsp;за інші галузі. Найбільше користі там, де є&nbsp;потік заявок, відділ продажів і&nbsp;дані про оплати.</dd></div>
-        <div><dt>Скільки це коштує?</dt><dd>Вартість залежить від формату й&nbsp;обсягу роботи. Назву її після першої розмови, коли зрозумію задачу.</dd></div>
-        <div><dt>Що підготувати?</dt><dd>Для першої розмови досить описати ситуацію. Для аудиту знадобляться знеособлені дані з&nbsp;CRM, звіт про доходи й&nbsp;витрати, бюджет маркетингу та&nbsp;план продажів за той самий період.</dd></div>
-        <div><dt>Хто впроваджує план?</dt><dd>Ваша команда. У&nbsp;кожного кроку в&nbsp;плані є&nbsp;відповідальний, строк і&nbsp;рішення наприкінці. Якщо треба, лишаюся поруч едвайзером: звіряємо цифри й&nbsp;рухаємо план далі.</dd></div>
-      </dl>
+      <div class="qas">
+        <details class="qa"><summary>Кому я&nbsp;буду корисний?<i aria-hidden="true"></i></summary><p>Власникам, CEO й&nbsp;комерційним директорам. Найкраще знаю онлайн-освіту, але беруся й&nbsp;за інші галузі. Найбільше користі там, де є&nbsp;потік заявок, відділ продажів і&nbsp;дані про оплати.</p></details>
+        <details class="qa"><summary>Скільки це коштує?<i aria-hidden="true"></i></summary><p>Вартість залежить від формату й&nbsp;обсягу роботи. Назву її після першої розмови, коли зрозумію задачу.</p></details>
+        <details class="qa"><summary>Що підготувати?<i aria-hidden="true"></i></summary><p>Для першої розмови досить описати ситуацію. Для аудиту знадобляться знеособлені дані з&nbsp;CRM, звіт про доходи й&nbsp;витрати, бюджет маркетингу та&nbsp;план продажів за той самий період.</p></details>
+        <details class="qa"><summary>Хто впроваджує план?<i aria-hidden="true"></i></summary><p>Ваша команда. У&nbsp;кожного кроку в&nbsp;плані є&nbsp;відповідальний, строк і&nbsp;рішення наприкінці. Якщо треба, лишаюся поруч едвайзером: звіряємо цифри й&nbsp;рухаємо план далі.</p></details>
+      </div>
     </div>
   </div>
 </section>
@@ -784,10 +800,10 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
     </article>
     <div class="tools2">
       <a class="tool" href="/voronka/" data-ev="tools_funnel"><svg viewBox="0 0 120 84" aria-hidden="true"><circle cx="6.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="15.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="24.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="33.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="42.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="51.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="60.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="69.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="78.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="87.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="96.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="105.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="114.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="24.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="33.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="42.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="51.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="60.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="69.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="78.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="87.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="96.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="37.5" cy="42.0" r="3.7" fill="#14152B"/><circle cx="46.5" cy="42.0" r="3.7" fill="#14152B"/><circle cx="55.5" cy="42.0" r="3.7" fill="#14152B"/><circle cx="64.5" cy="42.0" r="3.7" fill="#14152B"/><circle cx="73.5" cy="42.0" r="3.7" fill="#14152B"/><circle cx="82.5" cy="42.0" r="3.7" fill="#14152B"/><circle cx="51.0" cy="59.0" r="3.7" fill="#14152B"/><circle cx="60.0" cy="59.0" r="3.7" fill="#14152B"/><circle cx="69.0" cy="59.0" r="3.7" fill="#14152B"/><circle cx="60.0" cy="76.0" r="6.5" fill="#FF5A2B"/></svg><h3>Ціна одного відсотка</h3><p>Розкладіть воронку по кроках і&nbsp;побачите, який лагодити першим і&nbsp;скільки він принесе.</p></a>
-      <a class="tool" href="/diagnostyka/" data-ev="tools_diag"><svg viewBox="0 0 120 84" aria-hidden="true"><circle cx="14.0" cy="74.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="74.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="74.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="74.0" r="4.6" fill="#14152B"/><circle cx="14.0" cy="61.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="61.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="61.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="61.0" r="4.6" fill="#14152B"/><circle cx="14.0" cy="48.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="48.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="48.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="48.0" r="4.6" fill="#14152B"/><circle cx="14.0" cy="35.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="35.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="35.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="35.0" r="4.6" fill="#14152B"/><circle cx="14.0" cy="22.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="22.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="22.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="22.0" r="4.6" fill="#14152B"/><circle cx="70.0" cy="74.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="74.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="74.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="74.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="61.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="61.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="61.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="61.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="48.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="48.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="48.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="48.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="35.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="35.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="35.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="35.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="22.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="22.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="22.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="22.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="9.0" r="4.6" fill="#FF5A2B"/><circle cx="81.0" cy="9.0" r="4.6" fill="#FF5A2B"/><circle cx="92.0" cy="9.0" r="4.6" fill="#FF5A2B"/><circle cx="103.0" cy="9.0" r="4.6" fill="#FF5A2B"/></svg><h3>Діагностика бізнесу</h3><p>П’ять чисел покажуть, чи окупає перша покупка залучення клієнта.</p></a>
+      <a class="tool" href="/diagnostyka/" data-ev="tools_diag"><svg viewBox="0 0 120 84" aria-hidden="true"><circle cx="14.0" cy="74.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="74.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="74.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="74.0" r="4.6" fill="#14152B"/><circle cx="14.0" cy="61.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="61.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="61.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="61.0" r="4.6" fill="#14152B"/><circle cx="14.0" cy="48.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="48.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="48.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="48.0" r="4.6" fill="#14152B"/><circle cx="14.0" cy="35.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="35.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="35.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="35.0" r="4.6" fill="#14152B"/><circle cx="14.0" cy="22.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="22.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="22.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="22.0" r="4.6" fill="#14152B"/><circle cx="70.0" cy="74.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="74.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="74.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="74.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="61.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="61.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="61.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="61.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="48.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="48.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="48.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="48.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="35.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="35.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="35.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="35.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="22.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="22.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="22.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="22.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="9.0" r="4.6" fill="#FF5A2B"/><circle cx="81.0" cy="9.0" r="4.6" fill="#FF5A2B"/><circle cx="92.0" cy="9.0" r="4.6" fill="#FF5A2B"/><circle cx="103.0" cy="9.0" r="4.6" fill="#FF5A2B"/></svg><h3>Діагностика бізнесу</h3><p>Чотири числа покажуть, чи окупає перша покупка залучення клієнта.</p></a>
       <a class="tool" href="/business/komanda/" data-ev="tools_team"><svg viewBox="0 0 120 84" aria-hidden="true"><circle cx="9.0" cy="14.0" r="4.7" fill="#14152B"/><circle cx="9.0" cy="33.0" r="4.7" fill="#14152B"/><circle cx="9.0" cy="52.0" r="4.7" fill="#14152B"/><circle cx="9.0" cy="71.0" r="4.7" fill="#14152B"/><circle cx="20.4" cy="14.0" r="4.7" fill="#14152B"/><circle cx="20.4" cy="33.0" r="4.7" fill="#14152B"/><circle cx="20.4" cy="52.0" r="4.7" fill="#14152B"/><circle cx="20.4" cy="71.0" r="4.7" fill="#14152B"/><circle cx="31.8" cy="14.0" r="4.7" fill="#14152B"/><circle cx="31.8" cy="33.0" r="4.7" fill="#14152B"/><circle cx="31.8" cy="52.0" r="4.7" fill="#14152B"/><circle cx="31.8" cy="71.0" r="4.7" fill="#14152B"/><circle cx="43.2" cy="14.0" r="4.7" fill="#14152B"/><circle cx="43.2" cy="33.0" r="4.7" fill="#FF5A2B"/><circle cx="43.2" cy="52.0" r="4.7" fill="#FF5A2B"/><circle cx="43.2" cy="71.0" r="4.7" fill="#14152B"/><circle cx="54.6" cy="14.0" r="4.7" fill="#14152B"/><circle cx="54.6" cy="33.0" r="4.7" fill="#14152B"/><circle cx="54.6" cy="52.0" r="4.7" fill="#14152B"/><circle cx="54.6" cy="71.0" r="4.7" fill="#14152B"/><circle cx="66.0" cy="14.0" r="4.7" fill="#14152B"/><circle cx="66.0" cy="33.0" r="4.7" fill="#14152B"/><circle cx="66.0" cy="52.0" r="4.7" fill="#FF5A2B"/><circle cx="66.0" cy="71.0" r="4.7" fill="#14152B"/><circle cx="77.4" cy="14.0" r="4.7" fill="#FF5A2B"/><circle cx="77.4" cy="33.0" r="4.7" fill="#14152B"/><circle cx="77.4" cy="52.0" r="4.7" fill="#14152B"/><circle cx="77.4" cy="71.0" r="4.7" fill="#14152B"/><circle cx="88.8" cy="14.0" r="4.7" fill="#14152B"/><circle cx="88.8" cy="33.0" r="4.7" fill="#14152B"/><circle cx="88.8" cy="52.0" r="4.7" fill="#14152B"/><circle cx="88.8" cy="71.0" r="4.7" fill="#14152B"/><circle cx="100.2" cy="14.0" r="4.7" fill="#14152B"/><circle cx="100.2" cy="33.0" r="4.7" fill="#FF5A2B"/><circle cx="100.2" cy="52.0" r="4.7" fill="#14152B"/><circle cx="100.2" cy="71.0" r="4.7" fill="#FF5A2B"/><circle cx="111.6" cy="14.0" r="4.7" fill="#14152B"/><circle cx="111.6" cy="33.0" r="4.7" fill="#14152B"/><circle cx="111.6" cy="52.0" r="4.7" fill="#14152B"/><circle cx="111.6" cy="71.0" r="4.7" fill="#14152B"/></svg><h3>Командний квіз</h3><p>Ті&nbsp;самі десять запитань усім керівникам. Звіт покаже, де ви&nbsp;розумієте цифри по-різному.</p></a>
     </div>
-    <div class="task" data-task>
+    <div class="task" data-task data-nobar>
       <div class="task-in">
         <p class="k task-k">Задача <span data-task-n>1</span> з&nbsp;3</p>
         <h3 class="task-q" id="tq"></h3>
@@ -803,11 +819,8 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
           <li><a href="/rozbory/naikrashchyi-menedzher/" data-ev="tools_rozbir">Найкращий менеджер просить посаду керівника. Даєте?</a></li>
           <li><a href="/rozbory/deshevi-zaiavky/" data-ev="tools_rozbir">Заявка подешевшала на 40%. Виписати маркетингу премію?</a></li>
           <li><a href="/rozbory/znyzhka-20/" data-ev="tools_rozbir">Знижка 20% підняла продажі на 30%. Ми заробили більше?</a></li>
-          <li><a href="/rozbory/pidniaty-tsinu/" data-ev="tools_rozbir">Піднімаємо ціну на 10%. Скільки клієнтів можна втратити?</a></li>
-          <li><a href="/rozbory/plan-85/" data-ev="tools_rozbir">План виконано на 85%. Слабка команда чи нереальний план?</a></li>
-          <li><a href="/rozbory/ltv-cac/" data-ev="tools_rozbir">LTV утричі більший за CAC, а&nbsp;грошей на рахунку немає</a></li>
-          <li><a href="/rozbory/shche-piat-menedzheriv/" data-ev="tools_rozbir">Менеджери не встигають. Наймати ще п’ятьох?</a></li>
         </ul>
+        <a class="all" href="/rozbory/" data-ev="tools_rozbory_all">Усі дев’ять розборів</a>
       </div>
     </div>
   </div>
@@ -870,7 +883,7 @@ html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
       <h2 id="h-end">Що ви&nbsp;зараз <span class="nw">вир<span class="i" style="--c:var(--clay)"><span>і</span></span>шуєте?</span></h2>
       <p class="lead">Напишіть, хто ви&nbsp;і&nbsp;яке рішення зараз перед вами. Відповідаю сам. Після першої розмови скажу, чи&nbsp;можу допомогти, у&nbsp;якому форматі та&nbsp;скільки це коштуватиме.</p>
     </div>
-    <form class="draft" data-draft>
+    <form class="draft" data-draft data-nobar>
       <fieldset>
         <legend class="k">Що вас цікавить?</legend>
         <div class="chips">
