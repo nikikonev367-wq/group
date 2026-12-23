@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Переносить консалтинг на корінь домену, а сторінку групи «Поза роллю» на /poza-rolliu/.
 
-    python3 tools/swap-root.py [РРРР-ММ-ДД]
+    python3 tools/swap-root.py [РРРР-ММ-ДД] [--now]
 
 Що робить:
  1. /main/index.html (консалтинг) стає /index.html: оновлює адреси в розмітці й посилання на групу.
@@ -11,6 +11,7 @@
     сторінки форматів і розбори, словник, сторінки вакансій, sitemap.xml.
  5. Перевіряє результат. Якщо перевірка не пройшла, повертає файли як були й завершується з помилкою.
 
+Поки триває набір у групу (до ENROL_END включно), скрипт нічого не переносить; --now знімає це обмеження.
 Запускати з чистого робочого дерева git. Повторний запуск нічого не змінює.
 Файли /main/ (стилі, шрифт, логотипи, картинка для соцмереж) лишаються на місці: на них посилаються всі сторінки.
 """
@@ -18,7 +19,9 @@ import datetime, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SITE = 'https://koniev.com.ua'
-TODAY = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat()
+ARGS = [a for a in sys.argv[1:] if a != '--now']
+TODAY = ARGS[0] if ARGS else datetime.date.today().isoformat()
+ENROL_END = '2026-12-31'  # останній день набору в групу: до нього сторінка групи стоїть на корені
 CLUB = '/poza-rolliu/'
 CLUB_TITLE = '<title>Поза роллю: закрита група для керівників</title>'
 HOME_TITLE = '<title>Консалтинг для власників бізнесу і CEO · Нікіта Конєв</title>'
@@ -54,6 +57,9 @@ if cfg == {'consulting': '/', 'club': CLUB}:
     sys.exit(0)
 if cfg != {'consulting': '/main/', 'club': '/'}:
     raise SystemExit(f'Невідомий стан у tools/site.json: {cfg}')
+if TODAY <= ENROL_END and '--now' not in sys.argv:
+    raise SystemExit('Набір у групу триває до 31 грудня 2026 року включно, тому сторінка групи поки лишається на корені домену. '
+                     'Перенесення запуститься само 1 січня 2027 року.')
 if git('status', '--porcelain').strip():
     raise SystemExit('У робочому дереві є незакомічені зміни. Закомітьте або відкладіть їх і запустіть ще раз.')
 club, home = read('index.html'), read('main/index.html')
