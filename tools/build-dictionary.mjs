@@ -72,8 +72,8 @@ if (!spa.includes(`href="${DICT}"`)) spa = spa.replace('<a href="https://www.lin
 // Посилання на сторінку консалтингу стоїть першим у переліку автора.
 if (!spa.includes('data-ev="main_click_footer"')) spa = spa.replace('Зібрав Нікіта Конєв: <a ', 'Зібрав Нікіта Конєв: <a href="/main/" data-ev="main_click_footer">консалтинг для власників і CEO</a> · <a ');
 if (!spa.includes('data-ev="main_click_footer"')) throw new Error('Не вдалося додати посилання на консалтинг у футер business/index.html');
-// Результат квізу: спершу діагностика й аудит, далі група; набір у групу до 25 грудня.
-spa = spa.replace('Date.now()<Date.parse("2026-12-18T22:00:00Z")?" Набір у першу групу до 18 грудня.":""', 'Date.now()<Date.parse("2026-12-25T22:00:00Z")?" Набір у першу групу до 25 грудня.":""');
+// Результат квізу: спершу діагностика й аудит, далі група; набір у групу до 31 грудня.
+spa = spa.replace(/Date\.now\(\)<Date\.parse\("2026-12-\d\dT22:00:00Z"\)\?" Набір у першу групу до \d\d грудня\.":""/, 'Date.now()<Date.parse("2026-12-31T22:00:00Z")?" Набір у першу групу до 31 грудня.":""');
 if (!spa.includes('data-ev="diag_click_result"')) {
   const mark = '<section class="club" id="club">';
   if (!spa.includes(mark)) throw new Error('У business/index.html не знайдено блок групи на екрані результату');
