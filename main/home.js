@@ -5,7 +5,7 @@
   if (!hero || !d.documentElement.classList.contains('js') || !w.Dots) return;
   var cv = hero.querySelector('canvas'), stem = hero.querySelector('.stem'), N = 240,
     still = w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches,
-    F = new Dots(cv, N, { still: still, radius: 70, push: 2200 }), HOT = Dots.rgb('#FF5A2B'), order = Dots.shuffle(N, 7), g;
+    F = new Dots(cv, N, { still: still, radius: 70, push: 2200, no3d: true }), HOT = Dots.rgb('#FF5A2B'), order = Dots.shuffle(N, 7), g;
 
   function measure() {
     var a = stem.getBoundingClientRect(), b = cv.getBoundingClientRect();

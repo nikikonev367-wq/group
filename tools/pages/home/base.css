@@ -64,6 +64,7 @@ h3{font-size:clamp(1.3125rem,1.2rem + .5vw,1.625rem);font-weight:700;line-height
 /* у кожному заголовку крапка падає на своє місце, коли до нього догортали */
 .js .drop .i::before{opacity:0;transform:translateY(-1.1em)}
 .js .drop.in .i::before{opacity:1;transform:none;transition:opacity .12s .15s,transform .62s cubic-bezier(.34,1.45,.5,1) .15s}
+@media (prefers-reduced-motion:reduce){.js .drop .i::before{opacity:1;transform:none!important;transition:none!important}}
 
 /* ---------- шапка ---------- */
 .top{position:sticky;z-index:40;top:0;background:var(--sun);transition:background-color .25s,box-shadow .25s}
