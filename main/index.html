@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Нікіта Конєв">
 <meta property="og:url" content="https://koniev.com.ua/main/">
 <meta property="og:title" content="Маркетинг каже одне, продажі кажуть інше. Розставляю крапки над «і»">
-<meta property="og:description" content="Нікіта Конєв, консалтинг для власників і CEO: аудит бізнесу, стратегія, економіка, продажі. Розбори, симулятор CEO і калькулятор воронки.">
+<meta property="og:description" content="Нікіта Конєв, консалтинг для власників і CEO: аудит бізнесу, стратегія, економіка, продажі.">
 <meta property="og:image" content="https://koniev.com.ua/main/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,23 +28,23 @@
 @font-face{font-family:'Fixel';src:url(/main/fixel.woff2) format('woff2');font-weight:100 900;font-stretch:87.5% 100%;font-style:normal;font-display:swap}
 :root{
 --ground:#14152B;--raise:#23254A;--paper:#F3F5FB;--fog:#BCC1DB;--clay:#FF5A2B;--clay-hi:#FF8A63;--sun:#FFD93B;--navy:#14152B;
---ink:#14152B;--mist:#E9EDF6;--white:#fff;--cobalt:#2B4BFF;--sky:#6E86FF;--mute:#53577A;--line:#C9CFE2;
---gut:clamp(20px,5vw,64px);--max:1320px;--r:clamp(26px,3vw,40px);--bar:56px;--ease:cubic-bezier(.2,.75,.2,1);--pop:cubic-bezier(.3,1.5,.5,1);
+--ink:#14152B;--mist:#F4F5FA;--cobalt:#2B4BFF;--sky:#6E86FF;--mute:#5B607E;--line:#DDE1EE;
+--gut:clamp(20px,5vw,64px);--max:1160px;--r:clamp(20px,2.4vw,32px);--sp:clamp(76px,10vw,140px);--ease:cubic-bezier(.2,.75,.2,1);--pop:cubic-bezier(.3,1.5,.5,1);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:76px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@view-transition{navigation:auto}
-body{margin:0;background:var(--mist);color:var(--ink);font-family:'Fixel',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-stretch:100%;font-size:clamp(1.0625rem,1.02rem + .2vw,1.1875rem);line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding-bottom:0}
+body{margin:0;background:#fff;color:var(--ink);font-family:'Fixel',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:clamp(1.0625rem,1rem + .22vw,1.1875rem);line-height:1.52;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 h1,h2,h3,h4,p,ul,ol,dl,dd,dt,figure,blockquote,fieldset{margin:0;padding:0;border:0}
 ul,ol{list-style:none}
-a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1.5px}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+a:hover{text-decoration-color:currentColor}
 img,svg,canvas{display:block}
 button,input,textarea,select{font:inherit;color:inherit}
 button{padding:0;border:0;background:none;cursor:pointer}
 summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:10px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:4px;border-radius:8px}
 ::selection{background:var(--ink);color:var(--sun)}
 .skip{position:absolute;left:12px;top:-80px;z-index:60;padding:12px 18px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700}
 .skip:focus{top:12px}
@@ -52,884 +52,290 @@ summary::-webkit-details-marker{display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .nw{white-space:nowrap}
 .wrap{width:100%;max-width:calc(var(--max) + var(--gut)*2);margin:0 auto;padding:0 var(--gut)}
-h1,h2,h3,.h1,.h2,.h3,.num{font-stretch:87.5%;text-wrap:balance}
-h1,.h1{font-weight:830;line-height:.97;letter-spacing:-.036em}
-h2,.h2{font-size:clamp(2.375rem,10.4vw,5rem);font-weight:830;line-height:.98;letter-spacing:-.034em}
-h3,.h3{font-size:clamp(1.5rem,6.2vw,2.125rem);font-weight:780;line-height:1.06;letter-spacing:-.022em}
-.num{font-weight:830;line-height:.86;letter-spacing:-.04em}
-.lead{max-width:31em;font-size:clamp(1.125rem,1.05rem + .42vw,1.4375rem);line-height:1.42;text-wrap:pretty}
-.lead b{font-weight:760}
-.fine{font-size:.9375rem;line-height:1.42;color:var(--mute)}
-.k{font-size:1.0625rem;font-weight:700;line-height:1.25}
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 30px;border-radius:999px;overflow:hidden;isolation:isolate;background:var(--b,var(--ink));color:var(--f,#fff);font-size:1.125rem;font-weight:720;line-height:1.12;text-align:center;text-decoration:none;transition:color .28s,transform .2s}
-.btn::before{content:"";position:absolute;z-index:-1;left:26px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--h,var(--clay));transition:transform .55s var(--ease)}
-.btn-d{padding-left:52px}
-.btn:not(.btn-d)::before{transform:scale(0)}
+h1,h2,h3,.num{font-stretch:92%;text-wrap:balance}
+h1{font-weight:780;line-height:1.02;letter-spacing:-.032em}
+h2{font-size:clamp(2.125rem,1.35rem + 3.3vw,3.75rem);font-weight:760;line-height:1.05;letter-spacing:-.03em}
+h3{font-size:clamp(1.3125rem,1.2rem + .5vw,1.625rem);font-weight:700;line-height:1.18;letter-spacing:-.016em}
+.num{font-weight:780;line-height:.95;letter-spacing:-.036em}
+.lead{max-width:34em;font-size:clamp(1.125rem,1.05rem + .4vw,1.375rem);line-height:1.46;text-wrap:pretty}
+.fine{font-size:.9375rem;line-height:1.45;color:var(--mute)}
+.k{font-weight:700;line-height:1.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:58px;padding:0 28px;border-radius:999px;background:var(--b,var(--ink));color:var(--f,#fff);font-weight:680;line-height:1.15;text-align:center;text-decoration:none;transition:background-color .2s,color .2s,transform .2s}
+.btn-d::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--clay);transition:transform .35s var(--pop)}
 .btn:active{transform:scale(.98)}
-@media (hover:hover){.btn:hover{color:var(--g,var(--ink))}.btn:hover::before{transform:scale(74)}}
-.btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor;--h:var(--ink);--g:#fff}
-.btn-sun{--b:var(--sun);--f:var(--ink);--h:#fff;--g:var(--ink)}
-.btn-hot{--b:var(--clay);--f:var(--ink);--h:var(--ink);--g:#fff}
-.btn-white{--b:#fff;--f:var(--ink);--h:var(--sun);--g:var(--ink)}
+@media (hover:hover){.btn:hover{background:var(--bh,#2C2E57)}.btn-d:hover::before{transform:scale(1.5)}}
+.btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;--bh:rgba(20,21,43,.07)}
+.btn-sun{--b:var(--sun);--f:var(--ink);--bh:#FFE468}
 .btn svg{flex:none}
-.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.lnk{display:inline-block;padding:8px 0;font-weight:700}
-.room{position:relative;z-index:1;margin-top:calc(var(--r)*-1);padding:clamp(72px,12vw,150px) 0 calc(clamp(72px,12vw,150px) + var(--r));border-radius:var(--r) var(--r) 0 0;background:var(--mist)}
-.room-white{background:#fff}
-.room-ink{background:var(--ink);color:#fff}
-.room-ink .fine{color:var(--fog)}
-.room-cobalt{background:var(--cobalt);color:#fff}
-.room-hot{background:var(--clay);color:var(--ink)}
-.room-sun{background:var(--sun);color:var(--ink)}
-.head{display:grid;gap:18px;max-width:60rem;margin-bottom:clamp(30px,5vw,64px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.lnk{display:inline-block;padding:10px 0;font-weight:640;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1.5px}
+.room{position:relative;padding:var(--sp) 0}
+.room-mist{background:var(--mist)}
+.room-sun{margin-top:calc(var(--r)*-1);background:var(--sun);border-radius:var(--r) var(--r) 0 0}
+.end{padding-bottom:clamp(64px,8vw,110px)}
+.end h2{max-width:11em;font-size:clamp(2.375rem,1.6rem + 3.6vw,4.5rem)}
+.end .lead{margin-top:20px}
+.end .acts{margin-top:28px}
+.head{display:grid;gap:18px;max-width:46rem;margin-bottom:clamp(34px,5vw,64px)}
 .i{position:relative;display:inline-block}
 .i>span{display:inline-block;clip-path:inset(.29em -.2em -.3em -.2em)}
-.i::before{content:"";position:absolute;left:50%;top:.025em;width:.27em;height:.27em;margin-left:-.135em;border-radius:50%;background:var(--c,var(--clay))}
-.top{position:fixed;z-index:40;left:0;right:0;top:0;transition:transform .4s var(--ease),background-color .3s,color .3s;color:var(--tf,var(--ink));background:var(--tb,transparent)}
-.top.up{transform:translateY(-101%)}
-.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
-.on-hot .top-name .i:first-of-type::before{background:#fff}
-.on-cob .top-name .i:last-of-type::before{background:var(--sun)}
-.top-name{display:none;font-stretch:87.5%;font-size:1.4375rem;font-weight:830;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
-.top-nav{display:flex;flex:1;justify-content:space-between;gap:4px;font-size:clamp(.875rem,3.9vw,1rem);font-weight:680;letter-spacing:-.005em}
+.i::before{content:"";position:absolute;left:50%;top:.03em;width:.255em;height:.255em;margin-left:-.1275em;border-radius:50%;background:var(--c,var(--clay))}
+.js .drop .i::before{opacity:0;transform:translateY(-1.1em)}
+.js .drop.in .i::before{opacity:1;transform:none;transition:opacity .12s .15s,transform .62s cubic-bezier(.34,1.45,.5,1) .15s}
+.top{position:sticky;z-index:40;top:0;background:var(--sun);transition:background-color .25s,box-shadow .25s}
+.plain .top,.top.white{background:#fff}
+.top.white{box-shadow:0 1px 0 var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.top-name{padding:10px 0;font-stretch:92%;font-size:1.375rem;font-weight:780;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.top-nav{display:none}
+.top-cta{min-height:44px;padding:0 clamp(14px,5vw,20px);font-size:1rem;white-space:nowrap}
+@media (min-width:900px){
+.top-in{min-height:76px}
+.top-nav{display:flex;gap:32px;margin-left:auto;font-size:1.0625rem;font-weight:600}
 .top-nav a{padding:12px 0;text-decoration:none;white-space:nowrap}
 .top-nav a:hover{text-decoration:underline}
-.top-nav .wide,.top-cta{display:none}
-@media (min-width:860px){
-.top-in{min-height:76px}
-.top-name{display:block}
-.top-nav{flex:none;gap:30px;font-size:1.0625rem}
-.top-nav .wide{display:inline}
-.top-cta{display:inline-flex;min-height:46px;padding:0 24px;font-size:1.0625rem}
+.top-cta{min-height:46px;padding:0 24px;margin-left:14px;font-size:1.0625rem}
 }
-.bar{position:fixed;z-index:38;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--ink);box-shadow:0 14px 34px -14px rgba(20,21,43,.7);transition:transform .45s var(--ease),opacity .3s,visibility 0s}
-.bar a{display:flex;align-items:center;justify-content:center;height:var(--bar);border-radius:999px;text-decoration:none;transition:background-color .2s,transform .2s}
-.bar a:active{transform:scale(.97)}
-.bar-main{flex:1;gap:9px;padding:0 24px 0 16px;background:var(--clay);color:var(--ink);font-size:1.125rem;font-weight:740;white-space:nowrap}
-.bar-main:hover{background:#FF7A52}
-.bar-li{flex:none;width:var(--bar);background:var(--raise);color:#fff}
-.bar-li:hover{background:#333666}
-.bar :focus-visible{outline-color:var(--sun);outline-offset:-5px;border-radius:999px}
-.bar.off{transform:translateY(150%);opacity:0;visibility:hidden;transition:transform .45s var(--ease),opacity .3s,visibility 0s .45s}
-@media (min-width:720px){.bar{left:50%;right:auto;width:max-content;min-width:340px;margin-left:-170px}}
-@media (min-width:1100px){.bar{left:auto;right:max(var(--gut),calc((100vw - var(--max))/2));margin-left:0;min-width:0}}
-.foot{position:relative;z-index:2;margin-top:calc(var(--r)*-1);padding:clamp(40px,6vw,72px) 0 calc(var(--bar) + 46px + env(safe-area-inset-bottom));border-radius:var(--r) var(--r) 0 0;background:var(--ink);color:var(--fog);font-size:.9375rem;line-height:1.45}
+.foot{padding:clamp(48px,6vw,80px) 0 calc(40px + env(safe-area-inset-bottom));background:var(--ink);color:var(--fog);font-size:.9375rem;line-height:1.5}
 .foot a{color:#fff}
-.foot-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 32px;margin-bottom:34px}
-.foot-nav p{margin-bottom:6px;color:var(--fog);font-weight:600}
-.foot-nav a{display:block;padding:6px 0;font-size:1.0625rem;font-weight:640;text-decoration:none}
+.foot-nav{display:grid;gap:32px;margin-bottom:44px}
+.foot-nav p{margin-bottom:8px}
+.foot-nav a{display:block;padding:7px 0;font-size:1.0625rem;font-weight:600;text-decoration:none}
 .foot-nav a:hover{text-decoration:underline}
-.foot-l{display:flex;flex-wrap:wrap;gap:6px 26px}
-.act{position:relative;background:var(--sun)}
-.stage{position:relative;overflow:hidden;background:var(--sun);color:var(--ink)}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.tape{position:relative;z-index:2;overflow:hidden;background:var(--ink);color:#fff;font-stretch:87.5%;font-size:1.0625rem;font-weight:680;line-height:1.2}
-.tape-s{padding:11px var(--gut) 12px}
-.tape-run{display:none;width:max-content;white-space:nowrap}
-.tape-g{display:flex;align-items:center;padding:11px 0 12px}
-.tape-g span{padding:0 .7em}
-.tape-g .x{padding:0;color:var(--sun);font-size:1.25em;font-weight:830;line-height:.8}
-.hero{position:relative;z-index:2}
-.hero .wrap{padding-top:calc(60px + clamp(8px,2.2svh,30px))}
-.hero h1{font-size:min(11.75vw,6.9svh,3.6rem)}
-.hero .ln{display:block}
-.hero .lead{margin-top:clamp(12px,2svh,28px);max-width:27em}
-.hero .acts{margin-top:clamp(14px,2.2svh,30px)}
-.case-in{position:relative;z-index:2;padding-top:66px}
-.case h2{max-width:9.5em;font-size:clamp(1.75rem,7.6vw,3.5rem);line-height:1}
-.cap{padding:26px 0;border-top:2px solid rgba(255,255,255,.18)}
-.cap .num{font-size:clamp(4.5rem,23vw,11rem);color:var(--sun)}
-.cap .num{margin-bottom:.16em}
-.cap .num-w{margin-left:-.03em;font-size:clamp(3.75rem,19vw,8rem);letter-spacing:-.05em}
-.cap .num-s{font-size:clamp(2.75rem,14vw,5.5rem);letter-spacing:-.035em;white-space:nowrap}
-.cap p{max-width:27em;text-wrap:pretty}
-.cap h3{margin-bottom:10px}
-.cap b{font-weight:760}
-.lg{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:.9375rem;color:var(--fog)}
-.lg span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;border-radius:50%;background:var(--c)}
-.say{display:grid;gap:8px;margin:0 0 14px}
-.say p{position:relative;width:fit-content;padding:11px 16px 12px;border-radius:20px;line-height:1.32}
-.say .m{background:var(--sky);color:var(--ink);border-bottom-left-radius:5px}
-.say .s{justify-self:end;background:var(--clay);color:var(--ink);border-bottom-right-radius:5px}
-.say b{font-weight:760}
-.pick{display:none;flex-wrap:wrap;gap:8px;margin-top:14px}
-.pick button{min-height:48px;padding:0 20px;border-radius:999px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);font-weight:700;transition:background-color .2s,color .2s}
-.pick button:hover,.pick button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:none}
-.pick-re{min-height:2.7em;margin-top:12px;font-weight:640;color:var(--sun)}
-.pick-re:empty{display:none}
-.tag{display:none}
-.bloom,.prog,.next{display:none}
-html:not(.js) .tape{display:none}
-html:not(.js) .case{background:var(--ink);color:#fff;border-radius:var(--r) var(--r) 0 0;margin-top:40px;padding-bottom:40px}
-html:not(.js) .case .plot{display:none}
-.case .fine{color:var(--fog)}
-.js .act+.pct{margin-top:-52svh}
-.js .act{height:calc(100svh + var(--n)*78svh + 116svh)}
-.js .stage{position:sticky;top:0;height:100svh;transition:background-color .6s,color .4s}
-.js .stage.dark{background:var(--ink);color:#fff}
-.js .stage .hero,.js .stage .case{position:absolute;inset:0}
-.js .hero{transition:opacity .35s,transform .6s var(--ease)}
-.js .stage.dark .hero{opacity:0;pointer-events:none;transform:translateY(-34px);transition:opacity .25s,transform .5s var(--ease)}
-.js .case{opacity:0;pointer-events:none;transition:opacity .4s}
-.js .stage.dark .case{opacity:1;pointer-events:auto;transition:opacity .5s .15s}
-.js .stage.dark .hero a,.js .stage:not(.dark) .case button,.js .cap:not(.on) button{visibility:hidden}
-.js .case-in{position:static;height:100%}
-.js .plot{position:absolute;left:var(--gut);right:var(--gut);top:calc(80px + 3*clamp(1.75rem,7.6vw,3.5rem));bottom:calc(45svh + 12px)}
-.js .caps{position:absolute;left:var(--gut);right:var(--gut);top:55svh;bottom:calc(var(--bar) + 26px)}
-.js .cap{position:absolute;inset:0;padding:0;border:0;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s}
-.js .cap.on{opacity:1;pointer-events:auto;transform:none;transition:opacity .45s .12s,transform .6s var(--ease) .12s}
-.js .pick{display:flex}
-.js .tag{position:absolute;z-index:3;display:block;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap;font-size:.9375rem;line-height:1.2;transition:opacity .4s}
-.js .tag b{display:block;font-stretch:87.5%;font-size:1.375rem;font-weight:800;letter-spacing:-.02em}
-.js .tag.on{opacity:1;transition:opacity .5s .7s}
-.tag-w{color:var(--clay-hi)}.tag-c{color:#8FA2FF}.tag-l{color:#fff}
-.js .prog{position:absolute;z-index:3;display:flex;flex-direction:column;gap:9px;right:var(--gut);top:70px}
-.prog i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);transition:background-color .3s,transform .4s var(--pop)}
-.prog i.on{background:var(--sun);transform:scale(1.45)}
-.js .bloom{position:absolute;z-index:4;display:block;left:50%;top:50%;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:var(--mist);transform:scale(0);will-change:transform}
-@media (prefers-reduced-motion:no-preference){
-.tape-s{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.tape-run{display:flex;animation:tape 46s linear infinite}
-.tape:hover .tape-run{animation-play-state:paused}
-.js .hero .i::before{animation:drop 1.15s var(--d,.5s) both}
-.js .hero .i>span{animation:squash .5s calc(var(--d,.5s) + .42s) both;transform-origin:50% 84%}
-}
-@keyframes tape{to{transform:translateX(-50%)}}
-@keyframes drop{0%{transform:translateY(-105vh);animation-timing-function:cubic-bezier(.5,0,.9,.6)}42%{transform:none;animation-timing-function:cubic-bezier(.1,.6,.4,1)}60%{transform:translateY(-.62em);animation-timing-function:cubic-bezier(.6,0,.9,.5)}76%{transform:none;animation-timing-function:cubic-bezier(.1,.6,.4,1)}87%{transform:translateY(-.16em);animation-timing-function:cubic-bezier(.6,0,.9,.5)}100%{transform:none}}
-@keyframes squash{0%,100%{transform:none}35%{transform:scaleY(.86)}}
+.foot-l{display:flex;flex-wrap:wrap;gap:0 26px;align-items:baseline}
+.foot-l a{padding:9px 0}
+@media (min-width:700px){.foot-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hero{position:relative;overflow:hidden;background:var(--sun);border-radius:0 0 var(--r) var(--r)}
+.hero-in{position:relative;z-index:2;padding-top:clamp(20px,5vw,64px);padding-bottom:clamp(230px,62vw,300px)}
+.hero h1{font-size:clamp(1.5rem,calc((100vw - var(--gut)*2)/10.95),3.75rem);line-height:1.04}
+.hero .lead{max-width:29em;margin-top:clamp(18px,2.4vw,30px)}
+.hero .acts{margin-top:clamp(22px,2.8vw,36px)}
+.hero canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.stem{position:absolute;z-index:1;right:14vw;bottom:0;width:clamp(58px,17vw,84px);height:clamp(104px,30vw,136px);background:var(--ink)}
+.stem::before{content:"";position:absolute;left:50%;bottom:calc(100% + 16%);width:128%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--clay)}
+.js .stem::before{content:none}
 @media (min-width:860px){
-.hero .wrap{padding-top:calc(76px + clamp(14px,4svh,54px))}
-.hero h1{font-size:clamp(3rem,min(8.3vw,calc((100svh - 400px)/3.95)),8.25rem)}
-.hero .lead{max-width:24em}
-.case-in{padding-top:112px}
-.js .plot{left:auto;right:max(var(--gut),calc((100vw - var(--max))/2));top:116px;bottom:84px;width:min(54vw,820px)}
-.js .caps{left:max(var(--gut),calc((100vw - var(--max))/2));right:auto;top:auto;bottom:92px;width:min(33vw,440px);height:52svh}
-.js .cap{display:flex;flex-direction:column;justify-content:flex-end}
-.case h2{max-width:7.6em}
-.js .prog{right:22px;top:50%;transform:translateY(-50%)}
-.cap .num{font-size:min(15vw,26svh,236px)}
-.cap .num-w{font-size:min(9.4vw,17svh,146px)}
-.cap .num-s{font-size:min(6vw,11svh,88px)}
-.cap p{font-size:1.25rem;line-height:1.42}
-.cap .lg{font-size:1rem}
-.js .tag{font-size:1.0625rem}
-.js .tag b{font-size:1.75rem}
+.hero-in{display:flex;flex-direction:column;justify-content:center;min-height:min(calc(100svh - 76px),760px);padding-top:20px;padding-bottom:64px}
+.hero h1{font-size:clamp(2.75rem,min(5.7vw,10.6svh),5.125rem)}
+.hero .lead{max-width:27em}
+.stem{right:max(9vw,calc((100vw - var(--max))/2 + 60px));width:clamp(110px,12.4vw,176px);height:min(46%,330px)}
 }
-@media (max-width:859px){
-.hero .acts .btn-hot{display:none}
-.js .cap .num{font-size:min(20vw,10svh)}
-.js .cap .num-w{font-size:min(16.5vw,8.4svh)}
-.js .cap .num-s{font-size:min(12.6vw,7svh)}
-.cap p{font-size:clamp(1rem,2.25svh,1.125rem);line-height:1.4}
-.say{gap:6px;margin-bottom:10px}
-.say p{padding:9px 15px 10px;border-radius:18px;font-size:clamp(.9375rem,2.1svh,1.0625rem)}
-.pick{gap:6px;margin-top:10px;flex-wrap:nowrap}
-.pick button{flex:1 1 auto;min-height:46px;padding:0 8px;font-size:clamp(.875rem,3.95vw,1.0625rem)}
-.pick-re{min-height:0;margin-top:10px;font-size:clamp(.9375rem,2.1svh,1.0625rem);line-height:1.34}
-}
-@media (max-width:859px) and (max-height:600px){.tape{display:none}.hero .lead{font-size:1rem;line-height:1.4}.hero .btn{min-height:52px}}
-@media (min-width:860px) and (max-height:760px){.hero .wrap{padding-top:86px}.hero .lead{max-width:27em}.hero h1{font-size:clamp(2.75rem,min(6.2vw,calc((100svh - 400px)/2.96)),7rem)}}
-@media (max-width:859px) and (min-height:601px) and (max-height:690px){.hero .acts .btn{min-height:48px}.hero .lead{font-size:1.0625rem;line-height:1.38}.hero .acts{margin-top:12px}}
-.pct{position:relative;z-index:1;padding:clamp(24px,8vw,90px) 0 calc(clamp(76px,12vw,150px) + var(--r));background:var(--mist)}
-.pct h2{max-width:11em;margin-bottom:clamp(26px,4.4vw,54px)}
-.pct-in{display:grid;gap:clamp(26px,4vw,40px)}
-.pct-say{max-width:21em;font-stretch:87.5%;font-size:clamp(1.5rem,6.4vw,2.5rem);font-weight:640;line-height:1.36;letter-spacing:-.018em}
-.pct-say label{position:relative;display:inline-block}
-.pct-say input{width:var(--iw,6.6ch);max-width:7em;padding:0 .3em .04em;border:0;border-radius:.4em;background:#fff;box-shadow:inset 0 0 0 2px var(--cobalt);color:var(--cobalt);font-weight:800;text-align:center}
-.pct-say input:focus{outline:4px solid var(--sun);outline-offset:0}
-.pct-out{display:grid;gap:12px}
-.pct-k{font-size:clamp(1.125rem,1.05rem + .4vw,1.375rem);font-weight:640}
-.pct-out .num{display:block;font-size:clamp(3.25rem,16.6vw,15rem);color:var(--cobalt);white-space:nowrap}
-.pct-more{display:grid;gap:20px;justify-items:start}
-.pct-more p{max-width:25em}
-@media (min-width:960px){
-.pct-in{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(40px,6vw,100px)}
-.pct-out{grid-column:1/-1;grid-row:2}
-.pct-more{grid-column:2;grid-row:1;align-content:end;max-width:23em}
-}
-.sits{border-bottom:2px solid var(--ink)}
-.sit{border-top:2px solid var(--ink)}
-.sit summary{position:relative;display:flex;align-items:center;gap:clamp(16px,3vw,34px);padding:clamp(18px,2.4vw,30px) 0;font-stretch:87.5%;font-size:clamp(1.5rem,6.3vw,3rem);font-weight:780;line-height:1.06;letter-spacing:-.026em;text-wrap:balance}
-.sit summary i{position:relative;flex:none;width:.62em;height:.62em;border-radius:50%;background:var(--c);transition:transform .5s var(--pop)}
-.sit summary i::before,.sit summary i::after{content:"";position:absolute;left:50%;top:50%;width:46%;height:2.5px;margin:-1.25px 0 0 -23%;border-radius:2px;background:var(--e,var(--ink));transition:transform .35s var(--ease)}
-.sit summary i::after{transform:rotate(90deg)}
-.sit[open] summary i{transform:scale(1.5)}
-.sit[open] summary i::after{transform:rotate(0)}
-@media (hover:hover){.sit summary:hover i{transform:scale(1.5)}}
-.sit summary:focus-visible{outline-offset:-2px}
-.sit-in{display:grid;gap:22px;margin-bottom:clamp(20px,3vw,34px);padding:clamp(22px,3vw,40px);border-radius:var(--r);background:var(--c);color:var(--e,var(--ink))}
-.sit-in .k{margin-bottom:12px}
-.sit-in ol{display:grid;gap:12px;counter-reset:s}
-.sit-in li{position:relative;padding-left:30px;line-height:1.38;text-wrap:pretty}
-.sit-in li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:12px;border-radius:50%;background:currentColor}
-.sit-f{font-stretch:87.5%;font-size:clamp(1.625rem,6vw,2.125rem);font-weight:800;line-height:1.04;letter-spacing:-.024em}
-.sit-f a{text-decoration-thickness:2px}
-.sit-m{margin-top:10px}
-.sit-m a{font-weight:640}
-.sit-in .btn{justify-self:start;margin-top:18px}
-.sit::details-content{transition:height .5s var(--ease),content-visibility .5s allow-discrete;height:0;overflow:clip}
-.sit[open]::details-content{height:auto}
-.sits{interpolate-size:allow-keywords}
-@media (prefers-reduced-motion:reduce){.sit::details-content{transition:none}}
+.rows{border-top:1.5px solid var(--ink)}
+.rows li{display:grid;gap:12px;padding:clamp(26px,3.2vw,42px) 0;border-bottom:1px solid var(--line)}
+.rows li:last-child{border-bottom:1.5px solid var(--ink)}
+.say{max-width:17em;font-stretch:92%;font-size:clamp(1.4375rem,1.2rem + 1.15vw,2rem);font-weight:640;line-height:1.16;letter-spacing:-.02em;text-wrap:balance}
+.rows h3{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.rows h3::before{content:"";align-self:center;width:11px;height:11px;margin-right:-3px;border-radius:50%;background:var(--clay)}
+.rows h3 small{font-size:.9375rem;font-weight:600;letter-spacing:0;color:#B93A12}
+.rows div p{max-width:31em;margin-top:7px;color:var(--mute);text-wrap:pretty}
+.rows .lnk{margin-top:4px;padding:8px 0 0;color:var(--ink)}
+@media (min-width:860px){.rows li{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,6vw,96px)}}
+.trio{display:grid;gap:clamp(40px,8vw,56px)}
+.trio li{display:grid;gap:14px;align-content:start}
+.trio svg{width:100%;max-width:340px;height:auto;margin-bottom:8px}
+.trio p{max-width:26em;color:var(--mute);text-wrap:pretty}
+.trio svg text{font:600 15px 'Fixel',sans-serif;fill:var(--mute)}
+.js .trio.drop circle{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center}
+.js .trio.drop.in circle{opacity:1;transform:none;transition:opacity .2s,transform .45s var(--pop);transition-delay:calc(var(--k)*.55s + var(--n)*16ms)}
+@media (prefers-reduced-motion:reduce){.js .trio.drop circle{opacity:1;transform:none;transition:none}}
+.sum{display:grid;gap:10px 40px;margin-top:clamp(40px,5vw,64px);padding-top:clamp(26px,3vw,36px);border-top:1.5px solid var(--ink)}
+.sum p:first-child{max-width:20em;font-stretch:92%;font-size:clamp(1.4375rem,1.2rem + 1.15vw,2rem);font-weight:700;line-height:1.16;letter-spacing:-.02em;text-wrap:balance}
 @media (min-width:860px){
-.sit-in{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);font-size:1.1875rem}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4.6vw,72px)}
+.sum{grid-template-columns:minmax(0,1fr) auto;align-items:end}
 }
-.track{position:relative;z-index:1;margin-top:calc(var(--r)*-1);border-radius:var(--r) var(--r) 0 0;background:var(--cobalt);color:#fff}
-.tstage{position:relative;overflow:hidden;border-radius:var(--r) var(--r) 0 0}
-.tstage canvas{position:absolute;inset:0;width:100%;height:100%}
-.track-in{position:relative;z-index:2;padding-top:58px;padding-bottom:40px}
-.track h2{max-width:7em;font-size:clamp(2rem,9vw,4.25rem)}
-.track .cap{border-color:rgba(255,255,255,.3)}
-.track .cap h3{font-size:clamp(1.25rem,5.2vw,1.875rem)}
-.track .prog i.on{background:#fff}
-.js .track{height:calc(100svh + var(--n)*66svh)}
-.js .tstage{position:sticky;top:0;height:100svh}
-.js .track-in{position:static;height:100%}
-.js .track h2{position:relative;z-index:2}
-.js .track .plot{top:calc(74px + 2*clamp(2rem,9vw,4.25rem));bottom:calc(46svh + 10px)}
-.js .track .caps{top:54svh}
-.ttags{display:none}
-.js .ttags{display:block}
-.ttags span{position:absolute;z-index:3;left:0;top:0;opacity:0;white-space:nowrap;font-size:clamp(.8125rem,3.3vw,1.0625rem);font-weight:680;line-height:1.1;transition:opacity .35s}
-.ttags span.on{opacity:1;transition:opacity .5s .55s}
-.ttags .big{font-stretch:87.5%;font-size:clamp(1.25rem,5vw,2rem);font-weight:820;letter-spacing:-.02em}
+.exp{display:grid;gap:clamp(38px,8vw,56px)}
+.exp li{display:grid;gap:8px;align-content:start}
+.exp .num{margin-bottom:8px;color:var(--ink);font-size:clamp(4rem,3rem + 3.2vw,5.75rem)}
+.exp p{max-width:26em;color:var(--mute);text-wrap:pretty}
+.exp .k{color:var(--ink)}
+.bio{display:grid;gap:26px;margin-top:clamp(56px,8vw,104px)}
+.bio img{width:min(100%,290px);height:auto;border-radius:var(--r)}
+.bio-t{display:grid;gap:16px;align-content:center;max-width:36em}
+.bio-t .lead{font-weight:520}
+.logos{display:flex;flex-wrap:wrap;gap:14px clamp(18px,5vw,34px);align-items:center;margin-top:10px}
+.logos img{width:auto;height:clamp(18px,4.6vw,24px);border-radius:0}
 @media (min-width:860px){
-.track-in{padding-top:clamp(70px,11svh,120px)}
-.js .track .plot{top:clamp(80px,11svh,120px);bottom:80px}
-.js .track .caps{top:auto;height:56svh}
-.js .track .cap .num{font-size:min(11.4vw,21svh,172px)}
-.js .track .cap .num-s{font-size:min(6.3vw,12svh,112px)}
+.exp{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4.6vw,72px)}
+.bio img{width:100%}
+.bio{grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(48px,6vw,96px)}
 }
-@media (max-width:859px){.js .track .cap .num{font-size:min(19vw,9.4svh)}.js .track .cap .num-s{font-size:min(15vw,7.6svh)}}
-.folder{position:relative}
-.ears{display:flex;gap:4px;padding-left:clamp(0px,2vw,26px)}
-.ears button{flex:1 1 0;min-width:0;min-height:56px;padding:0 6px 14px;border-radius:20px 20px 0 0;background:var(--c);color:var(--e,var(--ink));font-size:clamp(1rem,4.3vw,1.1875rem);font-weight:740;transform:translateY(14px);transition:transform .35s var(--ease)}
-.ears button[aria-selected=true]{transform:translateY(0)}
-@media (hover:hover){.ears button:hover{transform:translateY(5px)}.ears button[aria-selected=true]:hover{transform:none}}
-.ears button:focus-visible{outline-offset:-6px}
-.sheets{position:relative;display:grid;z-index:1}
-.sheet{position:relative;grid-area:1/1;display:flex;flex-direction:column;gap:clamp(22px,3vw,34px);padding:clamp(24px,4vw,56px) clamp(20px,4vw,60px) clamp(28px,4vw,56px);border-radius:var(--r);background:#fff;border-top:10px solid var(--c)}
-.js .sheet{visibility:hidden;opacity:0}
-.js .sheet.on{visibility:visible;opacity:1;z-index:2}
-.js .sheet.out{visibility:visible;z-index:3;animation:leaf .55s var(--ease) both}
-@keyframes leaf{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(9%,-5%) rotate(5deg)}}
-.js .sheet.on.in{animation:rise .5s var(--ease)}
-@keyframes rise{from{transform:scale(.975)}to{transform:none}}
-@media (prefers-reduced-motion:reduce){.js .sheet.out{animation:none;opacity:0;visibility:hidden}.js .sheet.on.in{animation:none}}
-html:not(.js) .sheet{grid-area:auto;margin-bottom:14px}
-.sheet-t{display:grid;gap:8px}
-.sheet h3{font-size:clamp(1.75rem,7vw,3rem);font-weight:820}
-.sheet-t p{max-width:32em;color:var(--mute)}
-.sheet-n{max-width:33em;margin-top:auto;padding-top:20px;border-top:2px solid var(--ink)}
-.fun,.lev{display:grid;gap:10px}
-.fun li{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:0 12px;padding-bottom:20px}
-.fun li::before,.lev li::before{content:"";position:absolute;left:0;bottom:0;width:calc(var(--w)*1%);height:13px;background:radial-gradient(circle at 6.5px 6.5px,var(--d,var(--ink)) 5px,transparent 5.6px) 0 0/13px 13px repeat-x}
-.fun li.hot{--d:var(--clay)}
-.fun b,.lev b{font-stretch:87.5%;font-size:clamp(1.375rem,5.6vw,1.75rem);font-weight:820;line-height:1;letter-spacing:-.025em}
-.fun span{line-height:1.2}
-.fun i{font-style:normal;font-weight:700;color:var(--mute)}
-.lev li{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding-bottom:22px;--d:var(--cobalt)}
-.lev small{display:block;font-size:.9375rem;color:var(--mute)}
-.lev b{white-space:nowrap}
-.days{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(4px,1vw,9px);max-width:44rem}
-.days i{aspect-ratio:1;border-radius:50%;background:var(--ink)}
-.days i:nth-child(n+31){background:var(--sky)}
-.days i:nth-child(n+61){background:var(--sun)}
-.days i:nth-child(30n){background:var(--clay);transform:scale(1.5)}
-.plan,.stop{display:grid;gap:20px}
-.plan b,.stop b{display:block;margin-bottom:4px;font-stretch:87.5%;font-size:clamp(1.25rem,5vw,1.5rem);font-weight:800;line-height:1.1;letter-spacing:-.018em}
-.stop li{position:relative;padding-left:48px}
-.stop li::before{content:"";position:absolute;left:0;top:.1em;width:30px;height:30px;border:4px solid var(--clay);border-radius:50%;background:linear-gradient(var(--clay),var(--clay)) center/62% 4px no-repeat}
-.desk-acts{margin-top:clamp(24px,3vw,36px);gap:12px 26px}
-@media (min-width:860px){
-.ears button{flex:none;min-width:168px;padding:0 30px 14px}
-.sheet{min-height:600px}
-.fun,.lev{gap:16px;font-size:1.1875rem}
-.plan,.stop{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.stop li{padding:48px 0 0}
-.days{grid-template-columns:repeat(30,minmax(0,1fr));max-width:none}
-}
-.forms{display:grid;gap:14px}
-.form{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px 20px;align-items:start;padding:26px 0;border-top:2px solid var(--ink)}
-.form svg{width:78px;height:78px}
-.form h3{margin-bottom:8px;font-size:clamp(1.625rem,6.6vw,2.125rem);font-weight:820}
-.form p{max-width:30em;text-wrap:pretty}
-.form-l{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}
-.form-l a{padding:4px 0;font-weight:700}
-.form-k{grid-column:2;justify-self:start;order:-1;padding:6px 14px 7px;border-radius:999px;background:var(--sun);font-size:.9375rem;font-weight:700;line-height:1.2}
-.faq{margin-top:clamp(56px,8vw,110px)}
-.faq-h{margin-bottom:clamp(20px,3vw,34px);font-size:clamp(1.875rem,7.6vw,3rem);font-weight:820}
-.qa{border-top:1.5px solid var(--line)}
-.qa:last-child{border-bottom:1.5px solid var(--line)}
-.qa summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 0;font-stretch:87.5%;font-size:clamp(1.25rem,5vw,1.5rem);font-weight:760;line-height:1.15;letter-spacing:-.015em;cursor:pointer}
-.qa summary i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--clay);transition:transform .4s var(--pop)}
-.qa[open] summary i{transform:scale(1.7)}
-.qa p{max-width:31em;padding:0 0 20px;color:#3A3E5E;text-wrap:pretty}
-@media (min-width:860px){
-.forms{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
-.form{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;padding:30px 0 36px}
-.form svg{width:104px;height:104px}
-.form-k{grid-column:auto}
-.form-1{grid-column:1/-1;grid-template-columns:240px minmax(0,1fr);gap:10px clamp(40px,6vw,90px);padding:0 0 46px;border-top:0;align-items:center}
-.form-1 svg{grid-row:1/3;width:240px;height:240px}
-.form-1 h3{font-size:clamp(2.5rem,4.2vw,3.5rem)}
-.form-1 p{font-size:1.3125rem;line-height:1.42}
-.form-1 .form-l{font-size:1.125rem}
-.form-k{align-self:end}
-.qas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(40px,6vw,90px)}
-.qa,.qa:last-child{border:0}
-.js .qa summary{min-height:0;padding:0 0 6px;cursor:default;pointer-events:none}
-.js .qa summary i{display:none}
-.qa p{padding-bottom:0}
-}
-.sim{display:grid;gap:26px;padding:clamp(24px,4vw,60px);border-radius:var(--r);background:var(--ink);color:#fff}
-.sim-t{display:grid;gap:18px;align-content:start;justify-items:start}
-.sim h3{font-size:clamp(2.25rem,9.4vw,4rem);font-weight:830;line-height:.98}
-.sim-t p{max-width:28em;color:var(--fog)}
-.chat{display:grid;gap:12px;align-content:start}
-.chat-h{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px solid rgba(255,255,255,.16);font-weight:700}
-.chat-c{color:var(--sun)}
-.msg{width:fit-content;max-width:92%;padding:13px 18px 15px;border-radius:22px;border-bottom-left-radius:6px;background:#fff;color:var(--ink);font-size:1.125rem;line-height:1.35}
-.msg b{display:block;margin-bottom:2px;font-size:.9375rem;color:#B0360F}
-.ans{display:grid;gap:8px;justify-items:end;margin-top:4px}
-.ans li{max-width:92%}
-.ans a,.ans button{display:block;width:fit-content;margin-left:auto;padding:13px 20px 14px;border-radius:22px;border-bottom-right-radius:6px;box-shadow:inset 0 0 0 2px var(--sun);color:var(--sun);font-weight:680;line-height:1.28;text-align:left;text-decoration:none;transition:background-color .2s,color .2s}
-.ans a:hover,.ans button:hover{background:var(--sun);color:var(--ink)}
-.tools2{display:grid;gap:14px;margin-top:14px}
-.tool{display:grid;grid-template-columns:88px minmax(0,1fr);gap:6px 18px;align-content:start;padding:clamp(22px,2.6vw,34px);border-radius:var(--r);background:#fff;color:var(--ink);text-decoration:none;transition:background-color .25s}
-.tool:hover{background:var(--sun)}
-.tool svg{grid-row:1/3;width:88px;height:auto;margin-top:4px}
-.tool h3{font-size:clamp(1.625rem,6.4vw,2rem);font-weight:820}
-.tool p{line-height:1.42}
-.task{display:grid;gap:14px;margin-top:14px}
-.task-in{display:flex;flex-direction:column;padding:clamp(24px,3.4vw,46px);border-radius:var(--r);background:var(--sun)}
-.task-q{margin:12px 0 20px;font-size:clamp(1.5rem,6.1vw,2.125rem)}
-.task-o{display:grid;gap:8px}
-.task-o button{min-height:58px;padding:13px 20px 14px;border-radius:22px;box-shadow:inset 0 0 0 2px var(--ink);font-weight:680;line-height:1.28;text-align:left;transition:background-color .2s,color .2s}
-.task-o button:hover:not(:disabled){background:var(--ink);color:#fff}
-.task-o button:disabled{cursor:default}
-.task-o button.me{background:var(--ink);color:#fff}
-.task-o button.best{box-shadow:inset 0 0 0 4px var(--cobalt)}
-.task-o button.best::after{content:"Мій вибір";display:inline-block;margin-left:10px;padding:2px 10px 3px;border-radius:999px;background:var(--cobalt);color:#fff;font-size:.875rem;vertical-align:1px}
-.task-r{margin-top:18px}
-.task-r p{max-width:33em}
-.task-r .acts{margin-top:18px;gap:10px 22px}
-.task-l{padding:clamp(24px,3vw,40px);border-radius:var(--r);background:#fff}
-.task-l h3{margin-bottom:8px;font-size:clamp(1.625rem,6.4vw,2rem);font-weight:820}
-.task-l a{position:relative;display:block;padding:12px 0 12px 26px;border-top:1.5px solid var(--line);font-weight:640;line-height:1.28;text-decoration:none}
-.task-l li:first-child a{border-top:0}
-.task-l a::before{content:"";position:absolute;left:2px;top:1.08em;width:11px;height:11px;border-radius:50%;background:var(--clay);transition:transform .35s var(--pop)}
-.task-l .all{margin-top:6px;padding:14px 0 0;font-weight:760;text-decoration:underline}
-.task-l .all::before{display:none}
-.task-l a:hover{text-decoration:underline}
-.task-l a:hover::before{transform:scale(1.5)}
-@media (min-width:860px){
-.sim{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
-.tools2{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tool{grid-template-columns:minmax(0,1fr);gap:10px}
-.tool svg{grid-row:auto;width:132px;margin:0 0 8px}
-.task{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-}
-.wins{display:grid;gap:14px}
-.win{position:relative;display:grid;gap:20px;align-content:start;padding:clamp(24px,3.6vw,52px);border-radius:var(--r);overflow:hidden}
-.win h3{margin-bottom:12px;font-size:clamp(2rem,8.4vw,3.25rem);font-weight:830;line-height:1}
-.win p{max-width:30em;text-wrap:pretty}
-.win .btn{margin-top:22px}
-.win .acts .btn{margin-top:22px}
-.win-club{background:#fff}
-.ring{width:min(210px,54vw);height:auto}
-.win-rynok{background:var(--ink);color:#fff}
-.win-rynok p{color:var(--fog)}
-.win-rynok b{color:#fff}
-.mkt{width:100%;height:170px}
-.win-biz{background:var(--sun)}
-.terms{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
-.terms a{display:flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#fff;font-weight:680;text-decoration:none;transition:background-color .2s,color .2s}
-.terms a:hover{background:var(--ink);color:#fff}
-@media (max-width:600px){.terms{display:none}}
-@media (min-width:860px){
-.wins{grid-template-columns:repeat(2,minmax(0,1fr))}
-.win-biz{grid-column:1/-1;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:60px}
-.ring{width:250px}
-.mkt{height:250px}
-.win{align-content:space-between}
-}
-.about{display:grid;gap:clamp(30px,6vw,90px)}
-.face{position:relative;width:min(100%,430px);aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:#000}
-.face img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.12);transform-origin:50% 50%}
-.face canvas{position:absolute;inset:0;width:100%;height:100%;background:var(--sun);opacity:0;transition:opacity .9s}
-.js .face.dots canvas{opacity:1;transition-duration:.01s}
-.about-t{display:grid;gap:18px;justify-items:start;align-content:center}
-.about-t>p{max-width:33em;color:var(--fog)}
-.about-t .about-b{font-stretch:87.5%;font-size:clamp(1.5rem,6.2vw,2.25rem);font-weight:640;line-height:1.18;letter-spacing:-.02em;color:#fff;text-wrap:balance}
-.glow b{font-weight:760;color:#FFF3B8;text-shadow:0 0 18px rgba(255,217,59,.85),0 0 46px rgba(255,190,60,.55)}
-.glow a{color:#fff}
-.career{display:grid;gap:12px;width:100%;max-width:36rem;margin:10px 0 8px}
-.career li{display:grid;grid-template-columns:148px minmax(0,1fr);gap:18px;align-items:center;line-height:1.3}
-.logo{display:flex;align-items:center;justify-content:center;height:58px;padding:0 16px;border-radius:18px;background:#fff}
-.logo img{width:auto;height:auto;max-width:112px;max-height:20px}
-.logo-sq img{max-height:42px}
-@media (min-width:860px){.about{grid-template-columns:minmax(0,430px) minmax(0,1fr)}.face{width:100%}}
-.end{padding-bottom:calc(clamp(72px,10vw,130px) + var(--r))}
-.end-in{display:grid;gap:clamp(28px,5vw,90px)}
-.end h2{margin-bottom:22px;font-size:clamp(3rem,14.4vw,8rem)}
-.draft{display:grid;gap:14px;align-content:start}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chips label{position:relative;cursor:pointer}
-.chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.chips span{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--ink);font-weight:680;line-height:1.15;transition:background-color .2s,color .2s}
-.chips input:checked+span{background:var(--ink);color:#fff}
-.chips input:focus-visible+span{outline:3px solid var(--cobalt);outline-offset:3px}
-.draft .k{margin-top:10px}
-.draft textarea{width:100%;min-height:132px;padding:18px 22px;border:0;border-radius:26px;background:#fff;line-height:1.42;resize:vertical}
-.draft textarea::placeholder{color:#6A6E8C}
-.draft textarea:focus{outline:4px solid var(--ink);outline-offset:0}
-.draft .fine{color:#4A4726}
-.draft .fine a{font-weight:700}
-.draft .acts{margin:8px 0 4px}
-@media (min-width:960px){.end-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.end h2{font-size:clamp(3.5rem,8.5vw,8rem)}}
-@media (max-width:859px){.draft .acts .btn{flex:1 1 100%}}
+.end-in{display:grid;gap:clamp(44px,7vw,100px)}
+.qa{border-top:1.5px solid rgba(20,21,43,.28)}
+.qa:last-child{border-bottom:1.5px solid rgba(20,21,43,.28)}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;padding:12px 0;font-weight:680;line-height:1.25}
+.qa summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(currentColor 0 0) center/16px 2.4px no-repeat,linear-gradient(currentColor 0 0) center/2.4px 16px no-repeat;transition:transform .3s var(--ease)}
+.qa[open] summary::after{transform:rotate(45deg)}
+.qa p{max-width:34em;padding:0 0 22px;text-wrap:pretty}
+@media (min-width:900px){.end-in{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}}
+.more{padding-bottom:clamp(40px,5vw,64px);margin-bottom:clamp(36px,4vw,56px);border-bottom:1px solid rgba(255,255,255,.16)}
+.more h2{max-width:17em;margin-bottom:clamp(24px,3vw,40px);color:#fff;font-size:clamp(1.5rem,1.2rem + 1.4vw,2.25rem);line-height:1.18}
+.more ul{display:grid;gap:0 56px}
+.more a{display:block;padding:18px 0;border-top:1px solid rgba(255,255,255,.16);text-decoration:none}
+.more b{display:block;font-size:1.1875rem;font-weight:680;line-height:1.3}
+.more a span{color:var(--fog)}
+.more a:hover b{text-decoration:underline;text-underline-offset:.2em}
+@media (min-width:760px){.more ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.p{display:inline-block;width:.62em;height:.62em;margin-right:.32em;border-radius:50%;background:var(--c)}
+.rows .more-l{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:0}
+.sum-f{margin-top:18px}
+.logos .sq{height:clamp(34px,9vw,44px)}
 </style>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zlxqmkfcxn");</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://koniev.com.ua/main/#page", "url": "https://koniev.com.ua/main/", "name": "Консалтинг для власників бізнесу і CEO · Нікіта Конєв", "description": "Аудит бізнесу, консультації, едвайзер і стратегічні сесії для власників, CEO та комерційних директорів. Нікіта Конєв: екс-CEO Neoversity, 14 років в EdTech.", "inLanguage": "uk", "dateModified": "2026-12-23", "isPartOf": {"@id": "https://koniev.com.ua/#site"}, "about": {"@id": "https://koniev.com.ua/main/#consulting"}, "mainEntity": {"@id": "https://koniev.com.ua/#nikita"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://koniev.com.ua/main/og.jpg"}}, {"@type": "WebSite", "@id": "https://koniev.com.ua/#site", "url": "https://koniev.com.ua/", "name": "Нікіта Конєв", "inLanguage": "uk", "publisher": {"@id": "https://koniev.com.ua/#nikita"}}, {"@type": "Person", "@id": "https://koniev.com.ua/#nikita", "name": "Нікіта Конєв", "alternateName": "Nikita Koniev", "url": "https://koniev.com.ua/main/", "image": "https://koniev.com.ua/host.jpg", "jobTitle": "Бізнес-консультант, екс-CEO Neoversity", "description": "Екс-CEO Neoversity, 14 років в EdTech. Консультую власників, CEO і комерційних директорів: стратегія, економіка бізнесу, продажі. Веду закриту групу для керівників «Поза роллю».", "knowsAbout": ["Стратегія бізнесу", "Економіка бізнесу", "Продажі", "Комерційне управління", "EdTech"], "knowsLanguage": ["uk", "en"], "sameAs": ["https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/", "https://t.me/konevkonev"], "alumniOf": [{"@type": "Organization", "name": "Neoversity"}, {"@type": "Organization", "name": "Like Центр"}, {"@type": "Organization", "name": "Skyeng"}]}, {"@type": "Service", "@id": "https://koniev.com.ua/main/#consulting", "name": "Консалтинг для власників і CEO", "serviceType": "Бізнес-консалтинг", "url": "https://koniev.com.ua/main/#konsalting", "description": "Допомагаю власникам, CEO і комерційним директорам ухвалювати рішення про стратегію, економіку бізнесу та продажі.", "provider": {"@id": "https://koniev.com.ua/#nikita"}, "areaServed": {"@type": "Country", "name": "Україна"}, "audience": {"@type": "BusinessAudience", "audienceType": "Власники бізнесу, CEO, комерційні директори"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Формати роботи", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Аудит бізнесу", "description": "Звіряю фінансовий звіт, рекламні витрати й продажі в CRM, розмовляю з вами та керівниками напрямів. Показую, що гальмує зростання, і даю план на 90 днів.", "url": "https://koniev.com.ua/audyt-biznesu/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Аудит відділу продажів", "description": "Воронка по кроках, менеджери, канали, мотивація. На виході гіпотези з метриками і план на 90 днів.", "url": "https://koniev.com.ua/audyt-viddilu-prodazhiv/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Консультація", "description": "Беремо одну задачу й доводимо її до рішення."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Стратегічна сесія", "description": "Керівники домовляються про ціль, пріоритети й відповідальних.", "url": "https://koniev.com.ua/stratehichna-sesiia/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Едвайзер", "description": "Регулярно зустрічаюся з власником або CEO: разом дивимося на цифри й рішення."}}]}}, {"@type": "FAQPage", "@id": "https://koniev.com.ua/main/#faq", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Кому я буду корисний?", "acceptedAnswer": {"@type": "Answer", "text": "Власникам, CEO й комерційним директорам. Найкраще знаю онлайн-освіту, але беруся й за інші галузі. Найбільше користі там, де є потік заявок, відділ продажів і дані про оплати."}}, {"@type": "Question", "name": "Скільки це коштує?", "acceptedAnswer": {"@type": "Answer", "text": "Вартість залежить від формату й обсягу роботи. Назву її після першої розмови, коли зрозумію задачу."}}, {"@type": "Question", "name": "Що підготувати?", "acceptedAnswer": {"@type": "Answer", "text": "Для першої розмови досить описати ситуацію. Для аудиту знадобляться знеособлені дані з CRM, звіт про доходи й витрати, бюджет маркетингу та план продажів за той самий період."}}, {"@type": "Question", "name": "Хто впроваджує план?", "acceptedAnswer": {"@type": "Answer", "text": "Ваша команда. У кожного кроку в плані є відповідальний, строк і рішення наприкінці. Якщо треба, лишаюся поруч едвайзером: звіряємо цифри й рухаємо план далі."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://koniev.com.ua/main/#page", "url": "https://koniev.com.ua/main/", "name": "Консалтинг для власників бізнесу і CEO · Нікіта Конєв", "description": "Аудит бізнесу, консультації, едвайзер і стратегічні сесії для власників, CEO та комерційних директорів. Нікіта Конєв: екс-CEO Neoversity, 14 років в EdTech.", "inLanguage": "uk", "dateModified": "2026-12-23", "isPartOf": {"@id": "https://koniev.com.ua/#site"}, "about": {"@id": "https://koniev.com.ua/main/#consulting"}, "mainEntity": {"@id": "https://koniev.com.ua/#nikita"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://koniev.com.ua/main/og.jpg"}}, {"@type": "WebSite", "@id": "https://koniev.com.ua/#site", "url": "https://koniev.com.ua/", "name": "Нікіта Конєв", "inLanguage": "uk", "publisher": {"@id": "https://koniev.com.ua/#nikita"}}, {"@type": "Person", "@id": "https://koniev.com.ua/#nikita", "name": "Нікіта Конєв", "alternateName": "Nikita Koniev", "url": "https://koniev.com.ua/main/", "image": "https://koniev.com.ua/host.jpg", "jobTitle": "Бізнес-консультант, екс-CEO Neoversity", "description": "Екс-CEO Neoversity, 14 років в EdTech. Консультую власників, CEO і комерційних директорів: стратегія, економіка бізнесу, продажі. Веду закриту групу для керівників «Поза роллю».", "knowsAbout": ["Стратегія бізнесу", "Економіка бізнесу", "Продажі", "Комерційне управління", "EdTech"], "knowsLanguage": ["uk", "en"], "sameAs": ["https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/", "https://t.me/konevkonev"], "alumniOf": [{"@type": "Organization", "name": "Neoversity"}, {"@type": "Organization", "name": "Like Центр"}, {"@type": "Organization", "name": "Skyeng"}]}, {"@type": "Service", "@id": "https://koniev.com.ua/main/#consulting", "name": "Консалтинг для власників і CEO", "serviceType": "Бізнес-консалтинг", "url": "https://koniev.com.ua/main/#konsalting", "description": "Допомагаю власникам, CEO і комерційним директорам ухвалювати рішення про стратегію, економіку бізнесу та продажі.", "provider": {"@id": "https://koniev.com.ua/#nikita"}, "areaServed": {"@type": "Country", "name": "Україна"}, "audience": {"@type": "BusinessAudience", "audienceType": "Власники бізнесу, CEO, комерційні директори"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Формати роботи", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Аудит бізнесу", "description": "Звіряю фінансовий звіт, рекламні витрати й продажі в CRM, розмовляю з вами та керівниками напрямів. Показую, що гальмує зростання, і даю план на 90 днів.", "url": "https://koniev.com.ua/audyt-biznesu/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Аудит відділу продажів", "description": "Воронка по кроках, менеджери, канали, мотивація. На виході гіпотези з метриками і план на 90 днів.", "url": "https://koniev.com.ua/audyt-viddilu-prodazhiv/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Консультація", "description": "Беремо одну задачу й доводимо її до рішення."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Стратегічна сесія", "description": "Керівники домовляються про ціль, пріоритети й відповідальних.", "url": "https://koniev.com.ua/stratehichna-sesiia/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Едвайзер", "description": "Регулярно зустрічаюся з власником або CEO: разом дивимося на цифри й рішення."}}]}}, {"@type": "FAQPage", "@id": "https://koniev.com.ua/main/#faq", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Скільки це коштує?", "acceptedAnswer": {"@type": "Answer", "text": "Вартість залежить від формату й обсягу роботи. Назву її після першої розмови, коли зрозумію задачу."}}, {"@type": "Question", "name": "Кому я буду корисний?", "acceptedAnswer": {"@type": "Answer", "text": "Власникам, CEO й комерційним директорам. Найбільше користі там, де є потік заявок, відділ продажів і дані про оплати."}}, {"@type": "Question", "name": "Що підготувати?", "acceptedAnswer": {"@type": "Answer", "text": "Для першої розмови досить описати ситуацію. Для аудиту знадобляться знеособлені дані з CRM, звіт про доходи й витрати, бюджет маркетингу та план продажів за той самий період."}}, {"@type": "Question", "name": "Хто впроваджує план?", "acceptedAnswer": {"@type": "Answer", "text": "Ваша команда. У кожного кроку в плані є відповідальний, строк і рішення наприкінці. Якщо треба, лишаюся поруч едвайзером: звіряємо цифри й рухаємо план далі."}}]}]}</script>
 <script src="/main/dots.js?v=ea96f306" defer></script>
-<script src="/main/home.js?v=72194dcf" defer></script>
+<script src="/main/home.js?v=1254f605" defer></script>
+<script src="/main/ui.js?v=eb287338" defer></script>
 </head>
-<body>
-<!-- Сторінку збирає tools/pages/build.py; правити тексти в tools/pages/home/ і tools/pages/home.py -->
+<body data-home>
+<!-- Сторінку збирає tools/pages/build.py; тексти лежать у tools/pages/home/home.html -->
 <a class="skip" href="#zmist">Перейти до змісту</a>
 <header class="top">
   <div class="wrap top-in">
     <a class="top-name" href="/main/" aria-label="Нікіта Конєв, на головну">Н<span class="i" style="--c:var(--clay)"><span>і</span></span>к<span class="i" style="--c:var(--cobalt)"><span>і</span></span>та Конєв</a>
     <nav class="top-nav" aria-label="Розділи сайту">
       <a href="#konsalting" data-ev="nav_consulting">Консалтинг</a>
-      <a href="#praktyka" data-ev="nav_track">Досвід</a>
-      <a href="#instrumenty" data-ev="nav_tools">Інструменти</a>
-      <a class="wide" href="#poza-rolliu" data-ev="nav_club">Група</a>
-      <a href="#pro-mene" data-ev="nav_about">Про мене</a>
+      <a href="#pro-mene" data-ev="nav_track">Досвід</a>
+      <a href="/rozbory/" data-ev="nav_tools">Розбори</a>
+      <a href="/" data-ev="nav_club">Група для керівників</a>
     </nav>
     <a class="btn top-cta" href="#kontakt" data-ev="nav_contact">Написати</a>
   </div>
 </header>
 <main id="zmist">
-<div class="act" id="pryklad" data-tone="light" style="--n:6">
-<div class="stage" data-stage>
-  <canvas data-field aria-hidden="true"></canvas>
-
-  <section class="hero" aria-labelledby="h1">
-    <div class="tape">
-      <p class="tape-s">Можливо, ця сторінка принесе вашому бізнесу ікси. А можливо, просто добру розмову.</p>
-      <div class="tape-run" aria-hidden="true"><div class="tape-g"><span>Можливо, ця сторінка принесе вашому бізнесу ікси</span><span class="x">×</span><span>А&nbsp;можливо, просто добру розмову</span><span class="x">×</span><span>Можливо, ця сторінка принесе вашому бізнесу ікси</span><span class="x">×</span><span>А&nbsp;можливо, просто добру розмову</span><span class="x">×</span><span>Можливо, ця сторінка принесе вашому бізнесу ікси</span><span class="x">×</span><span>А&nbsp;можливо, просто добру розмову</span><span class="x">×</span></div><div class="tape-g"><span>Можливо, ця сторінка принесе вашому бізнесу ікси</span><span class="x">×</span><span>А&nbsp;можливо, просто добру розмову</span><span class="x">×</span><span>Можливо, ця сторінка принесе вашому бізнесу ікси</span><span class="x">×</span><span>А&nbsp;можливо, просто добру розмову</span><span class="x">×</span><span>Можливо, ця сторінка принесе вашому бізнесу ікси</span><span class="x">×</span><span>А&nbsp;можливо, просто добру розмову</span><span class="x">×</span></div></div>
-    </div>
-    <div class="wrap">
-      <h1 id="h1">Маркетинг каже одне, <span class="nw">продаж<span class="i" style="--c:#FF4A1C;--d:.75s"><span>і</span></span></span> кажуть <span class="nw"><span class="i" style="--c:#2B4BFF;--d:1.05s"><span>і</span></span>нше.</span> Розставляю крапки <span class="nw">над «<span class="i" style="--c:#fff;--d:1.4s"><span>і</span></span>»</span></h1>
-      <p class="lead"><b>Я&nbsp;Нікіта Конєв, екс-CEO Neoversity.</b> Консультую власників і&nbsp;CEO: разом розбираємо, куди зникає прибуток, чому дорожчає кожен новий клієнт і&nbsp;чи справді час міняти керівника продажів.</p>
-      <div class="acts">
-        <a class="btn btn-d btn-hot" href="#kontakt" data-ev="hero_contact">Обговорити свою ситуацію</a>
-        <a class="btn" href="#pryklad" data-go="1" data-ev="hero_example" style="--h:#fff">Показати на прикладі<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="case" aria-labelledby="h-case">
-    <div class="wrap case-in">
-      <h2 id="h-case">Конверсія впала з&nbsp;12% до&nbsp;9%. Кого звільняти?</h2>
-      <div class="plot" data-plot></div>
-      <p class="tag tag-w" data-tag="warm"><b>Теплі: 500</b>купують 20%</p>
-      <p class="tag tag-c" data-tag="cold"><b>Холодні: 1&nbsp;100</b>купують 4%</p>
-      <div class="caps">
-        <div class="cap" data-cap="1">
-          <p class="num">12%</p>
-          <p>Минулого місяця прийшла <b>1&nbsp;000 заявок</b>. Купили 120 людей.</p>
-          <p class="lg"><span style="--c:#7E84B4">одна заявка</span><span style="--c:var(--sun)">покупка</span></p>
-        </div>
-        <div class="cap" data-cap="2">
-          <p class="num">9%</p>
-          <p>Цього місяця заявок уже <b>1&nbsp;600</b>, а&nbsp;покупок 144. Конверсія просіла на чверть.</p>
-        </div>
-        <div class="cap" data-cap="3">
-          <div class="say">
-            <p class="m"><b>Маркетинг:</b> ми дали ще 600 заявок</p>
-            <p class="s"><b>Продажі:</b> вони нікуди не годяться</p>
-          </div>
-          <p>Власник уже шукає нового комерційного. А&nbsp;ви кого звільнили&nbsp;б?</p>
-          <div class="pick" role="group" aria-label="Кого звільнити">
-            <button type="button" data-fire="m">Маркетолога</button>
-            <button type="button" data-fire="s">Комерційного</button>
-            <button type="button" data-fire="n">Нікого</button>
-          </div>
-          <p class="pick-re" role="status" aria-live="polite"></p>
-        </div>
-        <div class="cap" data-cap="4">
-          <p class="num num-w">Нікого</p>
-          <p>Теплі купують 20%, холодні 4%, рівно як місяць тому. Відділ працює так само. Середню потягнули вниз холодні: їх прийшло <b>1&nbsp;100 замість&nbsp;500</b>.</p>
-        </div>
-        <div class="cap" data-cap="5">
-          <p class="num num-w num-s">−60&nbsp;000 грн</p>
-          <p>А&nbsp;ось реклама не окупилася. Нові заявки коштували <b>30 монет</b> по 10&nbsp;000 грн. Кожна з&nbsp;24 покупок закрила одну, шість лишилися порожніми.</p>
-        </div>
-        <div class="cap" data-cap="6">
-          <p class="num num-w">Крапка.</p>
-          <p>Комерційного лишаємо. Рекламу не збільшуємо, доки не побачимо, чи повернуться ці 24 клієнти по другу покупку і&nbsp;за який час.</p>
-          <p class="fine" style="margin-top:12px">Навчальний приклад, цифри умовні.</p>
-        </div>
-      </div>
-      <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
-  </section>
-  <div class="bloom" aria-hidden="true"></div>
-</div>
-</div>
-<!-- ================= один відсоток ================= -->
-<section class="pct" data-tone="light" data-nobar aria-labelledby="h-pct">
-  <div class="wrap">
-    <h2 id="h-pct">Скільки коштує один відсоток у&nbsp;вас?</h2>
-    <div class="pct-in" data-pct>
-      <p class="pct-say">Щомісяця до нас приходить <label><span class="vh">Заявок на місяць</span><input name="n" inputmode="numeric" autocomplete="off" value="1 000" size="6"></label> заявок, середній чек <label><span class="vh">Середній чек, грн</span><input name="c" inputmode="numeric" autocomplete="off" value="12 000" size="7"></label>&nbsp;грн.</p>
-      <p class="pct-out" role="status" aria-live="polite"><span class="pct-k">Плюс один відсотковий пункт конверсії дасть</span> <output class="num" data-pct-out>1&nbsp;440&nbsp;000</output> <span class="pct-k">грн виручки на рік</span></p>
-      <div class="pct-more">
-        <p>З&nbsp;цього я&nbsp;починаю роботу: шукаю крок, на якому цей відсоток найлегше взяти.</p>
-        <a class="btn btn-d" href="/voronka/" data-ev="pct_funnel">Розкласти воронку по кроках</a>
-      </div>
+<section class="hero" aria-labelledby="h1" data-hero>
+  <canvas aria-hidden="true"></canvas>
+  <span class="stem" aria-hidden="true"></span>
+  <div class="wrap hero-in">
+    <h1 id="h1" class="drop">Маркетинг каже одне,<br> продажі кажуть інше.<br> Розставляю крапки<br> <span class="nw">над «<span class="i"><span>і</span></span>»</span></h1>
+    <p class="lead">Я&nbsp;Нікіта Конєв, екс-CEO Neoversity. Консультую власників і&nbsp;CEO: разом з’ясовуємо, куди зникає прибуток, чому дорожчає кожен новий клієнт і&nbsp;чи&nbsp;справді час міняти керівника продажів.</p>
+    <div class="acts">
+      <a class="btn btn-d" href="#kontakt" data-ev="hero_contact">Обговорити ситуацію</a>
+      <a class="lnk" href="#pryklad" data-ev="hero_example">Спершу подивлюся приклад</a>
     </div>
   </div>
 </section>
 
-<!-- ================= ситуації ================= -->
-<section class="room room-white" id="konsalting" data-tone="light" aria-labelledby="h-sit">
+<section class="room" id="konsalting" aria-labelledby="h-sit">
   <div class="wrap">
     <div class="head">
-      <h2 id="h-sit">З&nbsp;чим можна прийти</h2>
-      <p class="lead">Консультую власників, CEO й&nbsp;комерційних директорів. Оберіть ситуацію, схожу на вашу, і&nbsp;побачите, що я&nbsp;перевірю спершу.</p>
+      <h2 id="h-sit">Із&nbsp;чим до&nbsp;мене можна прийти</h2>
+      <p class="lead">Працюю з&nbsp;власниками, CEO й&nbsp;комерційними директорами. Найкраще знаю онлайн-освіту, беруся й&nbsp;за&nbsp;інші галузі.</p>
     </div>
-    <div class="sits">
-      <details class="sit" name="sit" style="--c:var(--clay)" open>
-        <summary data-ev="sit_1"><i aria-hidden="true"></i><span>Кожен новий клієнт дорожчий за попереднього</span></summary>
-        <div class="sit-in">
-          <div><p class="k">Спершу перевірю</p><ol><li>Ціну клієнта в&nbsp;кожному каналі окремо. Середня ховає і&nbsp;вдалі канали, і&nbsp;збиткові.</li><li>Чи не змінився склад заявок, як у&nbsp;прикладі вище.</li><li>За скільки місяців клієнт повертає те, що ви&nbsp;на нього витратили.</li></ol></div>
-          <div><p class="k">Формат</p><p class="sit-f"><a href="/audyt-biznesu/" data-ev="sit_1_format">Аудит бізнесу</a></p><p class="sit-m"><a href="/diagnostyka/" data-ev="sit_1_self">Порахувати самому: діагностика за чотири числа</a></p>
-          <a class="btn btn-d" href="https://t.me/konevkonev?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%9D%D1%96%D0%BA%D1%96%D1%82%D0%BE%21%20%D0%A3%20%D0%BD%D0%B0%D1%81%20%D0%BA%D0%BE%D0%B6%D0%B5%D0%BD%20%D0%BD%D0%BE%D0%B2%D0%B8%D0%B9%20%D0%BA%D0%BB%D1%96%D1%94%D0%BD%D1%82%20%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D1%87%D0%B8%D0%B9%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%BD%D1%8C%D0%BE%D0%B3%D0%BE.%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%BE%D0%B7%D1%96%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D1%81%D1%8F%20%D1%87%D0%BE%D0%BC%D1%83." rel="noopener" data-ev="sit_1_tg">Написати про це</a></div>
+    <ul class="rows" id="formaty">
+      <li>
+        <p class="say">Продажі ростуть, а&nbsp;грошей наприкінці місяця не&nbsp;більшає</p>
+        <div>
+          <h3>Аудит бізнесу <small>з&nbsp;цього варто почати</small></h3>
+          <p>Звіряю фінансовий звіт, рекламу й&nbsp;продажі в&nbsp;CRM, розмовляю з&nbsp;вами та&nbsp;керівниками напрямів. Ви&nbsp;отримуєте розрахунок, висновки і&nbsp;план на&nbsp;90&nbsp;днів.</p>
+          <p class="more-l"><a class="lnk" href="/audyt-biznesu/" data-ev="job_audit">Як&nbsp;проходить аудит</a> <a class="lnk" href="/audyt-viddilu-prodazhiv/" data-ev="job_sales_audit">Окремо про відділ продажів</a></p>
         </div>
-      </details>
-      <details class="sit" name="sit" style="--c:var(--sun)">
-        <summary data-ev="sit_2"><i aria-hidden="true"></i><span>Виручка росте, а&nbsp;грошей на рахунку немає</span></summary>
-        <div class="sit-in">
-          <div><p class="k">Спершу перевірю</p><ol><li>Скільки лишається з&nbsp;кожного продажу після змінних витрат і&nbsp;знижок.</li><li>Коли повертаються гроші, вкладені в&nbsp;рекламу.</li><li>Який темп зростання компанія здатна оплатити сама.</li></ol></div>
-          <div><p class="k">Формат</p><p class="sit-f"><a href="/audyt-biznesu/" data-ev="sit_2_format">Аудит бізнесу</a></p><p class="sit-m"><a href="/rozbory/ltv-cac/" data-ev="sit_2_self">Розбір: LTV утричі більший за CAC, а&nbsp;грошей немає</a></p>
-          <a class="btn btn-d" href="https://t.me/konevkonev?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%9D%D1%96%D0%BA%D1%96%D1%82%D0%BE%21%20%D0%92%D0%B8%D1%80%D1%83%D1%87%D0%BA%D0%B0%20%D1%80%D0%BE%D1%81%D1%82%D0%B5%2C%20%D0%B0%20%D0%B3%D1%80%D0%BE%D1%88%D0%B5%D0%B9%20%D0%BD%D0%B0%20%D1%80%D0%B0%D1%85%D1%83%D0%BD%D0%BA%D1%83%20%D0%BD%D0%B5%D0%BC%D0%B0%D1%94.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%BD%D0%B0%D0%B9%D1%82%D0%B8%2C%20%D0%BA%D1%83%D0%B4%D0%B8%20%D0%B2%D0%BE%D0%BD%D0%B8%20%D0%B9%D0%B4%D1%83%D1%82%D1%8C." rel="noopener" data-ev="sit_2_tg">Написати про це</a></div>
+      </li>
+      <li>
+        <p class="say">Думаю, чи&nbsp;міняти керівника продажів</p>
+        <div>
+          <h3>Консультація</h3>
+          <p>Беремо одну задачу й&nbsp;доводимо її&nbsp;до&nbsp;рішення.</p>
         </div>
-      </details>
-      <details class="sit" name="sit" style="--c:var(--cobalt);--e:#fff">
-        <summary data-ev="sit_3"><i aria-hidden="true"></i><span>План не виконується, і&nbsp;в&nbsp;кожного своя причина</span></summary>
-        <div class="sit-in">
-          <div><p class="k">Спершу перевірю</p><ol><li>З&nbsp;чого складено план: заявки, конверсія, чек. Дивлюся, який із множників недобрав.</li><li>Розрив між найсильнішими й&nbsp;найслабшими менеджерами.</li><li>За що насправді платить бонусна схема.</li></ol></div>
-          <div><p class="k">Формат</p><p class="sit-f"><a href="/audyt-viddilu-prodazhiv/" data-ev="sit_3_format">Аудит відділу продажів</a></p><p class="sit-m"><a href="/rozbory/plan-85/" data-ev="sit_3_self">Розбір: план виконано на 85%</a></p>
-          <a class="btn btn-d btn-white" href="https://t.me/konevkonev?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%9D%D1%96%D0%BA%D1%96%D1%82%D0%BE%21%20%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D1%96%D0%B2%20%D0%BD%D0%B5%20%D0%B2%D0%B8%D0%BA%D0%BE%D0%BD%D1%83%D1%94%D1%82%D1%8C%D1%81%D1%8F%2C%20%D1%96%20%D0%B2%20%D0%BA%D0%BE%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%81%D0%B2%D0%BE%D1%8F%20%D0%BF%D1%80%D0%B8%D1%87%D0%B8%D0%BD%D0%B0.%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%BE%D0%B7%D1%96%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D1%81%D1%8F." rel="noopener" data-ev="sit_3_tg">Написати про це</a></div>
+      </li>
+      <li>
+        <p class="say">Стратегія є, а&nbsp;команда робить своє</p>
+        <div>
+          <h3>Стратегічна сесія</h3>
+          <p>Керівники домовляються про ціль, пріоритети й&nbsp;відповідальних. Домовленості фіксую письмово.</p>
+          <p class="more-l"><a class="lnk" href="/stratehichna-sesiia/" data-ev="job_session">Як&nbsp;проходить сесія</a></p>
         </div>
-      </details>
-      <details class="sit" name="sit" style="--c:var(--ink);--e:#fff">
-        <summary data-ev="sit_4"><i aria-hidden="true"></i><span>Думаю, чи міняти керівника продажів</span></summary>
-        <div class="sit-in">
-          <div><p class="k">Спершу перевірю</p><ol><li>Які цифри справді залежать від нього.</li><li>Що змінилося, відколи він прийшов: заявки, ціна, продукт, команда.</li><li>Що зможе зробити наступний, якщо решта лишиться такою самою.</li></ol></div>
-          <div><p class="k">Формат</p><p class="sit-f"><a href="#formaty" data-ev="sit_4_format">Консультація</a></p><p class="sit-m"><a href="/rozbory/tretii-kerivnyk/" data-ev="sit_4_self">Розбір: третій керівник продажів за два роки</a></p>
-          <a class="btn btn-d btn-white" href="https://t.me/konevkonev?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%9D%D1%96%D0%BA%D1%96%D1%82%D0%BE%21%20%D0%94%D1%83%D0%BC%D0%B0%D1%8E%2C%20%D1%87%D0%B8%20%D0%BC%D1%96%D0%BD%D1%8F%D1%82%D0%B8%20%D0%BA%D0%B5%D1%80%D1%96%D0%B2%D0%BD%D0%B8%D0%BA%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D1%96%D0%B2.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B2%D1%96%D1%80%D0%B8%D1%82%D0%B8%20%D1%80%D1%96%D1%88%D0%B5%D0%BD%D0%BD%D1%8F." rel="noopener" data-ev="sit_4_tg">Написати про це</a></div>
+      </li>
+      <li>
+        <p class="say">Мені немає з&nbsp;ким звірити рішення</p>
+        <div>
+          <h3>Едвайзер</h3>
+          <p>Регулярно зустрічаємося вдвох і&nbsp;дивимося на&nbsp;цифри та&nbsp;рішення, які зараз перед вами.</p>
         </div>
-      </details>
-      <details class="sit" name="sit" style="--c:var(--clay)">
-        <summary data-ev="sit_5"><i aria-hidden="true"></i><span>Хочемо вирости вдвічі й&nbsp;не знаємо, з&nbsp;чого почати</span></summary>
-        <div class="sit-in">
-          <div><p class="k">Спершу перевірю</p><ol><li>Який важіль дасть найбільше: заявки, конверсія, чек чи повторні покупки.</li><li>Що зламається першим, якщо на нього натиснути: каса, найм чи якість.</li><li>Від чого доведеться відмовитися.</li></ol></div>
-          <div><p class="k">Формат</p><p class="sit-f"><a href="/stratehichna-sesiia/" data-ev="sit_5_format">Стратегічна сесія</a></p><p class="sit-m"><a href="/symuliator/" data-ev="sit_5_self">Спершу спробувати на симуляторі</a></p>
-          <a class="btn btn-d" href="https://t.me/konevkonev?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%9D%D1%96%D0%BA%D1%96%D1%82%D0%BE%21%20%D0%A5%D0%BE%D1%87%D0%B5%D0%BC%D0%BE%20%D0%B2%D0%B8%D1%80%D0%BE%D1%81%D1%82%D0%B8%20%D0%B2%D0%B4%D0%B2%D1%96%D1%87%D1%96%20%D0%B9%20%D0%BD%D0%B5%20%D0%B7%D0%BD%D0%B0%D1%94%D0%BC%D0%BE%2C%20%D0%B7%20%D1%87%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D1%87%D0%B0%D1%82%D0%B8.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B8." rel="noopener" data-ev="sit_5_tg">Написати про це</a></div>
-        </div>
-      </details>
-      <details class="sit" name="sit" style="--c:var(--sun)">
-        <summary data-ev="sit_6"><i aria-hidden="true"></i><span>Стратегія є, а&nbsp;команда робить своє</span></summary>
-        <div class="sit-in">
-          <div><p class="k">Спершу перевірю</p><ol><li>Чи однаково керівники називають головну ціль року.</li><li>До яких показників прив’язані їхні бонуси.</li><li>Які рішення вони ухвалюють самі, а&nbsp;з&nbsp;чим ідуть до вас.</li></ol></div>
-          <div><p class="k">Формат</p><p class="sit-f"><a href="/stratehichna-sesiia/" data-ev="sit_6_format">Стратегічна сесія</a></p><p class="sit-m"><a href="/business/komanda/" data-ev="sit_6_self">Перевірити команду: командний квіз</a></p>
-          <a class="btn btn-d" href="https://t.me/konevkonev?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%9D%D1%96%D0%BA%D1%96%D1%82%D0%BE%21%20%D0%A1%D1%82%D1%80%D0%B0%D1%82%D0%B5%D0%B3%D1%96%D1%8F%20%D1%94%2C%20%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0%20%D1%80%D0%BE%D0%B1%D0%B8%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D1%94.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B8%20%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B5%D0%B3%D1%96%D1%87%D0%BD%D1%83%20%D1%81%D0%B5%D1%81%D1%96%D1%8E." rel="noopener" data-ev="sit_6_tg">Написати про це</a></div>
-        </div>
-      </details>
-      <details class="sit" name="sit" style="--c:var(--cobalt);--e:#fff">
-        <summary data-ev="sit_7"><i aria-hidden="true"></i><span>Хочу звіряти рішення з&nbsp;кимось, хто це вже проходив</span></summary>
-        <div class="sit-in">
-          <div><p class="k">Як це відбувається</p><ol><li>Регулярно зустрічаємося вдвох і&nbsp;дивимося на цифри бізнесу.</li><li>Розбираємо рішення, які стоять перед вами зараз, поки їх ще можна змінити.</li><li>Починаємо з&nbsp;того, яке з&nbsp;них ви&nbsp;відкладаєте найдовше.</li></ol></div>
-          <div><p class="k">Формат</p><p class="sit-f"><a href="#formaty" data-ev="sit_7_format">Едвайзер</a></p>
-          <a class="btn btn-d btn-white" href="https://t.me/konevkonev?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%9D%D1%96%D0%BA%D1%96%D1%82%D0%BE%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D0%BE%20%D0%B7%D0%B2%D1%96%D1%80%D1%8F%D1%82%D0%B8%20%D1%80%D1%96%D1%88%D0%B5%D0%BD%D0%BD%D1%8F%20%D0%B7%20%D0%B5%D0%B4%D0%B2%D0%B0%D0%B9%D0%B7%D0%B5%D1%80%D0%BE%D0%BC." rel="noopener" data-ev="sit_7_tg">Написати про це</a></div>
-        </div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ================= досвід ================= -->
-<section class="track" id="praktyka" data-tone="dark" aria-labelledby="h-track" style="--n:4">
-  <div class="tstage" data-track>
-    <canvas data-people aria-hidden="true"></canvas>
-    <div class="wrap track-in">
-      <h2 id="h-track">За що я&nbsp;відповідав</h2>
-      <div class="plot" data-tplot></div>
-      <div class="ttags" aria-hidden="true"></div>
-      <div class="caps">
-        <article class="cap" data-cap="1">
-          <p class="num">1&nbsp;500</p>
-          <h3>людей у&nbsp;команді продажів</h3>
-          <p>Директор з&nbsp;продажів, EdTech-компанія. На екрані 1&nbsp;500 крапок, по одній на людину. Починав із першої лінії, яка за шість років виросла з&nbsp;нуля до 500 людей. Плинність скоротив утричі.</p>
-        </article>
-        <article class="cap" data-cap="2">
-          <p class="num num-s">×2 ×2 ×2</p>
-          <h3>виручка, три роки поспіль</h3>
-          <p>Та&nbsp;сама компанія й&nbsp;команда. Щороку виручка подвоювалася, а&nbsp;витрати я&nbsp;паралельно оптимізував.</p>
-        </article>
-        <article class="cap" data-cap="3">
-          <p class="num">−40%</p>
-          <h3>вартість залучення клієнта за рік</h3>
-          <p>Комерційний директор, EdTech-компанія з&nbsp;виручкою $85&nbsp;млн на рік. Звів маркетинг і&nbsp;продажі в&nbsp;одне дерево метрик, до якого прив’язав бюджети й&nbsp;бонуси. Найкращий запуск приніс близько $4&nbsp;млн за добу.</p>
-        </article>
-        <article class="cap" data-cap="4">
-          <p class="num">×4</p>
-          <h3>виручка Neoversity за рік</h3>
-          <p>Комерційний директор, згодом CEO онлайн-університету. Змінив склад команди й&nbsp;перебудував продаж від першого контакту до вступу.</p>
-        </article>
-      </div>
-      <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= що отримує клієнт ================= -->
-<section class="room" id="audyt" data-tone="light" aria-labelledby="h-desk">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="h-desk">Що лежатиме у&nbsp;вас на столі після аудиту</h2>
-      <p class="lead">Чотири сторінки, з&nbsp;якими можна йти до команди. Школа нижче вигадана, арифметика справжня.</p>
-    </div>
-    <div class="folder" data-folder data-nobar>
-      <div class="ears" role="tablist" aria-label="Сторінки аудиту">
-        <button role="tab" id="ear-1" aria-controls="sheet-1" aria-selected="true" style="--c:var(--clay)" data-ev="sheet_1">Втрати</button>
-        <button role="tab" id="ear-2" aria-controls="sheet-2" aria-selected="false" tabindex="-1" style="--c:var(--sun)" data-ev="sheet_2">Важелі</button>
-        <button role="tab" id="ear-3" aria-controls="sheet-3" aria-selected="false" tabindex="-1" style="--c:#8FA2FF" data-ev="sheet_3">План</button>
-        <button role="tab" id="ear-4" aria-controls="sheet-4" aria-selected="false" tabindex="-1" style="--c:var(--ink);--e:#fff" data-ev="sheet_4">Стоп</button>
-      </div>
-      <div class="sheets">
-        <div class="sheet" id="sheet-1" role="tabpanel" aria-labelledby="ear-1" style="--c:var(--clay)">
-          <div class="sheet-t"><h3>Де губляться гроші</h3><p>Онлайн-школа: 2&nbsp;000 заявок на місяць, середній чек 25&nbsp;000 грн, виручка 3,3&nbsp;млн грн.</p></div>
-          <ol class="fun">
-            <li style="--w:100"><b>2&nbsp;000</b><span>залишили заявку</span></li>
-            <li style="--w:60"><b>1&nbsp;200</b><span>поговорили з&nbsp;менеджером</span><i>60%</i></li>
-            <li style="--w:30"><b>600</b><span>записалися на пробний урок</span><i>50%</i></li>
-            <li style="--w:16.5"><b>330</b><span>прийшли на нього</span><i>55%</i></li>
-            <li style="--w:6.6" class="hot"><b>132</b><span>оплатили курс</span><i>40%</i></li>
-          </ol>
-          <p class="sheet-n"><b>198 людей побачили урок і&nbsp;пішли без оплати.</b> На кожного вже витратили рекламу, дзвінок і&nbsp;годину викладача, тому ця втрата найдорожча.</p>
-        </div>
-        <div class="sheet" id="sheet-2" role="tabpanel" aria-labelledby="ear-2" style="--c:var(--sun)">
-          <div class="sheet-t"><h3>За що братися першим</h3><p>Кожен крок піднімаємо на п’ять відсоткових пунктів і&nbsp;дивимося, скільки це додає до виручки за рік.</p></div>
-          <ol class="lev">
-            <li style="--w:100"><span>Оплата після пробного<small>40% → 45%</small></span><b>+4,95&nbsp;млн</b></li>
-            <li style="--w:80"><span>Запис на пробний<small>50% → 55%</small></span><b>+3,96&nbsp;млн</b></li>
-            <li style="--w:72.7"><span>Прихід на пробний<small>55% → 60%</small></span><b>+3,60&nbsp;млн</b></li>
-            <li style="--w:66.7"><span>Розмова з&nbsp;менеджером<small>60% → 65%</small></span><b>+3,30&nbsp;млн</b></li>
-          </ol>
-          <p class="sheet-n"><b>Разом +18,3&nbsp;млн грн на рік.</b> Це більше за суму чотирьох рядків, бо кроки воронки множаться.</p>
-        </div>
-        <div class="sheet" id="sheet-3" role="tabpanel" aria-labelledby="ear-3" style="--c:#8FA2FF">
-          <div class="sheet-t"><h3>План на 90 днів</h3><p>Дев’яносто крапок, дев’яносто днів. У&nbsp;кожного етапу є&nbsp;відповідальний і&nbsp;рішення наприкінці.</p></div>
-          <div class="days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <ol class="plan">
-            <li><b>До 30-го дня</b>Половина менеджерів називає ціну й&nbsp;дату старту просто на пробному уроці, решта працює як раніше. Відповідає керівник продажів.</li>
-            <li><b>До 60-го дня</b>Якщо в&nbsp;першій групі оплат більше, переходить увесь відділ. Запускаємо нагадування за добу й&nbsp;за годину до уроку.</li>
-            <li><b>До 90-го дня</b>Рахуємо, за скільки місяців окупився новий клієнт. CEO вирішує, чи додавати реклами.</li>
-          </ol>
-        </div>
-        <div class="sheet" id="sheet-4" role="tabpanel" aria-labelledby="ear-4" style="--c:var(--ink)">
-          <div class="sheet-t"><h3>Чого поки не робити</h3><p>Три рішення, які напрошуються першими. Тут кожне забрало&nbsp;б гроші.</p></div>
-          <ol class="stop">
-            <li><b>Додавати реклами</b>Нові заявки загубляться на тому самому кроці, що й&nbsp;старі.</li>
-            <li><b>Давати знижку 20%</b>Маржа тут 40%. Щоб заробити стільки ж, довелося б продавати вдвічі більше.</li>
-            <li><b>Міняти керівника продажів</b>Між пробним уроком і&nbsp;оплатою не було відповідального. Новий керівник прийде в&nbsp;ту саму діру.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-    <div class="acts desk-acts">
-      <a class="btn btn-d" href="/audyt-biznesu/" data-ev="desk_audit">Як проходить аудит</a>
-      <a class="lnk" href="/voronka/" data-ev="desk_funnel">Порахувати свою воронку</a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= формати ================= -->
-<section class="room room-white" id="formaty" data-tone="light" aria-labelledby="h-form">
-  <div class="wrap">
-    <div class="head"><h2 id="h-form">Чотири формати</h2></div>
-    <ul class="forms">
-      <li class="form form-1"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="9.0" cy="9.0" r="5.6" fill="#8FA2FF"/><circle cx="9.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="9.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="26.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="60.0" r="5.6" fill="#8FA2FF"/><circle cx="43.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="43.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="60.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="77.0" cy="111.0" r="5.6" fill="#8FA2FF"/><circle cx="94.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="43.0" r="5.6" fill="#8FA2FF"/><circle cx="94.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="94.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="9.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="26.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="43.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="60.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="77.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="94.0" r="5.6" fill="#14152B"/><circle cx="111.0" cy="111.0" r="5.6" fill="#14152B"/><circle cx="77" cy="43" r="17.5" fill="#fff"/><circle cx="77.0" cy="43.0" r="13.5" fill="#FF5A2B"/></svg><div><h3>Аудит бізнесу</h3><p>Звіряю фінансовий звіт, рекламні витрати й&nbsp;продажі в&nbsp;CRM, розмовляю з&nbsp;вами та&nbsp;керівниками напрямів. Показую, що гальмує зростання, і&nbsp;даю план на 90 днів.</p><p class="form-l"><a href="/audyt-biznesu/" data-ev="job_audit">Аудит бізнесу</a><a href="/audyt-viddilu-prodazhiv/" data-ev="job_sales_audit">Аудит відділу продажів</a></p></div><span class="form-k">З&nbsp;цього варто почати</span></li>
-      <li class="form"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60.0" cy="60.0" r="34.0" fill="#FF5A2B"/></svg><div><h3>Консультація</h3><p>Беремо одну задачу й&nbsp;доводимо її до рішення.</p></div></li>
-      <li class="form"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60.0" cy="16.0" r="11.5" fill="#FF5A2B"/><circle cx="94.4" cy="32.6" r="11.5" fill="#14152B"/><circle cx="102.9" cy="69.8" r="11.5" fill="#14152B"/><circle cx="79.1" cy="99.6" r="11.5" fill="#14152B"/><circle cx="40.9" cy="99.6" r="11.5" fill="#14152B"/><circle cx="17.1" cy="69.8" r="11.5" fill="#14152B"/><circle cx="25.6" cy="32.6" r="11.5" fill="#14152B"/><circle cx="60.0" cy="60.0" r="15.0" fill="#FFD93B"/></svg><div><h3>Стратегічна сесія</h3><p>Керівники домовляються про ціль, пріоритети й&nbsp;відповідальних. Домовленості фіксую письмово.</p><p class="form-l"><a href="/stratehichna-sesiia/" data-ev="job_session">Як проходить сесія</a></p></div></li>
-      <li class="form"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="16.0" cy="31.0" r="11.0" fill="#FF5A2B"/><circle cx="45.4" cy="31.0" r="11.0" fill="#14152B"/><circle cx="74.8" cy="31.0" r="11.0" fill="#14152B"/><circle cx="104.2" cy="31.0" r="11.0" fill="#14152B"/><circle cx="16.0" cy="60.4" r="11.0" fill="#FF5A2B"/><circle cx="45.4" cy="60.4" r="11.0" fill="#14152B"/><circle cx="74.8" cy="60.4" r="11.0" fill="#14152B"/><circle cx="104.2" cy="60.4" r="11.0" fill="#14152B"/><circle cx="16.0" cy="89.8" r="11.0" fill="#FF5A2B"/><circle cx="45.4" cy="89.8" r="11.0" fill="#14152B"/><circle cx="74.8" cy="89.8" r="11.0" fill="#14152B"/><circle cx="104.2" cy="89.8" r="11.0" fill="#14152B"/></svg><div><h3>Едвайзер</h3><p>Регулярно зустрічаємося вдвох і&nbsp;дивимося на цифри та&nbsp;рішення, які зараз перед вами.</p></div></li>
+      </li>
     </ul>
-    <div class="faq" id="pytannia">
-      <h3 class="faq-h">До першої розмови</h3>
-      <div class="qas">
-        <details class="qa"><summary>Кому я&nbsp;буду корисний?<i aria-hidden="true"></i></summary><p>Власникам, CEO й&nbsp;комерційним директорам. Найкраще знаю онлайн-освіту, але беруся й&nbsp;за інші галузі. Найбільше користі там, де є&nbsp;потік заявок, відділ продажів і&nbsp;дані про оплати.</p></details>
-        <details class="qa"><summary>Скільки це коштує?<i aria-hidden="true"></i></summary><p>Вартість залежить від формату й&nbsp;обсягу роботи. Назву її після першої розмови, коли зрозумію задачу.</p></details>
-        <details class="qa"><summary>Що підготувати?<i aria-hidden="true"></i></summary><p>Для першої розмови досить описати ситуацію. Для аудиту знадобляться знеособлені дані з&nbsp;CRM, звіт про доходи й&nbsp;витрати, бюджет маркетингу та&nbsp;план продажів за той самий період.</p></details>
-        <details class="qa"><summary>Хто впроваджує план?<i aria-hidden="true"></i></summary><p>Ваша команда. У&nbsp;кожного кроку в&nbsp;плані є&nbsp;відповідальний, строк і&nbsp;рішення наприкінці. Якщо треба, лишаюся поруч едвайзером: звіряємо цифри й&nbsp;рухаємо план далі.</p></details>
-      </div>
-    </div>
   </div>
 </section>
 
-<!-- ================= інструменти ================= -->
-<section class="room room-hot" id="instrumenty" data-tone="light" aria-labelledby="h-tools">
+<section class="room room-mist" id="pryklad" aria-labelledby="h-case">
   <div class="wrap">
     <div class="head">
-      <h2 id="h-tools">Потренуйтеся на чужих грошах</h2>
-      <p class="lead">Усе відкрите: без реєстрації й&nbsp;оплати.</p>
+      <h2 id="h-case">Конверсія впала з&nbsp;12% до&nbsp;9%. Кого звільняти?</h2>
+      <p class="lead">Маркетинг каже, що&nbsp;привів більше заявок. Продажі кажуть, що&nbsp;заявки погані. Рацію мають обидва відділи, тому дивимося на&nbsp;цифри.</p>
     </div>
-    <article class="sim">
-      <div class="sim-t">
-        <h3>Рік у&nbsp;кріслі CEO</h3>
-        <p>Ви керуєте онлайн-школою. Команда пише в&nbsp;чат, ви&nbsp;вирішуєте: реклама, знижки, найм, конфлікти. Вісім рішень, одна каса. Наприкінці побачите, яке з&nbsp;них коштувало найдорожче.</p>
-        <a class="btn btn-d btn-sun" href="/symuliator/" data-ev="sim_start">Сісти в&nbsp;крісло</a>
-      </div>
-      <div class="chat" aria-label="Перше рішення симулятора">
-        <div class="chat-h"><span>Січень</span><span class="chat-c">Каса: 2&nbsp;000&nbsp;000 грн</span></div>
-        <p class="msg"><b>Марта, засновниця</b>Хочу вдвічі більшу виручку до грудня. Подвоюємо рекламу?</p>
-        <ul class="ans">
-          <li><a href="/symuliator/?a=0" data-ev="sim_a0">Подвоюємо з&nbsp;понеділка</a></li>
-          <li><a href="/symuliator/?a=1" data-ev="sim_a1">Спершу порахую, скільки заявок витримає відділ</a></li>
-          <li><a href="/symuliator/?a=2" data-ev="sim_a2">Рекламу не чіпаю, лагодимо відповіді на заявки</a></li>
-        </ul>
-      </div>
-    </article>
-    <div class="tools2">
-      <a class="tool" href="/voronka/" data-ev="tools_funnel"><svg viewBox="0 0 120 84" aria-hidden="true"><circle cx="6.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="15.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="24.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="33.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="42.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="51.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="60.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="69.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="78.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="87.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="96.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="105.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="114.0" cy="8.0" r="3.7" fill="#14152B"/><circle cx="24.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="33.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="42.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="51.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="60.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="69.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="78.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="87.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="96.0" cy="25.0" r="3.7" fill="#14152B"/><circle cx="37.5" cy="42.0" r="3.7" fill="#14152B"/><circle cx="46.5" cy="42.0" r="3.7" fill="#14152B"/><circle cx="55.5" cy="42.0" r="3.7" fill="#14152B"/><circle cx="64.5" cy="42.0" r="3.7" fill="#14152B"/><circle cx="73.5" cy="42.0" r="3.7" fill="#14152B"/><circle cx="82.5" cy="42.0" r="3.7" fill="#14152B"/><circle cx="51.0" cy="59.0" r="3.7" fill="#14152B"/><circle cx="60.0" cy="59.0" r="3.7" fill="#14152B"/><circle cx="69.0" cy="59.0" r="3.7" fill="#14152B"/><circle cx="60.0" cy="76.0" r="6.5" fill="#FF5A2B"/></svg><h3>Ціна одного відсотка</h3><p>Розкладіть воронку по кроках і&nbsp;побачите, який лагодити першим і&nbsp;скільки він принесе.</p></a>
-      <a class="tool" href="/diagnostyka/" data-ev="tools_diag"><svg viewBox="0 0 120 84" aria-hidden="true"><circle cx="14.0" cy="74.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="74.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="74.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="74.0" r="4.6" fill="#14152B"/><circle cx="14.0" cy="61.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="61.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="61.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="61.0" r="4.6" fill="#14152B"/><circle cx="14.0" cy="48.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="48.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="48.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="48.0" r="4.6" fill="#14152B"/><circle cx="14.0" cy="35.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="35.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="35.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="35.0" r="4.6" fill="#14152B"/><circle cx="14.0" cy="22.0" r="4.6" fill="#14152B"/><circle cx="25.0" cy="22.0" r="4.6" fill="#14152B"/><circle cx="36.0" cy="22.0" r="4.6" fill="#14152B"/><circle cx="47.0" cy="22.0" r="4.6" fill="#14152B"/><circle cx="70.0" cy="74.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="74.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="74.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="74.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="61.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="61.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="61.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="61.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="48.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="48.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="48.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="48.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="35.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="35.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="35.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="35.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="22.0" r="4.6" fill="#2B4BFF"/><circle cx="81.0" cy="22.0" r="4.6" fill="#2B4BFF"/><circle cx="92.0" cy="22.0" r="4.6" fill="#2B4BFF"/><circle cx="103.0" cy="22.0" r="4.6" fill="#2B4BFF"/><circle cx="70.0" cy="9.0" r="4.6" fill="#FF5A2B"/><circle cx="81.0" cy="9.0" r="4.6" fill="#FF5A2B"/><circle cx="92.0" cy="9.0" r="4.6" fill="#FF5A2B"/><circle cx="103.0" cy="9.0" r="4.6" fill="#FF5A2B"/></svg><h3>Діагностика бізнесу</h3><p>Чотири числа покажуть, чи окупає перша покупка залучення клієнта.</p></a>
-      <a class="tool" href="/business/komanda/" data-ev="tools_team"><svg viewBox="0 0 120 84" aria-hidden="true"><circle cx="9.0" cy="14.0" r="4.7" fill="#14152B"/><circle cx="9.0" cy="33.0" r="4.7" fill="#14152B"/><circle cx="9.0" cy="52.0" r="4.7" fill="#14152B"/><circle cx="9.0" cy="71.0" r="4.7" fill="#14152B"/><circle cx="20.4" cy="14.0" r="4.7" fill="#14152B"/><circle cx="20.4" cy="33.0" r="4.7" fill="#14152B"/><circle cx="20.4" cy="52.0" r="4.7" fill="#14152B"/><circle cx="20.4" cy="71.0" r="4.7" fill="#14152B"/><circle cx="31.8" cy="14.0" r="4.7" fill="#14152B"/><circle cx="31.8" cy="33.0" r="4.7" fill="#14152B"/><circle cx="31.8" cy="52.0" r="4.7" fill="#14152B"/><circle cx="31.8" cy="71.0" r="4.7" fill="#14152B"/><circle cx="43.2" cy="14.0" r="4.7" fill="#14152B"/><circle cx="43.2" cy="33.0" r="4.7" fill="#FF5A2B"/><circle cx="43.2" cy="52.0" r="4.7" fill="#FF5A2B"/><circle cx="43.2" cy="71.0" r="4.7" fill="#14152B"/><circle cx="54.6" cy="14.0" r="4.7" fill="#14152B"/><circle cx="54.6" cy="33.0" r="4.7" fill="#14152B"/><circle cx="54.6" cy="52.0" r="4.7" fill="#14152B"/><circle cx="54.6" cy="71.0" r="4.7" fill="#14152B"/><circle cx="66.0" cy="14.0" r="4.7" fill="#14152B"/><circle cx="66.0" cy="33.0" r="4.7" fill="#14152B"/><circle cx="66.0" cy="52.0" r="4.7" fill="#FF5A2B"/><circle cx="66.0" cy="71.0" r="4.7" fill="#14152B"/><circle cx="77.4" cy="14.0" r="4.7" fill="#FF5A2B"/><circle cx="77.4" cy="33.0" r="4.7" fill="#14152B"/><circle cx="77.4" cy="52.0" r="4.7" fill="#14152B"/><circle cx="77.4" cy="71.0" r="4.7" fill="#14152B"/><circle cx="88.8" cy="14.0" r="4.7" fill="#14152B"/><circle cx="88.8" cy="33.0" r="4.7" fill="#14152B"/><circle cx="88.8" cy="52.0" r="4.7" fill="#14152B"/><circle cx="88.8" cy="71.0" r="4.7" fill="#14152B"/><circle cx="100.2" cy="14.0" r="4.7" fill="#14152B"/><circle cx="100.2" cy="33.0" r="4.7" fill="#FF5A2B"/><circle cx="100.2" cy="52.0" r="4.7" fill="#14152B"/><circle cx="100.2" cy="71.0" r="4.7" fill="#FF5A2B"/><circle cx="111.6" cy="14.0" r="4.7" fill="#14152B"/><circle cx="111.6" cy="33.0" r="4.7" fill="#14152B"/><circle cx="111.6" cy="52.0" r="4.7" fill="#14152B"/><circle cx="111.6" cy="71.0" r="4.7" fill="#14152B"/></svg><h3>Командний квіз</h3><p>Ті&nbsp;самі десять запитань усім керівникам. Звіт покаже, де ви&nbsp;розумієте цифри по-різному.</p></a>
+    <ol class="trio drop">
+      <li><svg viewBox="0 0 340 168" width="340" height="168" style="--k:0" aria-hidden="true"><text x="1" y="14">Було: 1&nbsp;000 заявок</text><circle cx="10" cy="34" r="8.4" fill="#14152B" style="--n:0"/><circle cx="10" cy="55" r="8.4" fill="#14152B" style="--n:0"/><circle cx="31" cy="34" r="8.4" fill="#14152B" style="--n:1"/><circle cx="31" cy="55" r="8.4" fill="#14152B" style="--n:1"/><circle cx="52" cy="34" r="8.4" fill="#14152B" style="--n:2"/><circle cx="52" cy="55" r="8.4" fill="#14152B" style="--n:2"/><circle cx="73" cy="34" r="8.4" fill="#14152B" style="--n:3"/><circle cx="73" cy="55" r="8.4" fill="#14152B" style="--n:3"/><circle cx="94" cy="34" r="8.4" fill="#14152B" style="--n:4"/><circle cx="94" cy="55" r="8.4" fill="#14152B" style="--n:4"/><circle cx="115" cy="34" r="8.4" fill="#14152B" style="--n:5"/><circle cx="115" cy="55" r="8.4" fill="#14152B" style="--n:5"/><circle cx="136" cy="34" r="8.4" fill="#14152B" style="--n:6"/><circle cx="136" cy="55" r="8.4" fill="#14152B" style="--n:6"/><circle cx="157" cy="34" r="8.4" fill="#14152B" style="--n:7"/><circle cx="157" cy="55" r="8.4" fill="#14152B" style="--n:7"/><circle cx="178" cy="34" r="8.4" fill="#14152B" style="--n:8"/><circle cx="178" cy="55" r="8.4" fill="#14152B" style="--n:8"/><circle cx="199" cy="34" r="8.4" fill="#14152B" style="--n:9"/><circle cx="199" cy="55" r="8.4" fill="#14152B" style="--n:9"/><text x="1" y="100">Стало: 1&nbsp;600 заявок</text><circle cx="10" cy="120" r="8.4" fill="#14152B" style="--n:6"/><circle cx="10" cy="141" r="8.4" fill="#14152B" style="--n:6"/><circle cx="31" cy="120" r="8.4" fill="#14152B" style="--n:7"/><circle cx="31" cy="141" r="8.4" fill="#14152B" style="--n:7"/><circle cx="52" cy="120" r="8.4" fill="#14152B" style="--n:8"/><circle cx="52" cy="141" r="8.4" fill="#14152B" style="--n:8"/><circle cx="73" cy="120" r="8.4" fill="#14152B" style="--n:9"/><circle cx="73" cy="141" r="8.4" fill="#14152B" style="--n:9"/><circle cx="94" cy="120" r="8.4" fill="#14152B" style="--n:10"/><circle cx="94" cy="141" r="8.4" fill="#14152B" style="--n:10"/><circle cx="115" cy="120" r="8.4" fill="#14152B" style="--n:11"/><circle cx="115" cy="141" r="8.4" fill="#14152B" style="--n:11"/><circle cx="136" cy="120" r="8.4" fill="#14152B" style="--n:12"/><circle cx="136" cy="141" r="8.4" fill="#14152B" style="--n:12"/><circle cx="157" cy="120" r="8.4" fill="#14152B" style="--n:13"/><circle cx="157" cy="141" r="8.4" fill="#14152B" style="--n:13"/><circle cx="178" cy="120" r="8.4" fill="#14152B" style="--n:14"/><circle cx="178" cy="141" r="8.4" fill="#14152B" style="--n:14"/><circle cx="199" cy="120" r="8.4" fill="#14152B" style="--n:15"/><circle cx="199" cy="141" r="8.4" fill="#14152B" style="--n:15"/><circle cx="220" cy="120" r="8.4" fill="#14152B" style="--n:16"/><circle cx="220" cy="141" r="8.4" fill="#14152B" style="--n:16"/><circle cx="241" cy="120" r="8.4" fill="#14152B" style="--n:17"/><circle cx="241" cy="141" r="8.4" fill="#14152B" style="--n:17"/><circle cx="262" cy="120" r="8.4" fill="#14152B" style="--n:18"/><circle cx="262" cy="141" r="8.4" fill="#14152B" style="--n:18"/><circle cx="283" cy="120" r="8.4" fill="#14152B" style="--n:19"/><circle cx="283" cy="141" r="8.4" fill="#14152B" style="--n:19"/><circle cx="304" cy="120" r="8.4" fill="#14152B" style="--n:20"/><circle cx="304" cy="141" r="8.4" fill="#14152B" style="--n:20"/><circle cx="325" cy="120" r="8.4" fill="#14152B" style="--n:21"/><circle cx="325" cy="141" r="8.4" fill="#14152B" style="--n:21"/></svg><h3>Заявок побільшало</h3><p>Раніше з&nbsp;1&nbsp;000 заявок купували 120 людей, тепер із&nbsp;1&nbsp;600 купують 144. Конверсія нижча, а&nbsp;продажів більше.</p></li>
+      <li><svg viewBox="0 0 340 168" width="340" height="168" style="--k:1" aria-hidden="true"><text x="1" y="14">Було: порівну</text><circle cx="10" cy="34" r="8.4" fill="#FF5A2B" style="--n:0"/><circle cx="10" cy="55" r="8.4" fill="#FF5A2B" style="--n:0"/><circle cx="31" cy="34" r="8.4" fill="#FF5A2B" style="--n:1"/><circle cx="31" cy="55" r="8.4" fill="#FF5A2B" style="--n:1"/><circle cx="52" cy="34" r="8.4" fill="#FF5A2B" style="--n:2"/><circle cx="52" cy="55" r="8.4" fill="#FF5A2B" style="--n:2"/><circle cx="73" cy="34" r="8.4" fill="#FF5A2B" style="--n:3"/><circle cx="73" cy="55" r="8.4" fill="#FF5A2B" style="--n:3"/><circle cx="94" cy="34" r="8.4" fill="#FF5A2B" style="--n:4"/><circle cx="94" cy="55" r="8.4" fill="#FF5A2B" style="--n:4"/><circle cx="115" cy="34" r="8.4" fill="#2B4BFF" style="--n:5"/><circle cx="115" cy="55" r="8.4" fill="#2B4BFF" style="--n:5"/><circle cx="136" cy="34" r="8.4" fill="#2B4BFF" style="--n:6"/><circle cx="136" cy="55" r="8.4" fill="#2B4BFF" style="--n:6"/><circle cx="157" cy="34" r="8.4" fill="#2B4BFF" style="--n:7"/><circle cx="157" cy="55" r="8.4" fill="#2B4BFF" style="--n:7"/><circle cx="178" cy="34" r="8.4" fill="#2B4BFF" style="--n:8"/><circle cx="178" cy="55" r="8.4" fill="#2B4BFF" style="--n:8"/><circle cx="199" cy="34" r="8.4" fill="#2B4BFF" style="--n:9"/><circle cx="199" cy="55" r="8.4" fill="#2B4BFF" style="--n:9"/><text x="1" y="100">Стало: 500 теплих, 1&nbsp;100 холодних</text><circle cx="10" cy="120" r="8.4" fill="#FF5A2B" style="--n:6"/><circle cx="10" cy="141" r="8.4" fill="#FF5A2B" style="--n:6"/><circle cx="31" cy="120" r="8.4" fill="#FF5A2B" style="--n:7"/><circle cx="31" cy="141" r="8.4" fill="#FF5A2B" style="--n:7"/><circle cx="52" cy="120" r="8.4" fill="#FF5A2B" style="--n:8"/><circle cx="52" cy="141" r="8.4" fill="#FF5A2B" style="--n:8"/><circle cx="73" cy="120" r="8.4" fill="#FF5A2B" style="--n:9"/><circle cx="73" cy="141" r="8.4" fill="#FF5A2B" style="--n:9"/><circle cx="94" cy="120" r="8.4" fill="#FF5A2B" style="--n:10"/><circle cx="94" cy="141" r="8.4" fill="#FF5A2B" style="--n:10"/><circle cx="115" cy="120" r="8.4" fill="#2B4BFF" style="--n:11"/><circle cx="115" cy="141" r="8.4" fill="#2B4BFF" style="--n:11"/><circle cx="136" cy="120" r="8.4" fill="#2B4BFF" style="--n:12"/><circle cx="136" cy="141" r="8.4" fill="#2B4BFF" style="--n:12"/><circle cx="157" cy="120" r="8.4" fill="#2B4BFF" style="--n:13"/><circle cx="157" cy="141" r="8.4" fill="#2B4BFF" style="--n:13"/><circle cx="178" cy="120" r="8.4" fill="#2B4BFF" style="--n:14"/><circle cx="178" cy="141" r="8.4" fill="#2B4BFF" style="--n:14"/><circle cx="199" cy="120" r="8.4" fill="#2B4BFF" style="--n:15"/><circle cx="199" cy="141" r="8.4" fill="#2B4BFF" style="--n:15"/><circle cx="220" cy="120" r="8.4" fill="#2B4BFF" style="--n:16"/><circle cx="220" cy="141" r="8.4" fill="#2B4BFF" style="--n:16"/><circle cx="241" cy="120" r="8.4" fill="#2B4BFF" style="--n:17"/><circle cx="241" cy="141" r="8.4" fill="#2B4BFF" style="--n:17"/><circle cx="262" cy="120" r="8.4" fill="#2B4BFF" style="--n:18"/><circle cx="262" cy="141" r="8.4" fill="#2B4BFF" style="--n:18"/><circle cx="283" cy="120" r="8.4" fill="#2B4BFF" style="--n:19"/><circle cx="283" cy="141" r="8.4" fill="#2B4BFF" style="--n:19"/><circle cx="304" cy="120" r="8.4" fill="#2B4BFF" style="--n:20"/><circle cx="304" cy="141" r="8.4" fill="#2B4BFF" style="--n:20"/><circle cx="325" cy="120" r="8.4" fill="#2B4BFF" style="--n:21"/><circle cx="325" cy="141" r="8.4" fill="#2B4BFF" style="--n:21"/></svg><h3>Люди купують, як&nbsp;і&nbsp;раніше</h3><p>Із <span class="nw"><i class="p" style="--c:var(--clay)"></i>теплих</span> заявок купують 20%, із <span class="nw"><i class="p" style="--c:var(--cobalt)"></i>холодних</span> 4%. Так було й&nbsp;до&nbsp;того. Просто холодних прийшло на&nbsp;600 більше.</p></li>
+      <li><svg viewBox="0 0 340 168" width="340" height="168" style="--k:2" aria-hidden="true"><text x="1" y="14">Реклама: 300&nbsp;000&nbsp;грн</text><circle cx="10" cy="34" r="8.4" fill="#14152B" style="--n:0"/><circle cx="10" cy="55" r="8.4" fill="#14152B" style="--n:0"/><circle cx="31" cy="34" r="8.4" fill="#14152B" style="--n:1"/><circle cx="31" cy="55" r="8.4" fill="#14152B" style="--n:1"/><circle cx="52" cy="34" r="8.4" fill="#14152B" style="--n:2"/><circle cx="52" cy="55" r="8.4" fill="#14152B" style="--n:2"/><circle cx="73" cy="34" r="8.4" fill="#14152B" style="--n:3"/><circle cx="73" cy="55" r="8.4" fill="#14152B" style="--n:3"/><circle cx="94" cy="34" r="8.4" fill="#14152B" style="--n:4"/><circle cx="94" cy="55" r="8.4" fill="#14152B" style="--n:4"/><circle cx="115" cy="34" r="8.4" fill="#14152B" style="--n:5"/><circle cx="115" cy="55" r="8.4" fill="#14152B" style="--n:5"/><circle cx="136" cy="34" r="8.4" fill="#14152B" style="--n:6"/><circle cx="136" cy="55" r="8.4" fill="#14152B" style="--n:6"/><circle cx="157" cy="34" r="8.4" fill="#14152B" style="--n:7"/><circle cx="157" cy="55" r="8.4" fill="#14152B" style="--n:7"/><circle cx="178" cy="34" r="8.4" fill="#14152B" style="--n:8"/><circle cx="178" cy="55" r="8.4" fill="#14152B" style="--n:8"/><circle cx="199" cy="34" r="8.4" fill="#14152B" style="--n:9"/><circle cx="199" cy="55" r="8.4" fill="#14152B" style="--n:9"/><circle cx="220" cy="34" r="8.4" fill="#14152B" style="--n:10"/><circle cx="220" cy="55" r="8.4" fill="#14152B" style="--n:10"/><circle cx="241" cy="34" r="8.4" fill="#14152B" style="--n:11"/><circle cx="241" cy="55" r="8.4" fill="#14152B" style="--n:11"/><circle cx="262" cy="34" r="8.4" fill="#14152B" style="--n:12"/><circle cx="262" cy="55" r="8.4" fill="#14152B" style="--n:12"/><circle cx="283" cy="34" r="8.4" fill="#14152B" style="--n:13"/><circle cx="283" cy="55" r="8.4" fill="#14152B" style="--n:13"/><circle cx="304" cy="34" r="8.4" fill="#14152B" style="--n:14"/><circle cx="304" cy="55" r="8.4" fill="#14152B" style="--n:14"/><text x="1" y="100">Маржа: 240&nbsp;000&nbsp;грн</text><circle cx="10" cy="120" r="8.4" fill="#FFD93B" style="--n:6"/><circle cx="10" cy="141" r="8.4" fill="#FFD93B" style="--n:6"/><circle cx="31" cy="120" r="8.4" fill="#FFD93B" style="--n:7"/><circle cx="31" cy="141" r="8.4" fill="#FFD93B" style="--n:7"/><circle cx="52" cy="120" r="8.4" fill="#FFD93B" style="--n:8"/><circle cx="52" cy="141" r="8.4" fill="#FFD93B" style="--n:8"/><circle cx="73" cy="120" r="8.4" fill="#FFD93B" style="--n:9"/><circle cx="73" cy="141" r="8.4" fill="#FFD93B" style="--n:9"/><circle cx="94" cy="120" r="8.4" fill="#FFD93B" style="--n:10"/><circle cx="94" cy="141" r="8.4" fill="#FFD93B" style="--n:10"/><circle cx="115" cy="120" r="8.4" fill="#FFD93B" style="--n:11"/><circle cx="115" cy="141" r="8.4" fill="#FFD93B" style="--n:11"/><circle cx="136" cy="120" r="8.4" fill="#FFD93B" style="--n:12"/><circle cx="136" cy="141" r="8.4" fill="#FFD93B" style="--n:12"/><circle cx="157" cy="120" r="8.4" fill="#FFD93B" style="--n:13"/><circle cx="157" cy="141" r="8.4" fill="#FFD93B" style="--n:13"/><circle cx="178" cy="120" r="8.4" fill="#FFD93B" style="--n:14"/><circle cx="178" cy="141" r="8.4" fill="#FFD93B" style="--n:14"/><circle cx="199" cy="120" r="8.4" fill="#FFD93B" style="--n:15"/><circle cx="199" cy="141" r="8.4" fill="#FFD93B" style="--n:15"/><circle cx="220" cy="120" r="8.4" fill="#FFD93B" style="--n:16"/><circle cx="220" cy="141" r="8.4" fill="#FFD93B" style="--n:16"/><circle cx="241" cy="120" r="8.4" fill="#FFD93B" style="--n:17"/><circle cx="241" cy="141" r="8.4" fill="#FFD93B" style="--n:17"/><circle cx="262" cy="120" r="7.2" fill="none" stroke="#FF5A2B" stroke-width="2.4" style="--n:18"/><circle cx="262" cy="141" r="7.2" fill="none" stroke="#FF5A2B" stroke-width="2.4" style="--n:18"/><circle cx="283" cy="120" r="7.2" fill="none" stroke="#FF5A2B" stroke-width="2.4" style="--n:19"/><circle cx="283" cy="141" r="7.2" fill="none" stroke="#FF5A2B" stroke-width="2.4" style="--n:19"/><circle cx="304" cy="120" r="7.2" fill="none" stroke="#FF5A2B" stroke-width="2.4" style="--n:20"/><circle cx="304" cy="141" r="7.2" fill="none" stroke="#FF5A2B" stroke-width="2.4" style="--n:20"/></svg><h3>А&nbsp;нові продажі збиткові</h3><p>24 додаткові продажі дали 240&nbsp;000&nbsp;грн маржі, а&nbsp;реклама для них коштувала 300&nbsp;000. Мінус 60&nbsp;000&nbsp;грн.</p></li>
+    </ol>
+    <div class="sum">
+      <p>Нікого. І&nbsp;реклами поки не&nbsp;додаємо: спершу рахуємо, чи&nbsp;закриють ці&nbsp;60&nbsp;000&nbsp;грн повторні покупки.</p>
+      <p><a class="btn btn-line" href="/rozbory/konversiia-vpala/" data-ev="case_full">Прочитати весь розбір</a></p>
     </div>
-    <div class="task" data-task data-nobar>
-      <div class="task-in">
-        <p class="k task-k">Задача <span data-task-n>1</span> з&nbsp;3</p>
-        <h3 class="task-q" id="tq"></h3>
-        <div class="task-o" role="group" aria-labelledby="tq"></div>
-        <div class="task-r" role="status" aria-live="polite" hidden></div>
-        <noscript><p>Задачі з&nbsp;розборами зібрані на <a href="/rozbory/">сторінці розборів</a>.</p></noscript>
-      </div>
-      <div class="task-l">
-        <h3>Розбори</h3>
-        <ul>
-          <li><a href="/rozbory/konversiia-vpala/" data-ev="tools_rozbir">Конверсія впала з&nbsp;12% до&nbsp;9%. Кого звільняти?</a></li>
-          <li><a href="/rozbory/tretii-kerivnyk/" data-ev="tools_rozbir">Третій керівник продажів за два роки. Кого шукати тепер?</a></li>
-          <li><a href="/rozbory/naikrashchyi-menedzher/" data-ev="tools_rozbir">Найкращий менеджер просить посаду керівника. Даєте?</a></li>
-          <li><a href="/rozbory/deshevi-zaiavky/" data-ev="tools_rozbir">Заявка подешевшала на 40%. Виписати маркетингу премію?</a></li>
-          <li><a href="/rozbory/znyzhka-20/" data-ev="tools_rozbir">Знижка 20% підняла продажі на 30%. Ми заробили більше?</a></li>
-        </ul>
-        <a class="all" href="/rozbory/" data-ev="tools_rozbory_all">Усі дев’ять розборів</a>
-      </div>
-    </div>
+    <p class="fine sum-f">Приклад навчальний, дані умовні.</p>
   </div>
 </section>
 
-<!-- ================= крім консалтингу ================= -->
-<section class="room" id="poza-rolliu" data-tone="light" aria-labelledby="h-club">
+<section class="room" id="pro-mene" aria-labelledby="h-exp">
   <div class="wrap">
-    <div class="head"><h2 id="h-club">Крім консалтингу</h2></div>
-    <div class="wins">
-      <article class="win win-club">
-        <svg class="ring" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110.0" cy="32.0" r="23.0" fill="#14152B"/><circle cx="165.2" cy="54.8" r="23.0" fill="#FF5A2B"/><circle cx="188.0" cy="110.0" r="23.0" fill="#14152B"/><circle cx="165.2" cy="165.2" r="23.0" fill="#14152B"/><circle cx="110.0" cy="188.0" r="23.0" fill="#14152B"/><circle cx="54.8" cy="165.2" r="23.0" fill="#14152B"/><circle cx="32.0" cy="110.0" r="23.0" fill="#14152B"/><circle cx="54.8" cy="54.8" r="23.0" fill="#14152B"/></svg>
-        <div><h3>Поза роллю</h3>
-        <p>Закрита група для керівників. Вісім людей вашого рівня, п’ять зустрічей онлайн. Розбираємо живі управлінські ситуації й&nbsp;говоримо про те, що не потрапляє у&nbsp;звіти.</p>
-        <a class="btn btn-d btn-hot" href="/" data-ev="win_club">Детальніше про групу</a></div>
-      </article>
-      <article class="win win-rynok">
-        <canvas class="mkt" data-market data-n="1678" data-c="430" aria-hidden="true"></canvas>
-        <div><h3>Ринок керівних вакансій</h3>
-        <p>Тут стільки крапок, скільки зараз відкритих оголошень на DOU, Djinni, work.ua і&nbsp;robota.ua: <b><span data-ry="n">1&nbsp;678</span></b>. Жовтим позначено C-suite, таких <b><span data-ry="c">430</span></b>. Перелік оновлюю щопонеділка.</p>
-        <a class="btn btn-d btn-sun" href="/rynok/" data-ev="win_rynok">Знайти вакансію</a></div>
-      </article>
-      <article class="win win-biz">
-        <div><h3>Мова бізнесу</h3>
-        <p>Квіз із 15 запитань про гроші, продажі, людей і&nbsp;стратегію. До нього є&nbsp;словник на 234 статті з&nbsp;прикладами на цифрах.</p>
-        <div class="acts"><a class="btn btn-d" href="/business/" data-ev="win_quiz">Пройти квіз</a><a class="btn btn-line" href="/business/dictionary/" data-ev="win_dict">Словник</a></div></div>
-        <ul class="terms" aria-label="Кілька статей словника"><li><a href="/business/cac/">CAC</a></li><li><a href="/business/strok-okupnosti/">Строк окупності</a></li><li><a href="/business/zakon-gudharta/">Закон Ґудгарта</a></li><li><a href="/business/kasovyi-rozryv/">Касовий розрив</a></li><li><a href="/business/bonusna-skhema/">Бонусна схема</a></li><li><a href="/business/yunit-ekonomika/">Юніт-економіка</a></li></ul>
-      </article>
+    <div class="head">
+      <h2 id="h-exp">Звідки я&nbsp;це&nbsp;знаю</h2>
     </div>
-  </div>
-</section>
-
-<!-- ================= про мене ================= -->
-<section class="room room-ink" id="pro-mene" data-tone="dark" aria-labelledby="h-about">
-  <div class="wrap about">
-    <figure class="face" data-face>
+    <ul class="exp" id="praktyka">
+      <li><p class="num">1&nbsp;500</p><p class="k">людей у&nbsp;команді продажів</p><p>Директор з&nbsp;продажів, EdTech-компанія. Три роки поспіль подвоював виручку, плинність скоротив утричі.</p></li>
+      <li><p class="num">$85&nbsp;млн</p><p class="k">річна виручка компанії, де&nbsp;я&nbsp;керував комерцією</p><p>Звів маркетинг і&nbsp;продажі в&nbsp;одне дерево метрик. За&nbsp;рік вартість залучення клієнта знизилася більш ніж на&nbsp;40%.</p></li>
+      <li><p class="num">×4</p><p class="k">виручка Neoversity за&nbsp;рік</p><p>Комерційний директор, згодом CEO онлайн-університету. Змінив склад команди й&nbsp;перебудував продаж від першого контакту до&nbsp;вступу.</p></li>
+    </ul>
+    <div class="bio">
       <img src="/host.webp" alt="Нікіта Конєв" width="768" height="1024" loading="lazy" decoding="async">
-      <canvas aria-hidden="true"></canvas>
-    </figure>
-    <div class="about-t">
-      <h2 id="h-about">Про мене</h2>
-      <p class="about-b">14 років я&nbsp;йшов одним шляхом: продажі, комерційний директор, CEO. Здавалося, що інакше не буває.</p>
-      <p>Останні два роки працював у&nbsp;Neoversity: прийшов комерційним директором, пішов із посади CEO. Пішов у&nbsp;вересні 2026-го, сам і&nbsp;в&nbsp;нікуди.</p>
-      <p>Відтоді працюю на себе: консультую бізнес, веду закриту групу для керівників і&nbsp;збираю відкриті дані про ринок керівних вакансій.</p>
-      <p class="glow">А&nbsp;ще придумав назву <b>«Сяйво»</b> для української національної мовної моделі. У&nbsp;«Дії» за неї віддали <a href="https://forbes.ua/news/ukraintsi-obrali-nazvu-dlya-natsionalnogo-shi-30032026-37568" rel="noopener" data-ev="about_siaivo">22&nbsp;601 голос</a>.</p>
-      <ol class="career" aria-label="Де я працював">
-        <li><span class="logo"><img src="/main/logos/neoversity.svg" alt="Neoversity" width="249" height="31" loading="lazy" decoding="async"></span><span>Комерційний директор, CEO</span></li>
-        <li><span class="logo logo-sq"><img src="/main/logos/like.png" alt="Like Центр" width="222" height="240" loading="lazy" decoding="async"></span><span>Комерційний директор</span></li>
-        <li><span class="logo"><img src="/main/logos/skyeng.svg" alt="Skyeng" width="147" height="23" loading="lazy" decoding="async"></span><span>Від керівника першої лінії до директора з&nbsp;продажів B2C</span></li>
-      </ol>
-      <a class="btn btn-white btn-d" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="about_linkedin">Уся кар’єра в&nbsp;LinkedIn</a>
+      <div class="bio-t">
+        <p class="lead">14 років я&nbsp;йшов одним шляхом: продажі, комерційний директор, CEO. Здавалося, що&nbsp;інакше не&nbsp;буває.</p>
+        <p>У&nbsp;вересні 2026-го пішов із&nbsp;посади CEO, сам і&nbsp;в&nbsp;нікуди. Відтоді працюю на&nbsp;себе: консультую бізнес, веду закриту групу для керівників і&nbsp;збираю відкриті дані про ринок керівних вакансій.</p>
+        <p>А&nbsp;ще&nbsp;придумав назву «Сяйво» для української національної мовної моделі. У&nbsp;«Дії» за&nbsp;неї віддали <a href="https://forbes.ua/news/ukraintsi-obrali-nazvu-dlya-natsionalnogo-shi-30032026-37568" rel="noopener" data-ev="about_siaivo">22&nbsp;601 голос</a>.</p>
+        <ul class="logos" aria-label="Де я працював">
+          <li><img src="/main/logos/neoversity.svg" alt="Neoversity" width="249" height="31" loading="lazy" decoding="async"></li>
+          <li><img class="sq" src="/main/logos/like.png" alt="Like Центр" width="222" height="240" loading="lazy" decoding="async"></li>
+          <li><img src="/main/logos/skyeng.svg" alt="Skyeng" width="147" height="23" loading="lazy" decoding="async"></li>
+        </ul>
+        <p><a class="lnk" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="about_linkedin">Уся кар’єра в&nbsp;LinkedIn</a></p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= контакт ================= -->
-<section class="room room-sun end" id="kontakt" data-tone="light" aria-labelledby="h-end">
+<section class="room room-sun end" id="kontakt" aria-labelledby="h-end">
   <div class="wrap end-in">
-    <div class="end-t">
-      <h2 id="h-end">Що&nbsp;ви зараз <span class="nw">вир<span class="i" style="--c:var(--clay)"><span>і</span></span>шуєте?</span></h2>
-      <p class="lead">Напишіть, хто ви&nbsp;і&nbsp;яке рішення зараз перед вами. Відповідаю сам. Після першої розмови скажу, чи&nbsp;можу допомогти, у&nbsp;якому форматі та&nbsp;скільки це коштуватиме.</p>
-    </div>
-    <form class="draft" data-draft data-nobar>
-      <fieldset>
-        <legend class="k">Що вас цікавить?</legend>
-        <div class="chips">
-          <label><input type="radio" name="t" value="Мене цікавить аудит бізнесу."><span>Аудит бізнесу</span></label>
-          <label><input type="radio" name="t" value="Мене цікавить аудит відділу продажів."><span>Аудит продажів</span></label>
-          <label><input type="radio" name="t" value="Мене цікавить консультація."><span>Консультація</span></label>
-          <label><input type="radio" name="t" value="Мене цікавить стратегічна сесія для команди."><span>Стратегічна сесія</span></label>
-          <label><input type="radio" name="t" value="Мене цікавить робота з едвайзером."><span>Едвайзер</span></label>
-          <label><input type="radio" name="t" value="Мене цікавить група «Поза роллю»."><span>Поза роллю</span></label>
-          <label><input type="radio" name="t" value="Не знаю, який формат мені підходить."><span>Порадьте самі</span></label>
-        </div>
-      </fieldset>
-      <label class="k" for="draft-s">Кілька слів про ситуацію</label>
-      <textarea id="draft-s" name="s" rows="4" placeholder="Наприклад: онлайн-школа, 40 людей, продажі стоять третій місяць"></textarea>
-      <p class="fine">Без назв клієнтів і&nbsp;закритих даних. Текст відкриється в&nbsp;Telegram чернеткою, ви&nbsp;зможете його змінити.</p>
+    <div>
+      <h2 id="h-end" class="drop">Що&nbsp;ви&nbsp;зараз <span class="nw">вир<span class="i"><span>і</span></span>шуєте?</span></h2>
+      <p class="lead">Напишіть, хто ви&nbsp;і&nbsp;яке рішення перед вами. Відповідаю сам. Після першої розмови скажу, чи&nbsp;можу допомогти, у&nbsp;якому форматі та&nbsp;скільки це&nbsp;коштуватиме.</p>
       <div class="acts">
-        <a class="btn btn-tg" href="https://t.me/konevkonev" rel="noopener" data-ev="contact_telegram" data-draft-tg><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Написати в&nbsp;Telegram</a>
+        <a class="btn" href="https://t.me/konevkonev" rel="noopener" data-ev="contact_telegram"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Написати в&nbsp;Telegram</a>
         <a class="btn btn-line" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="contact_linkedin"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>LinkedIn</a>
-        <button class="lnk" type="button" data-draft-copy data-ev="draft_copy" hidden>Скопіювати текст</button>
       </div>
-      <p class="fine">Ще не час писати? Нові розбори публікую в&nbsp;LinkedIn: <a href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" data-ev="contact_follow">стежити</a>.</p>
-    </form>
+    </div>
+    <div id="pytannia">
+      <details class="qa"><summary>Скільки це&nbsp;коштує?</summary><p>Вартість залежить від формату й&nbsp;обсягу роботи. Назву її&nbsp;після першої розмови, коли зрозумію задачу.</p></details>
+      <details class="qa"><summary>Кому я&nbsp;буду корисний?</summary><p>Власникам, CEO й&nbsp;комерційним директорам. Найбільше користі там, де&nbsp;є&nbsp;потік заявок, відділ продажів і&nbsp;дані про оплати.</p></details>
+      <details class="qa"><summary>Що&nbsp;підготувати?</summary><p>Для першої розмови досить описати ситуацію. Для аудиту знадобляться знеособлені дані з&nbsp;CRM, звіт про доходи й&nbsp;витрати, бюджет маркетингу та&nbsp;план продажів за&nbsp;той самий період.</p></details>
+      <details class="qa"><summary>Хто впроваджує план?</summary><p>Ваша команда. У&nbsp;кожного кроку в&nbsp;плані є&nbsp;відповідальний, строк і&nbsp;рішення наприкінці. Якщо треба, лишаюся поруч едвайзером: звіряємо цифри й&nbsp;рухаємо план далі.</p></details>
+    </div>
   </div>
 </section>
 
 </main>
-<footer class="foot" data-tone="dark">
+<footer class="foot">
   <div class="wrap">
-    <nav class="foot-nav" aria-label="Інші сторінки сайту">
-      <div><p>Консалтинг</p><a href="/audyt-biznesu/">Аудит бізнесу</a><a href="/audyt-viddilu-prodazhiv/">Аудит відділу продажів</a><a href="/stratehichna-sesiia/">Стратегічна сесія</a><a href="/rozbory/">Розбори</a></div>
-      <div><p>Інструменти</p><a href="/symuliator/">Рік у кріслі CEO</a><a href="/voronka/">Ціна одного відсотка</a><a href="/diagnostyka/">Діагностика бізнесу</a><a href="/business/komanda/">Командний квіз</a></div>
-      <div><p>Ще від мене</p><a href="/" data-ev="foot_club">Група «Поза роллю»</a><a href="/rynok/" data-ev="foot_rynok">Ринок керівних вакансій</a><a href="/business/" data-ev="foot_quiz">Квіз «Мова бізнесу»</a><a href="/business/dictionary/" data-ev="foot_dict">Словник бізнес-термінів</a></div>
-    </nav>
+    <section class="more" id="instrumenty" aria-labelledby="h-more">
+      <h2 id="h-more">Крім консалтингу</h2>
+      <ul>
+        <li id="poza-rolliu"><a href="/" data-ev="win_club"><b>Поза роллю</b><span>Закрита група: вісім керівників раз на два тижні розбирають рішення, які не винесеш у&nbsp;компанію.</span></a></li>
+        <li><a href="/rozbory/" data-ev="win_rozbory"><b>Розбори й&nbsp;інструменти</b><span>Шість ситуацій на цифрах, діагностика бізнесу і&nbsp;симулятор CEO.</span></a></li>
+        <li><a href="/rynok/" data-ev="win_rynok"><b>Ринок керівних вакансій</b><span><span data-ry="n">1&nbsp;678</span> оголошень із чотирьох сайтів в&nbsp;одному переліку. Оновлюю щопонеділка.</span></a></li>
+        <li><a href="/business/" data-ev="win_quiz"><b>Мова бізнесу</b><span>Квіз на 15 запитань і&nbsp;словник із 234 статей.</span></a></li>
+      </ul>
+    </section>
     <p class="foot-l"><span>ФОП Конєв Нікіта Сергійович, 2026</span><a href="/privacy.html">Політика конфіденційності</a><span>Сайт збирає знеособлену статистику відвідувань через Microsoft Clarity.</span></p>
   </div>
 </footer>
-<aside class="bar" aria-label="Написати Нікіті">
-  <a class="bar-main" href="https://t.me/konevkonev" rel="noopener" data-ev="bar_telegram"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Написати в Telegram</span></a>
-  <a class="bar-li" href="https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/" rel="noopener" aria-label="LinkedIn Нікіти Конєва" data-ev="bar_linkedin"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
-</aside>
 </body>
 </html>

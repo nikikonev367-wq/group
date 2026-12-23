@@ -4,11 +4,12 @@
     python3 tools/pages/build.py [РРРР-ММ-ДД]
 
 Звідки що береться:
-  tools/pages/home/*.html, *.css   розмітка і стилі головної
-  tools/pages/home.py              тексти ситуацій і піктограми головної
+  tools/pages/home/home.html       тексти й розмітка головної
+  tools/pages/home/*.css           base.css спільний для всіх сторінок, home.css лише для головної
+  tools/pages/home.py              малюнки з крапок для головної
   tools/pages/page.css             стилі решти сторінок
   tools/pages/content.py           тексти форматів, розборів та інструментів
-  main/*.js                        сцени з крапками, симулятор, калькулятори
+  main/*.js                        крапка першого екрана, симулятор, калькулятори
 
 Куди пише: головна йде за адресою consulting із tools/site.json (до 26 грудня 2026 це /main/, далі /),
 решта сторінок у свої теки, спільні стилі в /main/kit.css. Адреси й дати складає в tools/pages-manifest.json,
@@ -81,34 +82,36 @@ def header(at_home):
     <a class="top-name" href="{HOME}" aria-label="Нікіта Конєв, на головну">{LOGO}</a>
     <nav class="top-nav" aria-label="Розділи сайту">
       <a href="{b}#konsalting" data-ev="nav_consulting">Консалтинг</a>
-      <a href="{b}#praktyka" data-ev="nav_track">Досвід</a>
-      <a href="{b}#instrumenty" data-ev="nav_tools">Інструменти</a>
-      <a class="wide" href="{b}#poza-rolliu" data-ev="nav_club">Група</a>
-      <a href="{b}#pro-mene" data-ev="nav_about">Про мене</a>
+      <a href="{b}#pro-mene" data-ev="nav_track">Досвід</a>
+      <a href="/rozbory/" data-ev="nav_tools">Розбори</a>
+      <a href="{CLUB}" data-ev="nav_club">Група для керівників</a>
     </nav>
     <a class="btn top-cta" href="#kontakt" data-ev="nav_contact">Написати</a>
   </div>
 </header>'''
 
 
-def footer():
-    return f'''<footer class="foot" data-tone="dark">
+def footer(at_home=False):
+    n, _ = market()
+    more = f'''<section class="more" id="instrumenty" aria-labelledby="h-more">
+      <h2 id="h-more">Крім консалтингу</h2>
+      <ul>
+        <li id="poza-rolliu"><a href="{CLUB}" data-ev="win_club"><b>Поза роллю</b><span>Закрита група: вісім керівників раз на два тижні розбирають рішення, які не винесеш у&nbsp;компанію.</span></a></li>
+        <li><a href="/rozbory/" data-ev="win_rozbory"><b>Розбори й&nbsp;інструменти</b><span>Шість ситуацій на цифрах, діагностика бізнесу і&nbsp;симулятор CEO.</span></a></li>
+        <li><a href="/rynok/" data-ev="win_rynok"><b>Ринок керівних вакансій</b><span><span data-ry="n">{nb(n)}</span> оголошень із чотирьох сайтів в&nbsp;одному переліку. Оновлюю щопонеділка.</span></a></li>
+        <li><a href="/business/" data-ev="win_quiz"><b>Мова бізнесу</b><span>Квіз на 15 запитань і&nbsp;словник із 234 статей.</span></a></li>
+      </ul>
+    </section>''' if at_home else f'''<nav class="foot-nav" aria-label="Інші сторінки сайту">
+      <div><p>Консалтинг</p><a href="/audyt-biznesu/">Аудит бізнесу</a><a href="/audyt-viddilu-prodazhiv/">Аудит відділу продажів</a><a href="/stratehichna-sesiia/">Стратегічна сесія</a></div>
+      <div><p>Розбори й&nbsp;інструменти</p><a href="/rozbory/">Шість розборів</a><a href="/diagnostyka/">Діагностика бізнесу</a><a href="/symuliator/">Рік у&nbsp;кріслі CEO</a></div>
+      <div><p>Ще від мене</p><a href="{CLUB}" data-ev="foot_club">Група «Поза роллю»</a><a href="/rynok/" data-ev="foot_rynok">Ринок керівних вакансій</a><a href="/business/" data-ev="foot_quiz">Квіз і&nbsp;словник «Мова бізнесу»</a></div>
+    </nav>'''
+    return f'''<footer class="foot">
   <div class="wrap">
-    <nav class="foot-nav" aria-label="Інші сторінки сайту">
-      <div><p>Консалтинг</p><a href="/audyt-biznesu/">Аудит бізнесу</a><a href="/audyt-viddilu-prodazhiv/">Аудит відділу продажів</a><a href="/stratehichna-sesiia/">Стратегічна сесія</a><a href="/rozbory/">Розбори</a></div>
-      <div><p>Інструменти</p><a href="/symuliator/">Рік у кріслі CEO</a><a href="/voronka/">Ціна одного відсотка</a><a href="/diagnostyka/">Діагностика бізнесу</a><a href="/business/komanda/">Командний квіз</a></div>
-      <div><p>Ще від мене</p><a href="{CLUB}" data-ev="foot_club">Група «Поза роллю»</a><a href="/rynok/" data-ev="foot_rynok">Ринок керівних вакансій</a><a href="/business/" data-ev="foot_quiz">Квіз «Мова бізнесу»</a><a href="/business/dictionary/" data-ev="foot_dict">Словник бізнес-термінів</a></div>
-    </nav>
+    {more}
     <p class="foot-l"><span>ФОП Конєв Нікіта Сергійович, 2026</span><a href="/privacy.html">Політика конфіденційності</a><span>Сайт збирає знеособлену статистику відвідувань через Microsoft Clarity.</span></p>
   </div>
 </footer>'''
-
-
-def bar(href):
-    return f'''<aside class="bar" aria-label="Написати Нікіті">
-  <a class="bar-main" href="{href}" rel="noopener" data-ev="bar_telegram">{TG}<span>Написати в Telegram</span></a>
-  <a class="bar-li" href="{LI_URL}" rel="noopener" aria-label="LinkedIn Нікіти Конєва" data-ev="bar_linkedin">{LI}</a>
-</aside>'''
 
 
 def head(title, desc, url, theme, og_title, og_desc, og_img='og.jpg', og_type='website', extra=''):
@@ -146,12 +149,9 @@ ROZ = [
     ('konversiia-vpala', 'Конверсія впала з&nbsp;12% до&nbsp;9%. Кого звільняти?'),
     ('tretii-kerivnyk', 'Третій керівник продажів за два роки. Кого шукати тепер?'),
     ('naikrashchyi-menedzher', 'Найкращий менеджер просить посаду керівника. Даєте?'),
-    ('deshevi-zaiavky', 'Заявка подешевшала на 40%. Виписати маркетингу премію?'),
     ('znyzhka-20', 'Знижка 20% підняла продажі на 30%. Ми заробили більше?'),
-    ('pidniaty-tsinu', 'Піднімаємо ціну на 10%. Скільки клієнтів можна втратити?'),
     ('plan-85', 'План виконано на 85%. Слабка команда чи нереальний план?'),
     ('ltv-cac', 'LTV утричі більший за CAC, а&nbsp;грошей на рахунку немає'),
-    ('shche-piat-menedzheriv', 'Менеджери не встигають. Наймати ще п’ятьох?'),
 ]
 
 
@@ -161,14 +161,12 @@ def market():
 
 
 def build_home(lastmod):
-    n, c = market()
     url = SITE + HOME
     title = 'Консалтинг для власників бізнесу і CEO · Нікіта Конєв'
     desc = 'Аудит бізнесу, консультації, едвайзер і стратегічні сесії для власників, CEO та комерційних директорів. Нікіта Конєв: екс-CEO Neoversity, 14 років в EdTech.'
     ogt = 'Маркетинг каже одне, продажі кажуть інше. Розставляю крапки над «і»'
-    ogd = 'Нікіта Конєв, консалтинг для власників і CEO: аудит бізнесу, стратегія, економіка, продажі. Розбори, симулятор CEO і калькулятор воронки.'
-    body = home.body(dict(CLUB=CLUB, TG_URL=TG_URL, LI_URL=LI_URL, TG=TG, LI=LI, RY_N=str(n), RY_C=str(c),
-                          RY_NT=f'<span data-ry="n">{nb(n)}</span>', RY_CT=f'<span data-ry="c">{nb(c)}</span>', tg=tg, roz=ROZ))
+    ogd = 'Нікіта Конєв, консалтинг для власників і CEO: аудит бізнесу, стратегія, економіка, продажі.'
+    body = home.body(dict(CLUB=CLUB, TG_URL=TG_URL, LI_URL=LI_URL, TG=TG, LI=LI))
     css = css_min('\n'.join(home.src(x) for x in home.CSS_SHARED + home.CSS_HOME))
     faq = [(re.sub('<[^>]+>', '', q).replace('&nbsp;', ' '), re.sub('<[^>]+>', '', a).replace('&nbsp;', ' ')) for q, a in re.findall(r'<details class="qa"><summary>(.*?)</summary><p>(.*?)</p></details>', body, re.S)]
     assert len(faq) >= 3, 'Не знайдено запитань для розмітки FAQPage'
@@ -206,16 +204,16 @@ def build_home(lastmod):
 {ld(nodes)}
 {js('dots.js')}
 {js('home.js')}
+{js('ui.js')}
 </head>
-<body>
-<!-- Сторінку збирає tools/pages/build.py; правити тексти в tools/pages/home/ і tools/pages/home.py -->
+<body data-home>
+<!-- Сторінку збирає tools/pages/build.py; тексти лежать у tools/pages/home/home.html -->
 <a class="skip" href="#zmist">Перейти до змісту</a>
 {header(True)}
 <main id="zmist">
 {body}
 </main>
-{footer()}
-{bar(TG_URL)}
+{footer(True)}
 </body>
 </html>
 '''
@@ -240,7 +238,55 @@ def put(path, make, key=None):
     man[key] = {'hash': h, 'lastmod': date}
 
 
+# ============================================================ друга версія сторінки групи
+CLUB2 = '/grupa/'  # окрема адреса для порівняння; нинішня сторінка групи лишається за адресою club із tools/site.json
+FORM = 'https://tally.so/r/zE7A2g?button='
+
+
+def build_club():
+    url = SITE + CLUB2
+    title = 'Поза роллю: закрита група для керівників. Останні 2 місця'
+    desc = 'Вісім керівників, п’ять зустрічей онлайн із 7 січня. Розбираємо те, що не обговориш ні з командою, ні з власником. У пілотній групі лишилося 2 місця.'
+    body = home.body(dict(FORM=FORM, LI_URL=LI_URL, TG_ASK=tg('Добрий день, Нікіто! Хочу спитати про групу «Поза роллю».')), 'club.html')
+    css = css_min('\n'.join(home.src(x) for x in home.CSS_SHARED + ['club.css']))
+    return f'''<!doctype html>
+<html lang="uk">
+<head>
+{head(title, desc, url, '#DDE5FF', 'Керівників ніхто не онбордить. Тому збираємося самі', desc, 'og-grupa.jpg')}
+<meta name="robots" content="noindex">
+<script>if(window.CSS&&CSS.supports('height','1svh'))document.documentElement.className='js'</script>
+<style>
+{css}
+</style>
+{CLARITY}
+{js('ui.js')}
+{js('form.js')}
+</head>
+<body class="club">
+<!-- Сторінку збирає tools/pages/build.py; тексти лежать у tools/pages/home/club.html -->
+<a class="skip" href="#zmist">Перейти до змісту</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="top-name" href="{CLUB2}">Поза роллю</a>
+    <nav class="top-nav" aria-label="Розділи сторінки"><a href="#temy">Із чим приходять</a><a href="#format">Як це працює</a><a href="#sklad">Хто в&nbsp;групі</a><a href="#zaiavka">Ціна</a></nav>
+    <a class="btn top-cta" href="{FORM}v2-header" data-form data-ev="v2_apply_header">Залишити заявку</a>
+  </div>
+</header>
+<main id="zmist">
+{body}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-l"><span>Нікіта Конєв, 2026</span><a href="{HOME}" data-ev="v2_foot_consulting">Консалтинг для власників і&nbsp;CEO</a><a href="/oferta.html">Публічна оферта</a><a href="/privacy.html">Політика конфіденційності</a></p>
+  </div>
+</footer>
+</body>
+</html>
+'''
+
+
 put(HOME, build_home, 'home')
+wr(CLUB2.strip('/') + '/index.html', build_club())
 if os.path.exists(os.path.join(HERE, 'content.py')):
     import content  # noqa: E402
     content.build(sys.modules[__name__])

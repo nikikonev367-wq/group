@@ -159,6 +159,6 @@
   $('.mod-reset', form).addEventListener('click', function () { M.s.forEach(function (s) { v[s[0]] = s[5]; $('input[name="' + s[0] + '"]', form).value = s[5]; }); paint(false); this.hidden = true; });
   F.watch(cv); F.hover($('.mod-v', app)); paint(false);
   function fit() { if (F.size()) plot(M.f(v), true); }
-  if (w.ResizeObserver) new ResizeObserver(fit).observe(cv); else w.addEventListener('resize', function () { setTimeout(fit, 150); });
+  if (w.ResizeObserver) new ResizeObserver(function () { w.requestAnimationFrame(fit); }).observe(cv); else w.addEventListener('resize', function () { setTimeout(fit, 150); });
   w.__model = { M: M, MODELS: MODELS };
 })();

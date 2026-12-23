@@ -70,7 +70,7 @@
     $('.dg-ck', app).innerHTML = ck.map(function (c) { return '<li>' + c + '</li>'; }).join('');
     summary = 'Добрий день, Нікіто! Порахував у діагностиці: покупок ' + fmt(Z.o.sales) + ', з покупки лишається ' + grn(Z.mps) + ', залучення клієнта ' + grn(Z.cac) + ', після залучення ' + grn(Z.net) + '. Хочу розібрати.';
     $('[data-res-tg]', app).href = 'https://t.me/konevkonev?text=' + encodeURIComponent(summary.replace(/\u00a0/g, ' '));
-    live.innerHTML = '<b>' + (ok ? '+' + grn(Z.net) : '−' + grn(-Z.net)) + '</b> з кожного нового клієнта';
+    live.innerHTML = '<b>' + (ok ? '+' + grn(Z.net) : '−' + grn(-Z.net)) + '</b> з нового клієнта';
     out.hidden = live.hidden = false; plot(Z, false);
     if (user) ev(ok ? 'diag_result_ok' : 'diag_result_loss');
   }
@@ -104,6 +104,6 @@
   $('[data-copy]', app).addEventListener('click', function () { var b = this; try { navigator.clipboard.writeText(summary.replace(/\u00a0/g, ' ')).then(function () { b.textContent = 'Скопійовано'; setTimeout(function () { b.textContent = 'Скопіювати текст'; }, 1800); }); } catch (e) { } });
   F.watch(cv); F.hover($('.mod-v', app)); render(false);
   function fit() { if (F.size()) plot(calc(read('b_')), true); }
-  if (w.ResizeObserver) new ResizeObserver(fit).observe(cv); else w.addEventListener('resize', function () { setTimeout(fit, 150); });
+  if (w.ResizeObserver) new ResizeObserver(function () { w.requestAnimationFrame(fit); }).observe(cv); else w.addEventListener('resize', function () { setTimeout(fit, 150); });
   w.__diag = { calc: calc };
 })();

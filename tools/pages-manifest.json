@@ -1,70 +1,54 @@
 {
  "home": {
-  "hash": "cee6dc984fa8",
+  "hash": "e46c982c6bac",
   "lastmod": "2026-12-23"
  },
  "/audyt-biznesu/": {
-  "hash": "bbbae13b7918",
+  "hash": "65eb45bc8bc4",
   "lastmod": "2026-12-23"
  },
  "/audyt-viddilu-prodazhiv/": {
-  "hash": "2870799cb9a0",
+  "hash": "a8136c05e575",
   "lastmod": "2026-12-23"
  },
  "/stratehichna-sesiia/": {
-  "hash": "faa298f8bd0b",
+  "hash": "95cdfbf8171a",
   "lastmod": "2026-12-23"
  },
  "/rozbory/": {
-  "hash": "6c0ca7d9997d",
+  "hash": "1c67f740272c",
   "lastmod": "2026-12-23"
  },
  "/rozbory/konversiia-vpala/": {
-  "hash": "e5ea82bcaa42",
+  "hash": "8e29364eb2aa",
   "lastmod": "2026-12-23"
  },
  "/rozbory/tretii-kerivnyk/": {
-  "hash": "d8cad989d786",
+  "hash": "c43ca4e252d5",
   "lastmod": "2026-12-23"
  },
  "/rozbory/naikrashchyi-menedzher/": {
-  "hash": "b72edf6c0797",
-  "lastmod": "2026-12-23"
- },
- "/rozbory/deshevi-zaiavky/": {
-  "hash": "64f6372f621e",
+  "hash": "89f2e608c250",
   "lastmod": "2026-12-23"
  },
  "/rozbory/znyzhka-20/": {
-  "hash": "29af53085fe9",
-  "lastmod": "2026-12-23"
- },
- "/rozbory/pidniaty-tsinu/": {
-  "hash": "ff4dbdd42760",
+  "hash": "25575df51bfb",
   "lastmod": "2026-12-23"
  },
  "/rozbory/plan-85/": {
-  "hash": "26f47dee6e45",
+  "hash": "0171f50e4992",
   "lastmod": "2026-12-23"
  },
  "/rozbory/ltv-cac/": {
-  "hash": "49fef48c2e57",
-  "lastmod": "2026-12-23"
- },
- "/rozbory/shche-piat-menedzheriv/": {
-  "hash": "8236ca8a18b9",
-  "lastmod": "2026-12-23"
- },
- "/voronka/": {
-  "hash": "227af5f39c5b",
+  "hash": "5a39ffbca2a5",
   "lastmod": "2026-12-23"
  },
  "/diagnostyka/": {
-  "hash": "06c7552b45f6",
+  "hash": "3dd9821df9a0",
   "lastmod": "2026-12-23"
  },
  "/symuliator/": {
-  "hash": "3cba92eb6664",
+  "hash": "0fb2028b4f14",
   "lastmod": "2026-12-23"
  }
 }
