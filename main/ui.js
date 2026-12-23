@@ -9,8 +9,11 @@
 
   /* Шапка бере колір першого екрана, а нижче стає білою з лінією */
   var top = d.querySelector('.top'), hero = d.querySelector('[data-hero]');
-  function head() { top.classList.toggle('white', w.pageYOffset > (hero ? hero.offsetHeight - 30 : 8)); }
+  function head() { top.classList.toggle('white', hero ? hero.getBoundingClientRect().bottom < top.offsetHeight + 6 : w.pageYOffset > 8); }
   if (top) { head(); w.addEventListener('scroll', head, { passive: true }); w.addEventListener('resize', head); }
+
+  var tape = d.querySelector('.tape');
+  if (tape) tape.addEventListener('click', function () { tape.classList.toggle('hold'); });
 
   /* Крапка падає на своє місце, коли заголовок з'являється на екрані */
   var drops = all('.drop');

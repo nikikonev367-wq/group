@@ -269,7 +269,7 @@
       '<button class="btn btn-line" type="button" data-share>Скопіювати результат</button><a class="lnk" href="/symuliator/" data-again>Почати спочатку</a></div>' +
       '<p class="fine">Модель навчальна: коефіцієнти підібрані так, щоб показати зв’язки між рішеннями. Ваш бізнес рахуємо на ваших даних.</p>';
     res.innerHTML = html; wrapRes.hidden = false; app.classList.add('over'); d.documentElement.classList.remove('playing');
-    $('[data-share]', res).addEventListener('click', function () { var b = this, t = 'Мій рік у кріслі CEO: ' + mln(r.cash).replace(/\u00a0/g, ' ') + ' на рахунку, збіглося ' + hits + ' рішень із 8. Спробуйте свій: ' + link; try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Скопійовано'; setTimeout(function () { b.textContent = 'Скопіювати результат'; }, 1800); }); } catch (e) { } ev('sim_share'); });
+    $('[data-share]', res).addEventListener('click', function () { var b = this, t = 'Мій рік у кріслі CEO: ' + mln(r.cash).replace(/\u00a0/g, ' ') + ' на рахунку, ' + hits + ' ' + plural(hits, ['рішення', 'рішення', 'рішень']) + ' із 8 найкращі. Спробуйте свій: ' + link; try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Скопійовано'; setTimeout(function () { b.textContent = 'Скопіювати результат'; }, 1800); }); } catch (e) { } ev('sim_share'); });
     if (!shared) { ev('sim_done'); ev(r.cash < 0 ? 'sim_debt' : r.cash > 6000 ? 'sim_strong' : 'sim_ok'); }
     var t = $('h2', res); t.focus({ preventScroll: true }); w.scrollTo({ top: wrapRes.getBoundingClientRect().top + w.pageYOffset - 10, behavior: still ? 'auto' : 'smooth' });
   }

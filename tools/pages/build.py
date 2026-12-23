@@ -71,6 +71,7 @@ def nb(n):
 CLARITY = '<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zlxqmkfcxn");</script>'
 TG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>'
 LI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>'
+TAPE = ('<span>Можливо, ця сторінка принесе вашому бізнесу ікси</span><i>×</i><span>А&nbsp;можливо, просто добру розмову</span><i>×</i>') * 8  # парна кількість: рядок зсувається рівно на половину
 NAME = '<span class="i" style="--c:var(--clay)"><span>і</span></span>'
 LOGO = f'Н{NAME}к{NAME.replace("--clay", "--cobalt")}та Конєв'
 
@@ -83,7 +84,7 @@ def header(at_home):
     <nav class="top-nav" aria-label="Розділи сайту">
       <a href="{b}#konsalting" data-ev="nav_consulting">Консалтинг</a>
       <a href="{b}#pro-mene" data-ev="nav_track">Досвід</a>
-      <a href="/rozbory/" data-ev="nav_tools">Розбори</a>
+      <a href="{'#instrumenty' if at_home else '/rozbory/'}" data-ev="nav_tools">Інструменти</a>
       <a href="{CLUB}" data-ev="nav_club">Група для керівників</a>
     </nav>
     <a class="btn top-cta" href="#kontakt" data-ev="nav_contact">Написати</a>
@@ -93,11 +94,10 @@ def header(at_home):
 
 def footer(at_home=False):
     n, _ = market()
-    more = f'''<section class="more" id="instrumenty" aria-labelledby="h-more">
+    more = f'''<section class="more" aria-labelledby="h-more">
       <h2 id="h-more">Крім консалтингу</h2>
       <ul>
         <li id="poza-rolliu"><a href="{CLUB}" data-ev="win_club"><b>Поза роллю</b><span>Закрита група: вісім керівників раз на два тижні розбирають рішення, які не винесеш у&nbsp;компанію.</span></a></li>
-        <li><a href="/rozbory/" data-ev="win_rozbory"><b>Розбори й&nbsp;інструменти</b><span>Шість ситуацій на цифрах, діагностика бізнесу і&nbsp;симулятор CEO.</span></a></li>
         <li><a href="/rynok/" data-ev="win_rynok"><b>Ринок керівних вакансій</b><span><span data-ry="n">{nb(n)}</span> оголошень із чотирьох сайтів в&nbsp;одному переліку. Оновлюю щопонеділка.</span></a></li>
         <li><a href="/business/" data-ev="win_quiz"><b>Мова бізнесу</b><span>Квіз на 15 запитань і&nbsp;словник із 234 статей.</span></a></li>
       </ul>
@@ -195,7 +195,7 @@ def build_home(lastmod):
     return f'''<!doctype html>
 <html lang="uk">
 <head>
-{head(title, desc, url, '#FFD93B', ogt, ogd)}
+{head(title, desc, url, '#14152B', ogt, ogd)}
 <script>if(window.CSS&&CSS.supports('height','1svh'))document.documentElement.className='js'</script>
 <style>
 {css}
@@ -209,6 +209,7 @@ def build_home(lastmod):
 <body data-home>
 <!-- Сторінку збирає tools/pages/build.py; тексти лежать у tools/pages/home/home.html -->
 <a class="skip" href="#zmist">Перейти до змісту</a>
+<div class="tape"><p class="tape-s">Можливо, ця сторінка принесе вашому бізнесу ікси. А&nbsp;можливо, просто добру розмову.</p><div class="tape-run" aria-hidden="true">{TAPE}</div></div>
 {header(True)}
 <main id="zmist">
 {body}
