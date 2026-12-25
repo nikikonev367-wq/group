@@ -163,6 +163,66 @@ fresh.filter(t => short(t)).forEach(t => { if (!claim(t, short(t)) && !claim(t, 
 const slug = id => manifest.terms[id].slug;
 const href = id => BASE + slug(id) + '/';
 
+/* ── розгорнуті статті й власні заголовки ── */
+// tools/dictionary-titles.json: власні title, description і підпис першого рядка («Хто це») за адресою статті.
+// tools/dictionary-deep/<адреса статті>.md: розгорнутий текст, який стоїть під коротким визначенням.
+// Розмітка в .md: «## заголовок», абзаци, списки «- » і «1. », таблиці «| а | б |» (перший рядок — шапка),
+// **жирний**, посилання [текст](term:адреса-статті) на статтю словника і [текст](/шлях/) на сторінку сайту.
+// Невідома адреса в посиланні зупиняє збирання: так у текстах не лишається битих посилань.
+const SLUG2ID = Object.fromEntries(TERMS.map(t => [slug(t.id), t.id]));
+const TITLES = fs.existsSync(path.join(ROOT, 'tools/dictionary-titles.json')) ? JSON.parse(read('tools/dictionary-titles.json')) : {};
+for (const [k, v] of Object.entries(TITLES)) {
+  if (!SLUG2ID[k]) throw new Error('dictionary-titles.json: немає статті з адресою ' + k);
+  if (v.title && v.title.length > 75) throw new Error(`dictionary-titles.json: title довший за 75 знаків (${k})`);
+  if (v.desc && v.desc.length > 170) throw new Error(`dictionary-titles.json: description довший за 170 знаків (${k})`);
+}
+function deepHtml(src, self) {
+  const inline = s => esc(s)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, to) => {
+      if (to.startsWith('term:')) {
+        const sl = to.slice(5);
+        if (!SLUG2ID[sl]) throw new Error(`dictionary-deep/${self}.md: немає статті ${sl}`);
+        if (sl === self) throw new Error(`dictionary-deep/${self}.md: стаття посилається сама на себе`);
+        return `<a href="${BASE}${sl}/">${text}</a>`;
+      }
+      if (to.startsWith('/')) {
+        if (!fs.existsSync(path.join(ROOT, to.split('#')[0], 'index.html'))) throw new Error(`dictionary-deep/${self}.md: немає сторінки ${to}`);
+        return `<a href="${to}" data-ev="term_deep_link">${text}</a>`;
+      }
+      throw new Error(`dictionary-deep/${self}.md: незрозуміле посилання ${to}`);
+    })
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  const out = []; let para = [], list = null, table = null;
+  const flush = () => {
+    if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; }
+    if (list) { out.push(`<${list.tag}>${list.items.map(i => `<li>${inline(i)}</li>`).join('')}</${list.tag}>`); list = null; }
+    if (table) {
+      const [headRow, ...rows] = table;
+      if (rows.some(r => r.length !== headRow.length)) throw new Error(`dictionary-deep/${self}.md: у таблиці різна кількість колонок`);
+      out.push(`<div class="tw"><table><thead><tr>${headRow.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      table = null;
+    }
+  };
+  for (const raw of src.split('\n')) {
+    const line = raw.trim(); let m;
+    if (!line) flush();
+    else if ((m = line.match(/^## (.+)/))) { flush(); out.push(`<h2>${inline(m[1])}</h2>`); }
+    else if ((m = line.match(/^- (.+)/))) { if (!list || list.tag !== 'ul') { flush(); list = { tag: 'ul', items: [] }; } list.items.push(m[1]); }
+    else if ((m = line.match(/^\d+\. (.+)/))) { if (!list || list.tag !== 'ol') { flush(); list = { tag: 'ol', items: [] }; } list.items.push(m[1]); }
+    else if (line.startsWith('|')) { if (!table) { flush(); table = []; } table.push(line.replace(/^\||\|$/g, '').split('|').map(c => c.trim())); }
+    else { if (list || table) flush(); para.push(line); }
+  }
+  flush();
+  return out.join('\n');
+}
+const DEEP = {};
+const DEEP_DIR = path.join(ROOT, 'tools/dictionary-deep');
+if (fs.existsSync(DEEP_DIR)) for (const f of fs.readdirSync(DEEP_DIR).filter(f => f.endsWith('.md')).sort()) {
+  const sl = f.slice(0, -3);
+  if (!SLUG2ID[sl]) throw new Error('dictionary-deep: немає статті з адресою ' + sl);
+  DEEP[sl] = deepHtml(fs.readFileSync(path.join(DEEP_DIR, f), 'utf8'), sl);
+}
+
 /* ── запитання квізу до статті ── */
 const qFor = id => {
   const c = QUIZ.map((q, i) => ({ q, i })).filter(x => x.q.t.includes(id));
@@ -214,10 +274,11 @@ const footer = `<footer><div class="wrap">${footerInner}</div></footer>
 function termPage(t, lastmod) {
   const tp = TOPICS[t.tp], i = ORDER.indexOf(t.id), prev = T[ORDER[i - 1]], next = T[ORDER[i + 1]], sib = tp.t.filter(x => x !== t.id).map(x => T[x]);
   const url = SITE + href(t.id), ex = t.k ? 'кейс' : 'приклад';
-  const base = t.n.includes(':') ? `${t.n} — що це, ${ex} і типова помилка` : `${t.n}: що це, ${ex} і типова помилка`;
+  const own = TITLES[slug(t.id)] || {}, deep = DEEP[slug(t.id)];
+  const base = own.title || (t.n.includes(':') ? `${t.n} — що це, ${ex} і типова помилка` : `${t.n}: що це, ${ex} і типова помилка`);
   const title = (base + ' · ' + BRAND).length <= 70 ? base + ' · ' + BRAND : base;
   const tail = ` ${t.k ? 'Кейс' : 'Приклад'}, як це застосовують у роботі, і типова помилка.`;
-  const desc = (t.w + tail).length <= 165 ? t.w + tail : t.w.length <= 165 ? t.w : t.w.slice(0, 160).replace(/\s+\S*$/, '') + '…';
+  const desc = own.desc || ((t.w + tail).length <= 165 ? t.w + tail : t.w.length <= 165 ? t.w : t.w.slice(0, 160).replace(/\s+\S*$/, '') + '…');
   const q = qFor(t.id);
   const graph = [
     { '@type': 'WebPage', '@id': url, url, name: base, description: desc, inLanguage: 'uk', isPartOf: { '@id': webSite['@id'] }, author: { '@id': person['@id'] }, dateModified: lastmod, mainEntity: { '@id': url + '#term' }, breadcrumb: { '@id': url + '#crumbs' } },
@@ -234,18 +295,21 @@ function termPage(t, lastmod) {
   <div class="small">У словнику:</div><div class="links">${q.t.filter(x => x !== t.id).map(x => `<a class="chip" href="${href(x)}">${esc(T[x].n)}</a>`).join('')}</div>` : ''}
   <div class="row"><a class="btn" href="${BASE}" data-ev="term_cta_quiz_after">Пройти квіз: ${QUIZ_LEN} ${pl(QUIZ_LEN, ['запитання', 'запитання', 'запитань'])}, 6 хвилин</a></div></div>
 </section>` : '';
-  return `${head({ title, desc, url, ogTitle: base, ogDesc: t.w, graph })}
+  return `${head({ title, desc, url, ogTitle: base, ogDesc: own.desc || t.w, graph })}
 <body data-term="${esc(t.id)}">
 ${top}
 <main><div class="wrap">
 <article>
   <nav class="crumbs" aria-label="Шлях"><a href="${DICT}">Словник</a> / <a href="${DICT}#z-${t.z}">${esc(ZONES[t.z])}</a> / ${esc(tp.n)}</nav>
   <h1 class="th">${esc(t.n)}</h1>${t.e ? `<p class="en">${esc(t.e)}</p>` : ''}
-  <dl><div class="lead1"><dt>Що це</dt><dd>${esc(t.w)}</dd></div>
+  <dl><div class="lead1"><dt>${esc(own.what || 'Що це')}</dt><dd>${esc(t.w)}</dd></div>
   <div><dt>${t.k ? 'Кейс' : 'Приклад'}</dt><dd>${esc(t.x)}</dd></div>
   <div><dt>У роботі</dt><dd>${esc(t.j)}</dd></div>
   <div><dt>Типова помилка</dt><dd>${esc(t.m)}</dd></div>
-  ${t.s ? `<div><dt>Джерело</dt><dd class="small">${t.s[1] ? `<a href="${esc(t.s[1])}" target="_blank" rel="noopener">${esc(t.s[0])}</a>` : esc(t.s[0])}</dd></div>` : ''}</dl>
+  ${t.s ? `<div><dt>Джерело</dt><dd class="small">${t.s[1] ? `<a href="${esc(t.s[1])}" target="_blank" rel="noopener">${esc(t.s[0])}</a>` : esc(t.s[0])}</dd></div>` : ''}</dl>${deep ? `
+  <div class="deep">
+${deep}
+  </div>` : ''}
 </article>${quiz}
 ${sib.length ? `<section class="sib"><h2>Поруч у темі «${esc(tp.n)}»</h2>${sib.map(s => `<a class="hit" href="${href(s.id)}"><b>${esc(s.n)}</b><span>${esc(firstSentence(s))}</span></a>`).join('')}</section>` : ''}
 <aside class="author"><span class="small">Автор словника</span><p><b>Нікіта Конєв.</b> Екс-CEO Neoversity, 14 років в EdTech. Консультую власників і CEO: <a href="/audyt-biznesu/" data-ev="term_author_audit">аудит бізнесу</a> та <a href="${HOME}" data-ev="term_author_main">інші формати</a>. Свої цифри можна порахувати в <a href="/diagnostyka/" data-ev="term_author_diag">діагностиці бізнесу</a>.</p></aside>
@@ -298,6 +362,19 @@ a.brand,a.tab{text-decoration:none;display:inline-flex;align-items:center}
 .selfq{margin-top:40px;padding-top:22px;border-top:2px solid var(--ink)}
 .selfq .why[hidden]{display:none}.selfq .why .links{margin-bottom:4px}
 .sib{margin-top:40px}.sib h2{font:500 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.deep{margin-top:8px}
+.deep h2{font:700 clamp(22px,4.6vw,27px)/1.2 var(--serif);margin:34px 0 12px}
+.deep p,.deep li{font-size:18px}
+.deep p,.deep ul,.deep ol{max-width:40em}
+.deep p{margin:0 0 14px}
+.deep ul,.deep ol{margin:0 0 16px;padding-left:1.25em}
+.deep li{margin-bottom:6px}
+.deep .tw{overflow-x:auto;margin:4px 0 18px}
+.deep table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.4}
+.deep th,.deep td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+.deep th:last-child,.deep td:last-child{padding-right:0}
+.deep th{font:640 14px/1.3 var(--body);color:var(--ink2);border-bottom:2px solid var(--ink)}
+@media (max-width:560px){.deep p,.deep li{font-size:17px}.deep table{font-size:15px}.deep th,.deep td{padding-right:12px}}
 `;
 const pageJs = `/* статичні сторінки словника: зібрано tools/build-dictionary.mjs */
 (function(){
