@@ -1,0 +1,102 @@
+{
+ "pages": {
+  "/audyt-viddilu-prodazhiv/": {
+   "kicker": "Формат роботи",
+   "note": "Рахую воронку по кроках у грошах і показую, який крок лагодити першим. На виході гіпотези з метриками і план на 90 днів.",
+   "ev": "term_service"
+  },
+  "/audyt-biznesu/": {
+   "kicker": "Формат роботи",
+   "note": "Звіряю фінансовий звіт, рекламні витрати й продажі в CRM і показую, де бізнес втрачає гроші. На виході план на 90 днів.",
+   "ev": "term_service"
+  },
+  "/stratehichna-sesiia/": {
+   "kicker": "Формат роботи",
+   "note": "Керівники домовляються про ціль, пріоритети й відповідальних. Домовленості фіксую письмово.",
+   "ev": "term_service"
+  },
+  "/diagnostyka/": {
+   "kicker": "Інструмент",
+   "note": "Чотири числа за місяць покажуть, чи окупає перша покупка залучення клієнта. П’ять хвилин, без реєстрації.",
+   "ev": "term_tool"
+  }
+ },
+ "terms": {
+  "konversiia": ["/rozbory/konversiia-vpala/", "/audyt-viddilu-prodazhiv/"],
+  "voronka-prodazhiv": ["/rozbory/konversiia-vpala/", "/audyt-viddilu-prodazhiv/"],
+  "cpl": ["/rozbory/konversiia-vpala/"],
+  "tsilovyi-lid": ["/rozbory/konversiia-vpala/"],
+  "roi-i-romi": ["/rozbory/konversiia-vpala/", "/diagnostyka/"],
+
+  "znyzhka-i-marzha": ["/rozbory/znyzhka-20/"],
+  "natsinka-i-marzha": ["/rozbory/znyzhka-20/"],
+  "bazovyi-i-dodatkovyi-obsiah": ["/rozbory/znyzhka-20/"],
+  "tochka-bezzbytkovosti": ["/rozbory/znyzhka-20/"],
+  "elastychnist-popytu": ["/rozbory/znyzhka-20/"],
+  "marzhynalnyi-prybutok": ["/rozbory/znyzhka-20/", "/audyt-biznesu/"],
+
+  "plan-prodazhiv-i-kvota": ["/rozbory/plan-85/", "/audyt-viddilu-prodazhiv/"],
+  "pokryttia-planu-uhodamy-v-roboti": ["/rozbory/plan-85/", "/audyt-viddilu-prodazhiv/"],
+  "biudzhet-i-plan-fakt": ["/rozbory/plan-85/"],
+  "tochnist-prohnozu-prodazhiv": ["/rozbory/plan-85/"],
+  "serednii-chek": ["/rozbory/plan-85/"],
+  "kpi": ["/rozbory/plan-85/"],
+
+  "ltv": ["/rozbory/ltv-cac/"],
+  "ltv-cac-i-strok-okupnosti": ["/rozbory/ltv-cac/", "/diagnostyka/"],
+  "cac": ["/rozbory/ltv-cac/", "/diagnostyka/"],
+  "strok-okupnosti": ["/rozbory/ltv-cac/", "/diagnostyka/"],
+  "yunit-ekonomika": ["/rozbory/ltv-cac/", "/diagnostyka/"],
+  "kasovyi-rozryv": ["/rozbory/ltv-cac/"],
+  "burn-rate-i-runway": ["/rozbory/ltv-cac/"],
+  "prybutok-i-rukh-hroshei": ["/rozbory/ltv-cac/", "/audyt-biznesu/"],
+  "chystyi-prybutok": ["/rozbory/ltv-cac/", "/audyt-biznesu/"],
+
+  "bonusna-skhema": ["/rozbory/tretii-kerivnyk/", "/audyt-viddilu-prodazhiv/"],
+  "delehuvannia": ["/rozbory/tretii-kerivnyk/"],
+  "mikromenedzhment": ["/rozbory/tretii-kerivnyk/"],
+  "profil-posady": ["/rozbory/tretii-kerivnyk/"],
+  "matrytsia-vidpovidalnosti": ["/rozbory/tretii-kerivnyk/"],
+  "plynnist-i-vartist-zaminy": ["/rozbory/tretii-kerivnyk/"],
+  "vykhid-vlasnyka-z-operatsiinoho-keruvannia": ["/rozbory/tretii-kerivnyk/"],
+
+  "ekspertna-y-upravlinska-hilky": ["/rozbory/naikrashchyi-menedzher/"],
+  "timlid": ["/rozbory/naikrashchyi-menedzher/"],
+  "kadrovyi-rezerv": ["/rozbory/naikrashchyi-menedzher/"],
+  "vykhid-na-produktyvnist": ["/rozbory/naikrashchyi-menedzher/"],
+  "cco": ["/rozbory/naikrashchyi-menedzher/", "/audyt-viddilu-prodazhiv/"],
+
+  "shvydkist-vidpovidi-na-lid": ["/audyt-viddilu-prodazhiv/"],
+  "chastka-vyhranykh-uhod": ["/audyt-viddilu-prodazhiv/"],
+  "tsykl-uhody": ["/audyt-viddilu-prodazhiv/"],
+  "zvazhena-voronka": ["/audyt-viddilu-prodazhiv/"],
+  "knyha-prodazhiv": ["/audyt-viddilu-prodazhiv/"],
+  "kvalifikatsiia-lida": ["/audyt-viddilu-prodazhiv/"],
+
+  "yedyne-dzherelo-danykh": ["/audyt-biznesu/"],
+  "naskrizna-analityka": ["/audyt-biznesu/", "/diagnostyka/"],
+  "postiini-y-zminni-vytraty": ["/diagnostyka/"],
+  "cpo-vartist-zamovlennia": ["/diagnostyka/"],
+
+  "stratehichna-sesiia": ["/stratehichna-sesiia/"],
+  "misiia-i-viziia": ["/stratehichna-sesiia/"],
+  "stratehiia-i-taktyka": ["/stratehichna-sesiia/"],
+  "okr": ["/stratehichna-sesiia/"],
+
+  "ceo": ["/rynok/heneralnyi-dyrektor/"],
+  "managing-director": ["/rynok/heneralnyi-dyrektor/"],
+  "general-manager": ["/rynok/heneralnyi-dyrektor/"],
+  "cfo": ["/rynok/finansovyi-dyrektor/"],
+  "coo": ["/rynok/operatsiinyi-dyrektor/"],
+  "vykonavchyi-dyrektor": ["/rynok/operatsiinyi-dyrektor/"],
+  "cro": ["/rynok/komertsiinyi-dyrektor/"],
+  "cmo": ["/rynok/dyrektor-z-marketynhu/"],
+  "cto": ["/rynok/tekhnichnyi-dyrektor/"],
+  "cio": ["/rynok/tekhnichnyi-dyrektor/"],
+  "chro": ["/rynok/hr-dyrektor/"],
+  "cpo": ["/rynok/dyrektor-z-produktu/"],
+  "c-level": ["/rynok/"],
+  "dyrektor-funktsii": ["/rynok/"],
+  "head-of": ["/rynok/"]
+ }
+}

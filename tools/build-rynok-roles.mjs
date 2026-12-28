@@ -28,22 +28,24 @@ const B = '(?<![a-zа-яіїєґ])', E = '(?![a-zа-яіїєґ])';
 // В абревіатурах трапляються кириличні літери замість латинських («СЕО», «СОО»).
 const LOOK = { c: '[cс]', e: '[eе]', o: '[oо]', t: '[tт]', m: '[mм]', p: '[pр]', h: '[hн]', i: '[iі]' };
 const ab = s => [...s].map(ch => LOOK[ch] || ch).join('');
+// term: адреса статті словника про цю роль і те, як її назвати в посиланні. Сторінка ролі веде на статтю, стаття веде на вакансії
+// (tools/dictionary-links.json): статті про посади збирають найбільше показів у пошуку, а вакансії найбільше відвідувань.
 const ROLES = [
-  { slug: 'heneralnyi-dyrektor', h1: 'Вакансії генерального директора (CEO)', link: 'генеральний директор',
+  { slug: 'heneralnyi-dyrektor', h1: 'Вакансії генерального директора (CEO)', link: 'генеральний директор', term: ['ceo', 'CEO'],
     re: `(${ab('ceo')}|chief executive|генеральн\\S+ директор\\S*|директор\\S* генеральн\\S+|генеральный директор|директор компанії|директор\\S* підприємства|директор\\S* виробничого підприємства|керівник підприємства|керівник компанії|managing director|керуюч\\S+ директор\\S*|general manager)` },
-  { slug: 'finansovyi-dyrektor', h1: 'Вакансії фінансового директора (CFO)', link: 'фінансовий директор',
+  { slug: 'finansovyi-dyrektor', h1: 'Вакансії фінансового директора (CFO)', link: 'фінансовий директор', term: ['cfo', 'CFO'],
     re: `(${ab('cfo')}|chief financial|фінансов\\S+ директор\\S*|финансов\\S+ директор\\S*|директор\\S* фінансов\\S+|директор\\S* з фінансів|finance director|financial director|director of finance|head of finance|vp of finance)` },
-  { slug: 'operatsiinyi-dyrektor', h1: 'Вакансії операційного й виконавчого директора (COO)', link: 'операційний директор',
+  { slug: 'operatsiinyi-dyrektor', h1: 'Вакансії операційного й виконавчого директора (COO)', link: 'операційний директор', term: ['coo', 'COO'],
     re: `(${ab('coo')}|chief operating|chief operations|операційн\\S+ директор\\S*|операционн\\S+ директор\\S*|виконавч\\S+ директор\\S*|директор\\S* виконавч\\S+|исполнительн\\S+ директор\\S*|operations director|director of operations|head of operations|vp of operations|chief of staff)` },
-  { slug: 'komertsiinyi-dyrektor', h1: 'Вакансії комерційного директора й директора з продажу', link: 'комерційний директор',
+  { slug: 'komertsiinyi-dyrektor', h1: 'Вакансії комерційного директора й директора з продажу', link: 'комерційний директор', term: ['cco', 'CCO, комерційний директор,'],
     re: `(${ab('cco')}|chief commercial|${ab('cro')}|chief revenue|комерційн\\S+ директор\\S*|коммерческ\\S+ директор\\S*|директор\\S* комерційн\\S+|commercial director|директор\\S* з продаж\\S*|директор\\S* по продаж\\S*|sales director|director of sales|head of sales|vp of sales|керівник\\S* відділу продаж\\S*|chief sales)` },
-  { slug: 'dyrektor-z-marketynhu', h1: 'Вакансії директора з маркетингу (CMO)', link: 'директор з маркетингу',
+  { slug: 'dyrektor-z-marketynhu', h1: 'Вакансії директора з маркетингу (CMO)', link: 'директор з маркетингу', term: ['cmo', 'CMO'],
     re: `(${ab('cmo')}|chief marketing|директор\\S* з маркетингу|директор\\S* по маркетингу|маркетинг-директор\\S*|marketing director|director of marketing|head of marketing|vp of marketing|керівник\\S* відділу маркетингу|brand director)` },
-  { slug: 'tekhnichnyi-dyrektor', h1: 'Вакансії технічного директора (CTO, CIO)', link: 'технічний директор',
+  { slug: 'tekhnichnyi-dyrektor', h1: 'Вакансії технічного директора (CTO, CIO)', link: 'технічний директор', term: ['cto', 'CTO'],
     re: `(${ab('cto')}|chief technology|chief te\\S*nical|${ab('cio')}|chief information officer|технічн\\S+ директор\\S*|техническ\\S+ директор\\S*|technical director|director of engineering|head of engineering|vp of engineering|head of it|it[- ]директор\\S*|директор\\S* з (іт|it)|engineering director)` },
-  { slug: 'hr-dyrektor', h1: 'Вакансії HR-директора (HRD)', link: 'HR-директор',
+  { slug: 'hr-dyrektor', h1: 'Вакансії HR-директора (HRD)', link: 'HR-директор', term: ['chro', 'CHRO, директор з персоналу,'],
     re: `(${ab('hrd')}|${ab('chro')}|chief people|chief human|hr[- ]директор\\S*|hr director|human resources? director|директор\\S* з персоналу|директор\\S* з управління персоналом|директор\\S* по (роботі з )?персонал\\S+|head of hr|head of people|people director|vp of people)` },
-  { slug: 'dyrektor-z-produktu', h1: 'Вакансії директора з продукту (CPO)', link: 'директор з продукту',
+  { slug: 'dyrektor-z-produktu', h1: 'Вакансії директора з продукту (CPO)', link: 'директор з продукту', term: ['cpo', 'CPO'],
     re: `(${ab('cpo')}|chief product|директор\\S* з продукту|product director|director of product|head of product|vp of product)` },
   { slug: 'dyrektor-z-vyrobnytstva', h1: 'Вакансії директора й керівника виробництва', link: 'директор з виробництва',
     re: `(директор\\S* (з |по )?виробництв\\S*|виробнич\\S+ директор\\S*|production director|director of production|head of production|керівник\\S* виробництва|начальник\\S* виробництва|директор\\S* заводу|plant manager|plant director)` },
@@ -56,10 +58,26 @@ const ROLES = [
 // тому її посилання тут приводяться до цих адрес після кожного оновлення, а сторінки ролей успадковують їх.
 const CFG = JSON.parse(read('tools/site.json'));
 const HOME = CFG.consulting, CLUB = CFG.club;
+// Третє запрошення в переліку вакансій: діагностика бізнесу й консалтинг. У шаблоні на Mac його немає,
+// тому скрипт дописує його в rynok/index.html після кожного зрізу. Чому саме в перелік: до блоку про автора
+// внизу сторінки, де стояло єдине посилання на консалтинг, доходить приблизно кожен сьомий відвідувач,
+// а перелік гортають майже всі (Clarity, 21–27 грудня 2026: reach_author 7 сеансів, reach_explorer 47).
+// Поки триває набір у групу, друге місце в черзі лишається за нею; з 1 січня 2027 року його займає це запрошення.
+const CLUB_UNTIL = '2026-12-31T22:00:00Z';
+const PROMO_BIZ = `<tr class="promo"><td colspan="6"><b>Керуєте бізнесом або продажами?</b> Перевірте, чи окупає перша покупка залучення клієнта: чотири числа за місяць, п'ять хвилин, без реєстрації. Якщо цифри не сходяться, розберу їх в аудиті.<br><a class="btn sm" data-ev="cta_diag_list" href="/diagnostyka/">Діагностика бізнесу · 5 хв</a> <a class="btn ghost sm" data-ev="cta_consulting_list" href="${HOME}">Консалтинг для власників і CEO</a></td></tr>`;
+function withBizPromo(html) {
+  const def = 'const PROMO_BIZ=`' + PROMO_BIZ + '`;', order = `const PROMOS=Date.now()<Date.parse("${CLUB_UNTIL}")?[PROMO_SV,PROMO_CLUB,PROMO_BIZ]:[PROMO_SV,PROMO_BIZ,PROMO_CLUB];`;
+  // Уже дописане запрошення оновлюємо на місці: текст і адреса консалтингу могли змінитися.
+  if (html.includes('const PROMO_BIZ=`')) return html.replace(/const PROMO_BIZ=`[\s\S]*?`;/, () => def).replace(/const PROMOS=[^;]*;/, () => order);
+  const club = html.match(/const PROMO_CLUB=`[\s\S]*?`;/), turn = 'st.page%2?PROMO_CLUB:PROMO_SV';
+  if (!club || !html.includes(turn)) { console.warn('УВАГА: у rynok/index.html змінився код переліку, запрошення на діагностику не додано. Перевірте tools/build-rynok-roles.mjs.'); return html; }
+  return html.replace(club[0], () => club[0] + '\n  ' + def + '\n  ' + order).replace(turn, 'PROMOS[st.page%PROMOS.length]');
+}
 let main = read('rynok/index.html');
 {
   let fixed = main.replace(/(data-ev="cta_club[a-z_]*" href=")https:\/\/koniev\.com\.ua\/(?:poza-rolliu\/)?(")/g, `$1${SITE}${CLUB}$2`);
   if (HOME === '/') fixed = fixed.replace(/(href="|"url": ?")((?:https:\/\/koniev\.com\.ua)?)\/main\/(?=["#?])/g, '$1$2/');
+  fixed = withBizPromo(fixed);
   if (fixed !== main) { main = fixed; write('rynok/index.html', main); }
 }
 const rows = JSON.parse(read('rynok/listings.json')).map(a => ({ site: a[0], title: a[1], emp: a[2], layer: a[3], fn: a[4], place: a[5], pay: a[6], cur: a[7], apps: a[10], flags: a[11], url: a[12], pos: a[13] }));
@@ -73,7 +91,8 @@ const footer = need(main.match(/<footer>[\s\S]*?<\/footer>/), 'футер')[0];
 const follow = (main.match(/<div class="follow">[\s\S]*?<\/div>/) || [''])[0];
 const survey = (main.match(/SURVEY_URL="([^"]*)"/) || [, ''])[1] || BASE + '#survey';
 const promo = name => { const m = main.match(new RegExp('const ' + name + '=`([\\s\\S]*?)`;')); return m ? m[1].replace(/\$\{SURVEY_URL\|\|"#survey"\}/g, esc(survey)).replace(/href="#/g, `href="${BASE}#`) : ''; };
-const PROMO = [promo('PROMO_SV'), promo('PROMO_CLUB')];
+// На сторінках ролей черга та сама, що й у переліку: анкета, далі група (до кінця набору) або діагностика.
+const PROMO = Date.now() < Date.parse(CLUB_UNTIL) ? [promo('PROMO_SV'), promo('PROMO_CLUB'), PROMO_BIZ] : [promo('PROMO_SV'), PROMO_BIZ, promo('PROMO_CLUB')];
 // Шапка та сама, що на головній сторінці ринку, але посилання ведуть на її розділи.
 const top = need(main.match(/<header class="top">[\s\S]*?<\/header>/), 'шапку')[0].replace(/href="#top"/, `href="${BASE}"`).replace(/href="#/g, `href="${BASE}#`);
 const LAYERS = ['C-suite', 'Директори функцій', 'Head of'];
@@ -98,6 +117,8 @@ function page(role, list) {
     { '@type': 'BreadcrumbList', '@id': url + '#crumbs', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ринок керівних вакансій', item: SITE + BASE }, { '@type': 'ListItem', position: 2, name: role.h1 }] },
     { '@type': 'Person', '@id': SITE + '/#nikita', name: 'Нікіта Конєв', url: SITE + HOME, sameAs: ['https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/'] },
   ];
+  const about = role.term && fs.existsSync(path.join(ROOT, 'business', role.term[0], 'index.html')) ? `
+  <p class="muted rterm">Про саму роль: <a href="/business/${role.term[0]}/" data-ev="role_term">хто такий ${esc(role.term[1])} і за що відповідає</a>.</p>` : '';
   const byLayer = [0, 1, 2].map(l => list.filter(r => r.layer === l).sort((a, b) => (a.cur ? 0 : 1) - (b.cur ? 0 : 1)));
   let promoI = 0;
   const sections = byLayer.map((g, l) => !g.length ? '' : `<section class="lay"><h2>${LAYERS[l]} <span>${nf(g.length)}</span></h2>${l === 2 ? '<p class="muted">На масових сайтах Head of і керівник відділу — це переважно середня ланка.</p>' : ''}${table(g, g.length >= 4 ? PROMO[promoI++] : '')}</section>`).join('\n');
@@ -128,7 +149,7 @@ ${top}
 <section class="hero"><div class="wrap">
   <div class="eyebrow"><a href="${BASE}">Ринок керівних вакансій</a> · зріз ${esc(snapText)}</div>
   <h1>${esc(role.h1)}</h1>
-  <p class="lead">${n ? `<b>${nf(n)} ${ogol}</b> з ${esc(sitesText)}.${payLine} Назва веде на сайт, де вакансію знайдено.` : 'Цього тижня таких оголошень у переліку немає. Перелік оновлюється щопонеділка.'}</p>
+  <p class="lead">${n ? `<b>${nf(n)} ${ogol}</b> з ${esc(sitesText)}.${payLine} Назва веде на сайт, де вакансію знайдено.` : 'Цього тижня таких оголошень у переліку немає. Перелік оновлюється щопонеділка.'}</p>${about}
   ${n ? `<div class="tiles t3">
     <div class="tile"><span class="num">${nf(n)}</span><span class="l">${pl(n, ['оголошення в переліку', 'оголошення в переліку', 'оголошень у переліку'])}</span></div>
     <div class="tile"><span class="num">${nf(positions)}</span><span class="l">${pl(positions, ['унікальна позиція', 'унікальні позиції', 'унікальних позицій'])}</span></div>
@@ -152,6 +173,7 @@ ${footer}
 const extraCss = `
 /* сторінки вакансій за ролями: зібрано tools/build-rynok-roles.mjs */
 .eyebrow a{color:inherit}
+.hero p.rterm{margin:12px 0 0;font-size:15px}
 .tiles.t3{grid-template-columns:repeat(3,1fr)}@media (max-width:760px){.tiles.t3{grid-template-columns:repeat(3,1fr);gap:8px}.tiles.t3 .tile{padding:14px 12px}.tiles.t3 .tile .l{font-size:12.5px}}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .roles a.chip{text-decoration:none;display:inline-block}

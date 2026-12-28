@@ -157,6 +157,7 @@ footer{padding:26px 0 44px;color:var(--ink2);font-size:13px}
 
 /* сторінки вакансій за ролями: зібрано tools/build-rynok-roles.mjs */
 .eyebrow a{color:inherit}
+.hero p.rterm{margin:12px 0 0;font-size:15px}
 .tiles.t3{grid-template-columns:repeat(3,1fr)}@media (max-width:760px){.tiles.t3{grid-template-columns:repeat(3,1fr);gap:8px}.tiles.t3 .tile{padding:14px 12px}.tiles.t3 .tile .l{font-size:12.5px}}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .roles a.chip{text-decoration:none;display:inline-block}

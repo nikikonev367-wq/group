@@ -215,6 +215,70 @@ function deepHtml(src, self) {
   flush();
   return out.join('\n');
 }
+/* ── опис сторінки для пошуку, якщо власного немає ── */
+// Опис починається з назви статті та її англійського відповідника: саме ці слова людина набирає в пошуку
+// («cco це», «batna це», «ansoff matrix»), і пошуковик виділяє їх у фрагменті. Статті про пару понять, де визначення
+// саме починається з першого з них («Burn rate показує…», «Стратегія каже…»), лишаються як є.
+const sentence1 = s => (s.match(/^.*?[.!?](?=\s|$)/) || [s])[0];
+function autoDesc(t) {
+  const MAX = 170, tail = ` ${t.k ? 'Кейс' : 'Приклад'}, як це застосовують у роботі, і типова помилка.`;
+  const fit = list => list.find(s => s.length <= MAX);
+  const words = s => s.toLowerCase().split(/[^a-zа-яіїєґ0-9'’-]+/i).filter(Boolean);
+  const own = new Set(words(t.n).filter(w => w.length > 2));
+  const old = () => fit([t.w + tail, t.w]) || t.w.slice(0, 160).replace(/\s+\S*$/, '') + '…';
+  if (/\s[ій]\s/.test(t.n) && own.has(words(t.w)[0])) return old();
+  // Перше слово визначення стає малим, якщо це не абревіатура й не латинка.
+  const first = t.w.split(/\s/)[0], keep = /[A-Za-z0-9]/.test(first) || /[А-ЯІЇЄҐ].*[А-ЯІЇЄҐ]/.test(first);
+  const body = keep ? t.w : t.w[0].toLowerCase() + t.w.slice(1), one = sentence1(body);
+  const sep = (sentence1(body).includes(':') ? ' — ' : ': ');
+  // Відповідник у дужках: повний; якщо не вміщується, лише абревіатура, з якої він починається (IVR, ZOPA); далі без нього.
+  const en = (t.e || '').split(', ').filter(p => p.toLowerCase() !== t.n.toLowerCase());
+  const named = [...new Set([en.join(', '), /^[A-Z0-9\/&-]{2,8}$/.test(en[0] || '') ? en[0] : ''].filter(Boolean))].map(e => `${t.n} (${e})`);
+  const both = (p, s) => [p + sep + s + tail, p + sep + s];
+  return fit([
+    ...named.flatMap(p => both(p, body)),
+    // Одного першого речення досить, якщо воно змістовне; інакше краще повне визначення без дужок.
+    ...(one !== body && one.length >= 60 ? named.flatMap(p => both(p, one)) : []),
+    ...both(t.n, body),
+    ...[...named, t.n].flatMap(p => both(p, one)),
+  ]) || old();
+}
+
+/* ── де поняття розібрано на цифрах ── */
+// tools/dictionary-links.json: для статті до двох сторінок сайту, де з цим поняттям працюють: розбір на цифрах, формат роботи,
+// інструмент, а для статей про посади вакансії цієї ролі. Назву картки скрипт бере із заголовка самої сторінки, підпис розбору
+// з переліку на /rozbory/, тому спершу збирають сторінки (python3 tools/pages/build.py), а потім словник.
+// Невідома стаття чи сторінка зупиняє збирання.
+const LINKS = fs.existsSync(path.join(ROOT, 'tools/dictionary-links.json')) ? JSON.parse(read('tools/dictionary-links.json')) : { pages: {}, terms: {} };
+const plain = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const rozIndex = fs.existsSync(path.join(ROOT, 'rozbory/index.html')) ? read('rozbory/index.html') : '';
+const CARD = {};
+// Розбори й сторінки вакансій мають спільний підпис, тому в файлі їх окремо не описують.
+const KIND = [
+  { re: /^\/rozbory\/[^/]+\/$/, kicker: 'Розбір на цифрах', ev: 'term_case', note: to => (rozIndex.match(new RegExp(`<a href="${to}">[\\s\\S]*?<em>([\\s\\S]*?)</em>`)) || [])[1] },
+  { re: /^\/rynok\/(?:[^/]+\/)?$/, kicker: 'Ринок керівних вакансій', ev: 'term_vacancies', note: () => 'Відкриті оголошення із чотирьох сайтів, зібрані в один перелік.' },
+];
+const card = to => {
+  if (CARD[to]) return CARD[to];
+  const file = path.join(ROOT, to, 'index.html'), cfg = LINKS.pages[to] || {}, kind = KIND.find(k => k.re.test(to)) || {};
+  if (!to.startsWith('/') || !to.endsWith('/') || !fs.existsSync(file)) throw new Error('dictionary-links.json: немає сторінки ' + to);
+  const h1 = (fs.readFileSync(file, 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1];
+  const note = cfg.note || (kind.note && kind.note(to));
+  if (!h1 || !note) throw new Error('dictionary-links.json: для сторінки ' + to + ' немає заголовка або підпису (note)');
+  return (CARD[to] = { to, title: cfg.title || plain(h1), note: plain(note), kicker: cfg.kicker || kind.kicker || 'На сайті', ev: cfg.ev || kind.ev || 'term_more' });
+};
+for (const [k, list] of Object.entries(LINKS.terms)) {
+  if (!SLUG2ID[k]) throw new Error('dictionary-links.json: немає статті з адресою ' + k);
+  if (!Array.isArray(list) || !list.length || list.length > 2 || new Set(list).size !== list.length) throw new Error(`dictionary-links.json: у статті ${k} має бути одна або дві різні сторінки`);
+  list.forEach(card);
+}
+for (const to of Object.keys(LINKS.pages)) if (!Object.values(LINKS.terms).some(l => l.includes(to))) throw new Error('dictionary-links.json: на сторінку ' + to + ' не посилається жодна стаття');
+const casesHtml = sl => {
+  const list = (LINKS.terms[sl] || []).map(card);
+  return list.length ? `
+<aside class="case${list.length > 1 ? ' two' : ''}" aria-label="Пов’язані сторінки сайту">${list.map(c => `<a href="${c.to}" data-ev="${c.ev}"><span class="kicker">${esc(c.kicker)}</span><b>${c.title}</b><span>${c.note}</span></a>`).join('')}</aside>` : '';
+};
+
 const DEEP = {};
 const DEEP_DIR = path.join(ROOT, 'tools/dictionary-deep');
 if (fs.existsSync(DEEP_DIR)) for (const f of fs.readdirSync(DEEP_DIR).filter(f => f.endsWith('.md')).sort()) {
@@ -277,8 +341,7 @@ function termPage(t, lastmod) {
   const own = TITLES[slug(t.id)] || {}, deep = DEEP[slug(t.id)];
   const base = own.title || (t.n.includes(':') ? `${t.n} — що це, ${ex} і типова помилка` : `${t.n}: що це, ${ex} і типова помилка`);
   const title = (base + ' · ' + BRAND).length <= 70 ? base + ' · ' + BRAND : base;
-  const tail = ` ${t.k ? 'Кейс' : 'Приклад'}, як це застосовують у роботі, і типова помилка.`;
-  const desc = own.desc || ((t.w + tail).length <= 165 ? t.w + tail : t.w.length <= 165 ? t.w : t.w.slice(0, 160).replace(/\s+\S*$/, '') + '…');
+  const desc = own.desc || autoDesc(t);
   const q = qFor(t.id);
   const graph = [
     { '@type': 'WebPage', '@id': url, url, name: base, description: desc, inLanguage: 'uk', isPartOf: { '@id': webSite['@id'] }, author: { '@id': person['@id'] }, dateModified: lastmod, mainEntity: { '@id': url + '#term' }, breadcrumb: { '@id': url + '#crumbs' } },
@@ -310,9 +373,9 @@ ${top}
   <div class="deep">
 ${deep}
   </div>` : ''}
-</article>${quiz}
+</article>${casesHtml(slug(t.id))}${quiz}
 ${sib.length ? `<section class="sib"><h2>Поруч у темі «${esc(tp.n)}»</h2>${sib.map(s => `<a class="hit" href="${href(s.id)}"><b>${esc(s.n)}</b><span>${esc(firstSentence(s))}</span></a>`).join('')}</section>` : ''}
-<aside class="author"><span class="small">Автор словника</span><p><b>Нікіта Конєв.</b> Екс-CEO Neoversity, 14 років в EdTech. Консультую власників і CEO: <a href="/audyt-biznesu/" data-ev="term_author_audit">аудит бізнесу</a> та <a href="${HOME}" data-ev="term_author_main">інші формати</a>. Свої цифри можна порахувати в <a href="/diagnostyka/" data-ev="term_author_diag">діагностиці бізнесу</a>.</p></aside>
+<aside class="author"><span class="small">Автор словника</span><p><b>Нікіта Конєв.</b> Екс-CEO Neoversity, 14 років в EdTech. Консультую власників і CEO: <a href="/audyt-biznesu/" data-ev="term_author_audit">аудит бізнесу</a>, <a href="/audyt-viddilu-prodazhiv/" data-ev="term_author_sales">аудит відділу продажів</a> та <a href="${HOME}" data-ev="term_author_main">інші формати консалтингу</a>. Як поняття зі словника працюють на цифрах, показують <a href="/rozbory/" data-ev="term_author_cases">розбори управлінських ситуацій</a>. Свої цифри можна порахувати в <a href="/diagnostyka/" data-ev="term_author_diag">діагностиці бізнесу</a>.</p></aside>
 <div class="pn">${prev ? `<a href="${href(prev.id)}">← ${esc(prev.n)}</a>` : '<span></span>'}${next ? `<a href="${href(next.id)}" style="text-align:right">${esc(next.n)} →</a>` : '<span></span>'}</div>
 <div class="row"><a class="btn acc" href="${BASE}" data-ev="term_cta_quiz">Пройти квіз · 6 хвилин</a><a class="btn ghost" href="${DICT}">До покажчика словника</a></div>
 </div></main>
@@ -362,6 +425,13 @@ a.brand,a.tab{text-decoration:none;display:inline-flex;align-items:center}
 .selfq{margin-top:40px;padding-top:22px;border-top:2px solid var(--ink)}
 .selfq .why[hidden]{display:none}.selfq .why .links{margin-bottom:4px}
 .sib{margin-top:40px}.sib h2{font:500 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.case{display:grid;gap:12px;margin-top:30px}
+.case a{display:block;text-decoration:none;padding:18px 20px 20px;border-radius:24px;background:var(--card)}
+.case a .kicker{margin-bottom:8px}
+.case a b{display:block;font:700 19px/1.3 var(--serif)}
+.case a span:last-child{display:block;margin-top:6px;font-size:15px;line-height:1.45;color:var(--ink2)}
+.case a:hover b{color:var(--acc)}
+@media (min-width:700px){.case.two{grid-template-columns:1fr 1fr}}
 .deep{margin-top:8px}
 .deep h2{font:700 clamp(22px,4.6vw,27px)/1.2 var(--serif);margin:34px 0 12px}
 .deep p,.deep li{font-size:18px}
