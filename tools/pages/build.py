@@ -30,6 +30,7 @@ TG_URL = 'https://t.me/konevkonev'
 LI_URL = 'https://www.linkedin.com/in/nikita-koniev-7ba4ba2a9/'
 CFG = json.load(open(os.path.join(ROOT, 'tools/site.json'), encoding='utf-8'))
 HOME, CLUB = CFG['consulting'], CFG['club']
+CLUB2 = '/grupa/'  # нова сторінка групи: сюди ведуть меню і футер усіх сторінок консалтингу
 HOME_FILE = 'index.html' if HOME == '/' else HOME.strip('/') + '/index.html'
 
 
@@ -85,7 +86,7 @@ def header(at_home):
       <a href="{b}#konsalting" data-ev="nav_consulting">Консалтинг</a>
       <a href="{b}#pro-mene" data-ev="nav_track">Досвід</a>
       <a href="{'#instrumenty' if at_home else '/rozbory/'}" data-ev="nav_tools">Інструменти</a>
-      <a href="{CLUB}" data-ev="nav_club">Група для керівників</a>
+      <a href="{CLUB2}" data-ev="nav_club">Група для керівників</a>
     </nav>
     <a class="btn top-cta" href="#kontakt" data-ev="nav_contact">Написати</a>
   </div>
@@ -97,14 +98,14 @@ def footer(at_home=False):
     more = f'''<section class="more" aria-labelledby="h-more">
       <h2 id="h-more">Крім консалтингу</h2>
       <ul>
-        <li id="poza-rolliu"><a href="{CLUB}" data-ev="win_club"><b>Поза роллю</b><span>Закрита група: вісім керівників раз на два тижні розбирають рішення, які не винесеш у&nbsp;компанію.</span></a></li>
+        <li id="poza-rolliu"><a href="{CLUB2}" data-ev="win_club"><b>Поза роллю</b><span>Закрита група: вісім керівників раз на два тижні розбирають рішення, які не винесеш у&nbsp;компанію.</span></a></li>
         <li><a href="/rynok/" data-ev="win_rynok"><b>Ринок керівних вакансій</b><span><span data-ry="n">{nb(n)}</span> оголошень із чотирьох сайтів в&nbsp;одному переліку. Оновлюю щопонеділка.</span></a></li>
         <li><a href="/business/" data-ev="win_quiz"><b>Мова бізнесу</b><span>Квіз на 15 запитань і&nbsp;словник із 234 статей.</span></a></li>
       </ul>
     </section>''' if at_home else f'''<nav class="foot-nav" aria-label="Інші сторінки сайту">
       <div><p>Консалтинг</p><a href="/audyt-biznesu/">Аудит бізнесу</a><a href="/audyt-viddilu-prodazhiv/">Аудит відділу продажів</a><a href="/stratehichna-sesiia/">Стратегічна сесія</a></div>
       <div><p>Розбори й&nbsp;інструменти</p><a href="/rozbory/">Шість розборів</a><a href="/diagnostyka/">Діагностика бізнесу</a><a href="/symuliator/">Рік у&nbsp;кріслі CEO</a></div>
-      <div><p>Ще від мене</p><a href="{CLUB}" data-ev="foot_club">Група «Поза роллю»</a><a href="/rynok/" data-ev="foot_rynok">Ринок керівних вакансій</a><a href="/business/" data-ev="foot_quiz">Квіз і&nbsp;словник «Мова бізнесу»</a></div>
+      <div><p>Ще від мене</p><a href="{CLUB2}" data-ev="foot_club">Група «Поза роллю»</a><a href="/rynok/" data-ev="foot_rynok">Ринок керівних вакансій</a><a href="/business/" data-ev="foot_quiz">Квіз і&nbsp;словник «Мова бізнесу»</a></div>
     </nav>'''
     return f'''<footer class="foot">
   <div class="wrap">
@@ -240,7 +241,6 @@ def put(path, make, key=None):
 
 
 # ============================================================ друга версія сторінки групи
-CLUB2 = '/grupa/'  # окрема адреса для порівняння; нинішня сторінка групи лишається за адресою club із tools/site.json
 FORM = 'https://tally.so/r/zE7A2g?button='
 
 

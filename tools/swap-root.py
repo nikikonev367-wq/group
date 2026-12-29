@@ -72,7 +72,8 @@ if os.path.exists(os.path.join(ROOT, 'poza-rolliu')):
 def build():
     # ------------------------------------------------------------ 1. консалтинг → корінь
     h = home
-    h = sub(r'href="/"(?= data-ev="(?:nav_club|win_club|foot_club)")', f'href="{CLUB}"', h, 2, 'посилання на групу на сторінці консалтингу')
+    # Меню і футер консалтингу ведуть на /grupa/. Якщо там знову стоїть корінь, переводимо на нову адресу старої сторінки групи.
+    h = re.sub(r'href="/"(?= data-ev="(?:nav_club|win_club|foot_club)")', f'href="{CLUB}"', h)
     if 'href="/"' in h:
         raise SystemExit('На сторінці консалтингу лишилося посилання на корінь, якого скрипт не знає.')
     h = sub(r'https://koniev\.com\.ua/main/(?=["#?])', SITE + '/', h, what='адреси сторінки консалтингу в розмітці')
