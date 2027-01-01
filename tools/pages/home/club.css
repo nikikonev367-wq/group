@@ -19,10 +19,10 @@
 .free svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .free circle{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-dasharray:7.54 7.54;stroke-linecap:round}
 .free a:hover{background:#fff}
-/* шестеро займають місця один за одним, два порожні кола повільно обертаються */
+/* семеро займають місця один за одним, порожнє коло повільно обертається */
 @media (prefers-reduced-motion:no-preference){
   .js .seats li:not(.free){animation:sit .75s cubic-bezier(.3,1.25,.5,1) backwards;animation-delay:calc(var(--i,0)*.09s + .15s)}
-  .seats li:nth-child(2){--i:1}.seats li:nth-child(3){--i:2}.seats li:nth-child(4){--i:3}.seats li:nth-child(5){--i:4}.seats li:nth-child(6){--i:5}
+  .seats li:nth-child(2){--i:1}.seats li:nth-child(3){--i:2}.seats li:nth-child(4){--i:3}.seats li:nth-child(5){--i:4}.seats li:nth-child(6){--i:5}.seats li:nth-child(7){--i:6}
   .free svg{animation:turn 40s linear infinite}
   @keyframes sit{from{opacity:0;transform:translateX(-90px) scale(.6)}}
   @keyframes turn{to{transform:rotate(360deg)}}

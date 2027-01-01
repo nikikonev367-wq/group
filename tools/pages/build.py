@@ -246,14 +246,14 @@ FORM = 'https://tally.so/r/zE7A2g?button='
 
 def build_club():
     url = SITE + CLUB2
-    title = 'Поза роллю: закрита група для керівників. Останні 2 місця'
-    desc = 'Вісім керівників, п’ять зустрічей онлайн із 7 січня. Розбираємо те, що не обговориш ні з командою, ні з власником. У пілотній групі лишилося 2 місця.'
+    title = 'Поза роллю: закрита група для керівників. Останнє місце'
+    desc = 'Вісім керівників, п’ять зустрічей онлайн із 7 січня. Розбираємо те, що не обговориш ні з командою, ні з власником. У пілотній групі лишилося 1 місце.'
     body = home.body(dict(FORM=FORM, LI_URL=LI_URL, TG_ASK=tg('Добрий день, Нікіто! Хочу спитати про групу «Поза роллю».')), 'club.html')
     css = css_min('\n'.join(home.src(x) for x in home.CSS_SHARED + ['club.css']))
     return f'''<!doctype html>
 <html lang="uk">
 <head>
-{head(title, desc, url, '#DDE5FF', 'Керівників ніхто не онбордить. Тому збираємося самі', desc, 'og-grupa.jpg')}
+{head(title, desc, url, '#DDE5FF', 'Керівників ніхто не онбордить. Тому збираємося самі', desc, 'og-grupa.jpg?v=2')}
 <meta name="robots" content="noindex">
 <script>if(window.CSS&&CSS.supports('height','1svh'))document.documentElement.className='js'</script>
 <style>
